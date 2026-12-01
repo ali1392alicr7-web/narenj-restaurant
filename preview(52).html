@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نارنج - سفارش آنلاین غذا</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:'Vazirmatn',sans-serif;
+ background:#fffaf6;color:#242424;
+}
+button,input,textarea{font-family:inherit}
+button{cursor:pointer;border:none}
+:root{
+ --orange:#ff6b22;--dark:#242424;
+ --cream:#fffaf6;--muted:#777;
+}
+header{
+ background:#fff;position:sticky;top:0;z-index:10;
+ padding:16px 7%;display:flex;align-items:center;
+ justify-content:space-between;border-bottom:1px solid #eee;
+}
+.logo{font-size:27px;font-weight:900;color:var(--orange)}
+.logo span{color:#222}
+nav{display:flex;gap:12px}
+nav button{
+ background:transparent;padding:10px 14px;
+ font-size:14px;font-weight:700;color:#444;
+ border-radius:12px;transition:.3s
+}
+nav button:hover{background:#fff0e6;color:var(--orange)}
+.cart-btn{
+ background:var(--orange);color:white;padding:12px 18px;
+ border-radius:14px;font-weight:800
+}
+.page{display:none;animation:fade .35s ease}
+.page.active{display:block}
+@keyframes fade{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.hero{
+ margin:30px auto;width:86%;min-height:320px;
+ background:linear-gradient(120deg,#ff762d,#ff9b50);
+ border-radius:30px;padding:45px;color:white;
+ display:flex;align-items:center;justify-content:space-between;
+ overflow:hidden;
+}
+.hero h1{font-size:38px;line-height:1.6}
+.hero p{margin:12px 0 25px;color:#fff4eb}
+.hero button{
+ background:white;color:var(--orange);padding:14px 22px;
+ border-radius:14px;font-weight:800;
+}
+.hero img{width:280px;height:240px;object-fit:cover;border-radius:25px}
+.section{width:86%;margin:35px auto}
+.section-title{font-size:25px;font-weight:900;margin-bottom:20px}
+.search{
+ width:100%;padding:16px 20px;border:1px solid #eee;
+ background:white;border-radius:16px;outline:none;
+ margin-bottom:22px;font-size:15px;
+}
+.search:focus{border-color:var(--orange)}
+.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:25px}
+.category{
+ padding:12px 18px;border-radius:14px;background:white;
+ border:1px solid #eee;font-weight:700;color:#444;
+}
+.category.active,.category:hover{
+ background:var(--orange);color:white;border-color:var(--orange)
+}
+.foods{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:20px;
+}
+.food-card{
+ background:white;border:1px solid #f1eee9;border-radius:24px;
+ overflow:hidden;transition:.3s;box-shadow:0 5px 20px #00000005;
+}
+.food-card:hover{transform:translateY(-7px);box-shadow:0 12px 30px #ff6b2218}
+.food-card img{width:100%;height:190px;object-fit:cover;background:#eee}
+.food-content{padding:18px}
+.food-content h3{font-size:18px;margin-bottom:8px}
+.food-content p{font-size:13px;color:var(--muted);height:40px}
+.food-bottom{
+ display:flex;justify-content:space-between;
+ align-items:center;margin-top:18px;
+}
+.price{font-weight:900;color:var(--orange)}
+.add{
+ background:var(--orange);color:white;
+ width:42px;height:42px;border-radius:14px;font-size:23px;
+ transition:.2s
+}
+.add:hover{transform:scale(1.1)}
+.banner{
+ background:#fff0e6;padding:25px;border-radius:22px;
+ color:#a54c16;margin-top:25px;
+}
+.page-title{font-size:30px;font-weight:900;margin-bottom:20px}
+.panel{
+ background:white;padding:25px;border-radius:24px;
+ border:1px solid #eee;margin-bottom:20px;
+}
+.back{
+ padding:12px 18px;border-radius:13px;
+ background:#fff0e6;color:var(--orange);
+ font-weight:800;margin-bottom:25px;
+}
+.cart-item{
+ display:flex;align-items:center;gap:15px;
+ border-bottom:1px solid #eee;padding:18px 0;
+}
+.cart-item img{width:85px;height:85px;object-fit:cover;border-radius:16px}
+.cart-item-info{flex:1}
+.cart-item-info h3{font-size:16px}
+.cart-item-info p{color:var(--orange);font-weight:800;margin-top:6px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{
+ width:32px;height:32px;background:#fff0e6;
+ color:var(--orange);border-radius:10px;font-weight:900;
+}
+.total{font-size:19px;font-weight:900;margin:15px 0}
+.primary{
+ background:var(--orange);color:white;padding:14px;
+ border-radius:15px;font-weight:900;width:100%;
+}
+input,textarea{
+ width:100%;padding:15px;border:1px solid #eee;
+ border-radius:14px;margin:10px 0;outline:none;
+}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--orange)}
+.about-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:15px;margin-top:25px
+}
+.about-box{
+ background:#fff5ee;padding:25px;border-radius:22px
+}
+.about-box h3{color:var(--orange);margin-bottom:10px}
+footer{
+ background:#242424;color:#fff;padding:35px 7%;
+ margin-top:60px;border-radius:30px 30px 0 0;
+}
+.footer-grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:25px;
+}
+footer p{color:#bbb;margin-top:10px;font-size:14px}
+footer button{background:none;color:#eee;margin-top:10px}
+.toast{
+ position:fixed;bottom:25px;left:25px;
+ background:#242424;color:white;padding:15px 22px;
+ border-radius:15px;z-index:99;
+ opacity:0;transform:translateY(20px);
+ transition:.3s;pointer-events:none
+}
+.toast.show{opacity:1;transform:translateY(0)}
+@media(max-width:750px){
+ header{padding:12px 4%;flex-wrap:wrap;gap:10px}
+ nav{order:3;width:100%;justify-content:space-between;gap:2px}
+ nav button{padding:9px 7px;font-size:12px}
+ .hero{width:92%;padding:25px;min-height:250px}
+ .hero h1{font-size:25px}
+ .hero img{width:130px;height:140px}
+ .section{width:92%}
+ .foods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .food-card img{height:140px}
+ .food-content{padding:12px}
+ .food-content h3{font-size:15px}
+ .food-content p{font-size:11px}
+ .price{font-size:12px}
+ .add{width:36px;height:36px}
+ .cart-item{flex-wrap:wrap}
+}
+@media(max-width:400px){
+ .foods{grid-template-columns:1fr}
+ .hero img{width:100px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">نارنج<span>.</span></div>
+ <nav>
+  <button onclick="showPage('home')">خانه</button>
+  <button onclick="showPage('about')">درباره ما</button>
+  <button onclick="showPage('support')">پشتیبانی</button>
+ </nav>
+ <button class="cart-btn" onclick="showPage('cart')">
+  🛒 <span id="cartCount">0</span>
+ </button>
+</header>
+
+<!-- خانه -->
+<div id="home" class="page active">
+ <div class="hero">
+  <div>
+   <h1>یه طعم خوشمزه<br>یه حال خوب! 🍔</h1>
+   <p>غذای مورد علاقه‌تو راحت سفارش بده.</p>
+   <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">
+    مشاهده منو
+   </button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80"
+   onerror="this.style.display='none'" alt="پیتزا">
+ </div>
+
+ <div class="section" id="menu">
+  <h2 class="section-title">منوی خوشمزه ما 🍟</h2>
+  <input class="search" id="search" placeholder="🔍  دنبال چی می‌گردی؟">
+
+  <div class="categories">
+   <button class="category active" onclick="filterCat('همه',this)">همه</button>
+   <button class="category" onclick="filterCat('پیتزا',this)">🍕 پیتزا</button>
+   <button class="category" onclick="filterCat('برگر',this)">🍔 برگر</button>
+   <button class="category" onclick="filterCat('پاستا',this)">🍝 پاستا</button>
+   <button class="category" onclick="filterCat('سالاد',this)">🥗 سالاد</button>
+  </div>
+
+  <div class="foods" id="foods"></div>
+  <div class="banner">✨ کیفیت بالا، طعم عالی و ارسال راحت!</div>
+ </div>
+</div>
+
+<!-- سبد -->
+<div id="cart" class="page">
+ <div class="section">
+  <button class="back" onclick="showPage('home')">← بازگشت به منو</button>
+  <h2 class="page-title">سبد خرید 🛒</h2>
+  <div class="panel" id="cartItems"></div>
+  <div class="panel">
+   <div id="cartSummary"></div>
+   <button class="primary" onclick="checkout()">ثبت سفارش</button>
+  </div>
+ </div>
+</div>
+
+<!-- درباره -->
+<div id="about" class="page">
+ <div class="section">
+  <button class="back" onclick="showPage('home')">← بازگشت</button>
+  <h1 class="page-title">درباره نارنج 🧡</h1>
+  <div class="panel">
+   <h2 style="color:#ff6b22;margin-bottom:15px">داستان ما</h2>
+   <p style="line-height:2.4;color:#555">
+    نارنج با هدف ایجاد تجربه‌ای ساده، سریع و خوشمزه برای سفارش غذا طراحی شده.
+    ما باور داریم غذای خوب می‌تونه روز آدم رو بهتر کنه.
+    تلاش ما اینه که انتخاب غذا، سفارش و لذت بردن از اون
+    تا حد ممکن ساده و دوست‌داشتنی باشه.
+   </p>
+  </div>
+  <div class="about-grid">
+   <div class="about-box">
+    <h3>🍊 کیفیت</h3>
+    <p>تمرکز روی کیفیت، طعم و تجربه خوب مشتری.</p>
+   </div>
+   <div class="about-box">
+    <h3>⚡ سرعت</h3>
+    <p>تجربه سفارش آسان و سریع.</p>
+   </div>
+   <div class="about-box">
+    <h3>💛 رضایت</h3>
+    <p>ساختن تجربه‌ای خوشایند برای همه.</p>
+   </div>
+  </div>
+ </div>
+</div>
+
+<!-- پشتیبانی -->
+<div id="support" class="page">
+ <div class="section">
+  <button class="back" onclick="showPage('home')">← بازگشت</button>
+  <h1 class="page-title">پشتیبانی 💬</h1>
+  <div class="panel">
+   <h3 style="margin-bottom:10px">چطور می‌تونیم کمک کنیم؟</h3>
+   <p style="color:#777;line-height:2">
+    سوالی داری یا مشکلی در سفارش پیش اومده؟
+    پیام خودت رو اینجا بنویس.
+   </p>
+   <form onsubmit="sendSupport(event)">
+    <input id="supportName" placeholder="نام شما" required>
+    <input id="supportSubject" placeholder="موضوع پیام" required>
+    <textarea id="supportMessage" placeholder="متن پیام شما..." required></textarea>
+    <button class="primary" type="submit">ارسال پیام</button>
+   </form>
+  </div>
+  <div class="panel">
+   <h3 style="color:#ff6b22">راه‌های ارتباطی</h3>
+   <p style="margin-top:15px">📧 ایمیل: support@narenj.example</p>
+   <p style="margin-top:15px">☎️ تلفن: ۰۹۰۰۰۰۰۰۰۰۰</p>
+   <p style="color:#999;margin-top:15px;font-size:13px">
+    اطلاعات بالا نمونه هستند و برای استفاده واقعی باید جایگزین شوند.
+   </p>
+  </div>
+ </div>
+</div>
+
+<footer>
+ <div class="footer-grid">
+  <div>
+   <div class="logo">نارنج.</div>
+   <p>طعم خوب، حال خوب!</p>
+  </div>
+  <div>
+   <h3>دسترسی سریع</h3>
+   <button onclick="showPage('home')">خانه</button><br>
+   <button onclick="showPage('about')">درباره ما</button><br>
+   <button onclick="showPage('support')">پشتیبانی</button>
+  </div>
+  <div>
+   <h3>ارتباط با ما</h3>
+   <p>support@narenj.example</p>
+   <p>این سایت یک پروژه نمایشی است.</p>
+  </div>
+ </div>
+ <p style="text-align:center;margin-top:30px">© نارنج | همه حقوق محفوظ است</p>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const data=[
+ {id:1,name:"پیتزا مخصوص",cat:"پیتزا",price:320000,desc:"پیتزای خوشمزه با پنیر فراوان",img:"photo-1565299624946-b28f40a0ae38"},
+ {id:2,name:"برگر کلاسیک",cat:"برگر",price:240000,desc:"برگر با گوشت و سبزیجات تازه",img:"photo-1568901346375-23c9450c58cd"},
+ {id:3,name:"پاستا آلفردو",cat:"پاستا",price:260000,desc:"پاستای خامه‌ای و خوش طعم",img:"photo- pasta"},
+ {id:4,name:"سالاد سزار",cat:"سالاد",price:180000,desc:"سالاد تازه با سس مخصوص",img:"photo-1546793665-c74683d8c8d1"},
+ {id:5,name:"پیتزا پپرونی",cat:"پیتزا",price:350000,desc:"پپرونی و پنیر کش‌دار",img:"photo-1513104890138-7c749659a591"},
+ {id:6,name:"چیزبرگر",cat:"برگر",price:290000,desc:"برگر ویژه با پنیر",img:"photo-1553979459-d2229ba7433a"},
+ {id:7,name:"پاستا سبزیجات",cat:"پاستا",price:220000,desc:"پاستای تازه با سبزیجات",img:"photo-1473093295043-cdd812d0e601"},
+ {id:8,name:"سالاد یونانی",cat:"سالاد",price:190000,desc:"ترکیبی تازه و خوشمزه",img:"photo-1512621776951-a57141f2eefd"}
+];
+
+let cart={};
+let category="همه";
+
+function money(n){
+ return n.toLocaleString("fa-IR")+" تومان";
+}
+
+function photo(id){
+ if(id==="photo- pasta"){
+  return "https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=500&q=75";
+ }
+ return "https://images.unsplash.com/"+id+"?auto=format&fit=crop&w=500&q=75";
+}
+
+function renderFoods(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const list=data.filter(f=>
+ (category==="همه"||f.cat===category)&&
+ (f.name.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q))
+ );
+ document.getElementById("foods").innerHTML=list.map(f=>`
+ <div class="food-card">
+  <img src="${photo(f.img)}" alt="${f.name}" onerror="this.src='https://placehold.co/500x300/fff0e6/ff6b22?text=Food'">
+  <div class="food-content">
+   <h3>${f.name}</h3>
+   <p>${f.desc}</p>
+   <div class="food-bottom">
+    <span class="price">${money(f.price)}</span>
+    <button class="add" onclick="addCart(${f.id})">+</button>
+   </div>
+  </div>
+ </div>
+ `).join("");
+}
+
+function filterCat(c,btn){
+ category=c;
+ document.querySelectorAll(".category").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ renderFoods();
+}
+
+function addCart(id){
+ cart[id]=(cart[id]||0)+1;
+ updateCount();
+ toast("به سبد خرید اضافه شد 🧡");
+}
+
+function updateCount(){
+ document.getElementById("cartCount").textContent=
+ Object.values(cart).reduce((a,b)=>a+b,0);
+}
+
+function showPage(p){
+ document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
+ document.getElementById(p).classList.add("active");
+ if(p==="cart")renderCart();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function renderCart(){
+ let entries=Object.entries(cart).filter(([id,q])=>q>0);
+ let el=document.getElementById("cartItems");
+ if(!entries.length){
+  el.innerHTML="<p style='text-align:center;padding:30px;color:#777'>سبد خرید خالیه 🥲</p>";
+  document.getElementById("cartSummary").innerHTML="";
+  return;
+ }
+ el.innerHTML=entries.map(([id,q])=>{
+  let f=data.find(x=>x.id==id);
+  return `
+  <div class="cart-item">
+   <img src="${photo(f.img)}" onerror="this.src='https://placehold.co/100x100/fff0e6/ff6b22?text=Food'">
+   <div class="cart-item-info">
+    <h3>${f.name}</h3>
+    <p>${money(f.price*q)}</p>
+   </div>
+   <div class="qty">
+    <button onclick="changeQty(${id},1)">+</button>
+    <span>${q}</span>
+    <button onclick="changeQty(${id},-1)">−</button>
+   </div>
+  </div>`;
+ }).join("");
+
+ let subtotal=entries.reduce((s,[id,q])=>s+data.find(x=>x.id==id).price*q,0);
+ let delivery=entries.length?25000:0;
+ document.getElementById("cartSummary").innerHTML=`
+ <p>جمع سفارش: ${money(subtotal)}</p>
+ <p style="margin-top:12px">هزینه ارسال: ${money(delivery)}</p>
+ <div class="total">مجموع: ${money(subtotal+delivery)}</div>`;
+}
+
+function changeQty(id,delta){
+ cart[id]+=delta;
+ if(cart[id]<=0)delete cart[id];
+ updateCount();
+ renderCart();
+}
+
+function checkout(){
+ if(!Object.keys(cart).length){
+  toast("سبد خرید خالی است");
+  return;
+ }
+ toast("این نسخه نمایشی است؛ درگاه پرداخت متصل نیست.");
+}
+
+function sendSupport(e){
+ e.preventDefault();
+ toast("پیام در نسخه نمایشی ثبت شد!");
+ e.target.reset();
+}
+
+function toast(t){
+ let x=document.getElementById("toast");
+ x.textContent=t;
+ x.classList.add("show");
+ setTimeout(()=>x.classList.remove("show"),2500);
+}
+
+document.getElementById("search").addEventListener("input",renderFoods);
+renderFoods();
+</script>
+</body>
+</html>

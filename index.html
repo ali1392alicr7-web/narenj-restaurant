@@ -61,4 +61,23 @@ function addReview(e){e.preventDefault();reviews.unshift({name:document.getEleme
 function sendSupport(e){e.preventDefault();toast("پیام در نسخه نمایشی ثبت شد");e.target.reset()}
 function resetDemo(){if(!confirm("داده‌های منو، سفارش‌ها و نظرات به حالت اولیه برگردند؟"))return;localStorage.removeItem("narenjFoods");localStorage.removeItem("narenjOrders");localStorage.removeItem("narenjReviews");localStorage.removeItem("narenjFavs");data=defaultFoods;orders=[];reviews=[];favorites=[];renderFoods();renderAdmin();renderReviews();toast("داده‌ها بازنشانی شدند")}
 document.getElementById("search").addEventListener("input",renderFoods);renderCats();renderFoods();updateCount();
-</script></body></html>
+</script>
+<style>
+/* ارتقای نارنج بدون تغییر طراحی اصلی */
+.food-card{transition:transform .22s,box-shadow .22s}.food-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(255,107,34,.13)}
+.food-card img{transition:transform .35s}.food-card:hover img{transform:scale(1.035)}
+.food-content{position:relative}.food-card .food-content h3{display:flex;align-items:center;gap:6px}
+#narenjExtraFilters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
+#narenjExtraFilters button{border:1px solid #eee;background:white;border-radius:13px;padding:10px 14px;font-weight:800;color:#444;transition:.2s}
+#narenjExtraFilters button:hover,#narenjExtraFilters button.on{background:#ff6b22;color:white;border-color:#ff6b22}
+.food-card .add{box-shadow:0 4px 12px rgba(255,107,34,.2)}
+@media(max-width:700px){#narenjExtraFilters button{flex:1;min-width:120px}}
+</style>
+<script>
+let narenjOnlyFavs=false,narenjSort='default';
+(function(){const menu=document.getElementById('menu');const filters=document.createElement('div');filters.id='narenjExtraFilters';filters.innerHTML='<button id="narenjFavFilter" onclick="narenjOnlyFavs=!narenjOnlyFavs;this.classList.toggle(\'on\',narenjOnlyFavs);renderFoods()">♡ فقط علاقه‌مندی‌ها</button><button onclick="narenjSort=\'low\';renderFoods()">قیمت: ارزان‌تر</button><button onclick="narenjSort=\'high\';renderFoods()">قیمت: گران‌تر</button><button onclick="narenjSort=\'default\';renderFoods()">ترتیب اصلی</button>';document.getElementById('categories').after(filters)})();
+const narenjOriginalRenderFoods=renderFoods;
+renderFoods=function(){let q=document.getElementById('search').value.trim().toLowerCase();let list=data.filter(f=>(category==='همه'||f.cat===category)&&(f.name.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q))&&(!narenjOnlyFavs||favorites.includes(f.id)));if(narenjSort==='low')list.sort((a,b)=>a.price-b.price);if(narenjSort==='high')list.sort((a,b)=>b.price-a.price);document.getElementById('foods').innerHTML=list.map(f=>`<div class="food-card"><img src="${f.img||placeholder()}" alt="${esc(f.name)}" onerror="this.src='${placeholder()}'"><div class="food-content"><h3>${esc(f.name)}</h3><p>${esc(f.desc||'')}</p><div class="food-bottom"><span class="price">${money(f.price)}</span><div><button class="fav" onclick="toggleFav(${f.id})" title="علاقه‌مندی">${favorites.includes(f.id)?'♥':'♡'}</button><button class="add" onclick="addCart(${f.id})">+</button></div></div></div></div>`).join('')||'<p style="padding:20px">چیزی پیدا نشد؛ فیلترها رو تغییر بده 🧡</p>'};
+</script>
+
+</body></html>

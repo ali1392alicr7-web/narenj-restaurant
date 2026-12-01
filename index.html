@@ -4,749 +4,371 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>نارنج | سفارش آنلاین</title>
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-:root{--o:#ff6b22;--dark:#242424;--cream:#fffaf6;--muted:#777;--line:#eee}
-body{font-family:Vazirmatn,sans-serif;background:var(--cream);color:var(--dark)}
+:root{--orange:#ff7625;--light:#fff8f2;--dark:#30251e;--border:#f0e4db}
+body{font-family:Vazirmatn;background:var(--light);color:var(--dark)}
 button,input,textarea,select{font-family:inherit}
-button{cursor:pointer;border:0}
-header{background:#fff;position:sticky;top:0;z-index:20;padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.logo{font-size:27px;font-weight:900;color:var(--o)}
-nav{display:flex;gap:5px;flex-wrap:wrap}
-nav button{background:transparent;padding:10px 12px;border-radius:12px;font-weight:700;color:#444}
-nav button:hover{background:#fff0e6;color:var(--o)}
-.cartbtn,.primary{background:var(--o);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800}
-.page{display:none;animation:fade .25s}
-.page.active{display:block}
-@keyframes fade{from{opacity:.2;transform:translateY(8px)}to{opacity:1;transform:none}}
-.hero{margin:28px auto;width:90%;min-height:300px;background:linear-gradient(120deg,#ff762d,#ff9b50);border-radius:28px;padding:35px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
-.hero h1{font-size:clamp(25px,4vw,40px);line-height:1.6}
-.hero p{margin:10px 0 22px}
-.hero button{background:white;color:var(--o);padding:13px 20px;border-radius:14px;font-weight:900}
-.hero img{width:280px;height:230px;object-fit:cover;border-radius:24px}
-.section{width:90%;margin:32px auto}
-.title{font-size:27px;font-weight:900;margin-bottom:20px}
-.search{width:100%;padding:15px 18px;border:1px solid var(--line);border-radius:15px;background:white;margin:10px 0 20px;outline:none}
-.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}
-.category{padding:10px 16px;border-radius:13px;background:#fff;border:1px solid var(--line);font-weight:700}
-.category.active,.category:hover{background:var(--o);color:white}
-#narenjExtraFilters{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px}
-#narenjExtraFilters button{border:1px solid #eee;background:white;border-radius:13px;padding:10px 14px;font-weight:800;color:#444;transition:.2s}
-#narenjExtraFilters button:hover,#narenjExtraFilters button.on{background:var(--o);color:white;border-color:var(--o)}
-.foods{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.food-card,.panel{background:white;border:1px solid #f0ece7;border-radius:22px;overflow:hidden;box-shadow:0 4px 18px #00000005}
-.food-card{transition:.25s}
-.food-card:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(255,107,34,.13)}
-.food-card img{width:100%;height:180px;object-fit:cover;transition:transform .35s}
-.food-card:hover img{transform:scale(1.035)}
-.food-content{padding:16px}
-.food-content h3{margin-bottom:7px}
-.food-content p{color:var(--muted);font-size:13px;min-height:40px}
-.food-bottom{display:flex;justify-content:space-between;align-items:center;margin-top:15px}
-.price{color:var(--o);font-weight:900}
-.add{background:var(--o);color:white;width:40px;height:40px;border-radius:13px;font-size:22px;box-shadow:0 4px 12px rgba(255,107,34,.2)}
-.fav{background:#fff0e6;color:var(--o);padding:8px 10px;border-radius:10px;margin-left:6px}
-.banner{background:#fff0e6;padding:24px;border-radius:20px;color:#a54c16;margin-top:25px}
-.panel{padding:22px;margin-bottom:18px}
-.back{padding:11px 16px;border-radius:12px;background:#fff0e6;color:var(--o);font-weight:800;margin-bottom:20px}
-.cart-item{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding:16px 0}
-.cart-item img{width:80px;height:80px;object-fit:cover;border-radius:14px}
-.cart-info{flex:1}
-.cart-info p{color:var(--o);font-weight:800;margin-top:5px}
-.qty{display:flex;align-items:center;gap:9px}
-.qty button{width:30px;height:30px;background:#fff0e6;color:var(--o);border-radius:9px;font-weight:900}
-.total{font-weight:900;font-size:20px;margin:15px 0}
-.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
-input,textarea,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:13px;margin:8px 0;outline:none;background:white}
-textarea{min-height:100px}
-input:focus,textarea:focus,select:focus{border-color:var(--o)}
-.primary{width:100%;margin-top:8px}
-.aboutgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
-.aboutbox{background:#fff5ee;padding:22px;border-radius:20px}
-.aboutbox h3{color:var(--o);margin-bottom:8px}
-.review{border-bottom:1px solid var(--line);padding:12px 0}
-.stars{color:#e79b12}
-footer{background:#242424;color:#fff;padding:30px 6%;margin-top:50px;border-radius:28px 28px 0 0}
-footer p{color:#bbb;margin-top:8px}
-.toast{position:fixed;bottom:20px;left:20px;background:#242424;color:white;padding:13px 18px;border-radius:13px;z-index:99;opacity:0;transform:translateY(20px);transition:.3s;pointer-events:none}
-.toast.show{opacity:1;transform:none}
-.admin-note{font-size:13px;color:#9a5b25;background:#fff4e8;padding:12px;border-radius:12px;margin-bottom:15px}
-.order{border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
-.order small{color:var(--muted)}
-.track-step{padding:13px;margin:8px 0;border-radius:12px;background:#f7f7f7}
-.track-step.current{background:#fff0e6;color:var(--o);font-weight:900;border:1px solid #ffdfc9}
-
+button{cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px)}
+.hidden{display:none!important}
+header{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(10px);z-index:100;border-bottom:1px solid var(--border)}
+nav{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;padding:12px}
+nav button{border:0;background:transparent;padding:10px;border-radius:12px}
+nav button:hover{background:#fff0e5;color:var(--orange)}
+.logo{text-align:center;font-size:28px;font-weight:900;color:var(--orange);padding:12px}
+.container{max-width:1200px;margin:auto;padding:20px}
+.btn{border:0;border-radius:14px;padding:12px 18px;background:linear-gradient(135deg,#ff7625,#ffab62);color:white;font-weight:800}
+.secondary{background:white;color:var(--dark);border:1px solid var(--border)}
+input,textarea,select{width:100%;padding:13px;border-radius:13px;border:1px solid var(--border);background:white;margin:8px 0;outline:none}
+input:focus,textarea:focus{border-color:var(--orange)}
+.box{background:white;border:1px solid var(--border);padding:20px;border-radius:22px;margin:15px 0}
+.title{font-size:25px;font-weight:900;margin:25px 0}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:25px;align-items:center;padding:30px 0}
+.hero h1{font-size:45px;line-height:1.8}
+.hero h1 span{color:var(--orange)}
+.hero p{line-height:2;color:#888;margin:15px 0}
+.hero img{width:100%;height:320px;object-fit:cover;border-radius:25px}
+.slider{height:350px;position:relative;overflow:hidden;border-radius:25px;margin:25px 0;direction:ltr}
+.slides{display:flex;height:100%;transition:.6s}
+.slide{min-width:100%;position:relative}
+.slide img{width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.slide-text{position:absolute;right:8%;top:50%;transform:translateY(-50%);color:white;direction:rtl}
+.slide-text h2{font-size:35px;margin-bottom:15px}
+.slider button.arrow{position:absolute;top:45%;background:#ffffff50;color:white;border:0;padding:12px;border-radius:50%;z-index:2}
+.arrow.left{left:15px}.arrow.right{right:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.categories{display:flex;gap:10px;overflow:auto;margin:15px 0}
+.categories button{white-space:nowrap;border:1px solid var(--border);background:white;border-radius:25px;padding:10px 20px}
+.categories button.active{background:var(--orange);color:white}
+.food{background:white;border:1px solid var(--border);border-radius:23px;overflow:hidden;transition:.3s}
+.food:hover{transform:translateY(-5px);box-shadow:0 15px 30px #ff762522}
+.food img{width:100%;height:210px;object-fit:cover}
+.food-content{padding:17px}
+.food-content p{color:#888;margin:10px 0}
+.price{color:var(--orange);font-weight:900}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.heart{background:white;border:1px solid var(--border);border-radius:12px;padding:10px}
+.heart.active{color:red}
+.floating{position:fixed;bottom:20px;right:20px;z-index:200;border:0;background:var(--orange);color:white;border-radius:40px;padding:15px 22px;font-weight:900;box-shadow:0 10px 30px #ff762555}
+.cart-item{display:grid;grid-template-columns:100px 1fr;gap:15px;align-items:center}
+.cart-item img{width:100px;height:100px;object-fit:cover;border-radius:15px}
+.qty{display:flex;align-items:center;gap:10px;margin-top:10px}
+.qty button{background:#fff0e5;border:0;padding:8px 12px;border-radius:10px}
+.coupon{background:#fff5e9;padding:18px;border:1px dashed #ffb37d;border-radius:20px;margin:20px 0}
+.line{display:flex;justify-content:space-between;margin:12px 0}
+.total{font-size:20px;font-weight:900;color:var(--orange)}
+.progress{display:flex;direction:rtl;position:relative;margin:30px 0}
+.progress:before{content:"";position:absolute;right:5%;left:5%;height:5px;background:#eee;top:18px}
+.progress-fill{position:absolute;right:5%;top:18px;height:5px;background:var(--orange);transition:.5s}
+.step{position:relative;flex:1;text-align:center;z-index:2}
+.circle{width:38px;height:38px;border-radius:50%;margin:auto;background:#eee;display:flex;align-items:center;justify-content:center}
+.step.done .circle{background:var(--orange);color:white}
+.step.current .circle{background:white;border:3px solid var(--orange;color:var(--orange))}
+.step small{display:block;font-size:11px;margin-top:10px}
+.progress-detail{background:#fff5e9;border-radius:15px;padding:15px;line-height:2}
+.toast{position:fixed;top:90px;left:20px;background:#30251e;color:white;padding:15px;border-radius:15px;z-index:999}
+footer{text-align:center;background:#30251e;color:white;padding:40px;margin-top:50px}
+footer p{margin:10px}
 @media(max-width:700px){
-header{padding:12px 4%}
-nav{width:100%;justify-content:space-between}
-nav button{font-size:12px;padding:8px}
-.hero{width:92%;padding:22px;min-height:220px}
-.hero img{width:120px;height:130px}
-.section{width:92%}
-.foods{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.food-card img{height:130px}
-.food-content{padding:11px}
-.food-content h3{font-size:15px}
-.food-content p{font-size:11px}
-.price{font-size:12px}
-.add{width:34px;height:34px}
-.cart-item{flex-wrap:wrap}
-#narenjExtraFilters button{flex:1;min-width:120px}
-}
-@media(max-width:390px){
-.foods{grid-template-columns:1fr}
-.hero img{width:95px}
+.hero{grid-template-columns:1fr}.hero h1{font-size:32px}
+.hero img{height:230px}.slider{height:250px}
+.slide-text h2{font-size:23px}
+.container{padding:12px}
+.cart-item{grid-template-columns:80px 1fr}
+.cart-item img{width:80px;height:80px}
+.step small{font-size:9px}
+.circle{width:32px;height:32px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-<div class="logo">نارنج<span style="color:#222">.</span></div>
-
+<div class="logo">🍊 نارنج</div>
 <nav>
-<button onclick="showPage('home')">خانه</button>
-<button onclick="showPage('about')">درباره ما</button>
-<button onclick="showPage('support')">پشتیبانی</button>
-<button onclick="showPage('reviews')">نظرات</button>
-<button onclick="showPage('track')">پیگیری</button>
-<button onclick="showPage('admin')">مدیریت</button>
+<button onclick="page('home')">خانه</button>
+<button onclick="page('history')">سفارش‌ها</button>
+<button onclick="page('track')">پیگیری</button>
+<button onclick="page('reviews')">نظرات</button>
+<button onclick="page('support')">پشتیبانی</button>
+<button onclick="page('about')">درباره ما</button>
+<button onclick="page('admin')">مدیریت</button>
 </nav>
-
-<button class="cartbtn" onclick="showPage('cart')">
-🛒 <span id="cartCount">0</span>
-</button>
 </header>
 
-<!-- HOME -->
+<main class="container">
 
-<div id="home" class="page active">
-
-<div class="hero">
+<div id="home">
+<section class="hero">
 <div>
-<h1>یه طعم خوشمزه<br>یه حال خوب! 🍔</h1>
-<p>غذای مورد علاقه‌تو راحت سفارش بده.</p>
-<button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">مشاهده منو</button>
+<h1>طعم خوش زندگی<br>با <span>نارنج</span></h1>
+<p>غذاهای خوشمزه، تازه و متفاوت را با نارنج تجربه کنید.</p>
+<button class="btn" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">مشاهده منو</button>
 </div>
-<img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=700&q=80" alt="پیتزا">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1000&q=85">
+</section>
+
+<div class="slider">
+<div class="slides" id="slides">
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=85">
+<div class="slide-text"><h2>پیتزای خوشمزه 🍕</h2><button class="btn" onclick="scrollMenu()">سفارش</button></div>
+</div>
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85">
+<div class="slide-text"><h2>برگرهای ویژه 🍔</h2><button class="btn" onclick="scrollMenu()">سفارش</button></div>
+</div>
+<div class="slide">
+<img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=1200&q=85">
+<div class="slide-text"><h2>تازه و خوشمزه</h2><button class="btn" onclick="scrollMenu()">مشاهده</button></div>
+</div>
+</div>
+<button class="arrow right" onclick="move(-1)">❯</button>
+<button class="arrow left" onclick="move(1)">❮</button>
 </div>
 
-<div class="section" id="menu">
-<h2 class="title">منوی خوشمزه ما 🍟</h2>
-<input class="search" id="search" placeholder="🔍 دنبال چی می‌گردی؟">
+<div id="menu">
+<h2 class="title">🍽️ منوی نارنج</h2>
+<input id="search" placeholder="جستجوی غذا..." oninput="renderFoods()">
 <div class="categories" id="categories"></div>
-
-<div id="narenjExtraFilters">
-<button id="narenjFavFilter" onclick="toggleOnlyFavs()">♡ فقط علاقه‌مندی‌ها</button>
-<button onclick="narenjSort='low';renderFoods()">قیمت: ارزان‌تر</button>
-<button onclick="narenjSort='high';renderFoods()">قیمت: گران‌تر</button>
-<button onclick="narenjSort='default';renderFoods()">ترتیب اصلی</button>
+<div class="row">
+<button class="btn secondary" onclick="favoriteMode=!favoriteMode;renderFoods()">❤️ علاقه‌مندی‌ها</button>
+<select id="sort" onchange="renderFoods()" style="max-width:200px">
+<option value="">ترتیب پیش‌فرض</option>
+<option value="low">ارزان‌تر</option>
+<option value="high">گران‌تر</option>
+</select>
 </div>
-
-<div class="foods" id="foods"></div>
-<div class="banner">✨ کیفیت بالا، طعم عالی و ارسال راحت!</div>
-</div>
-</div>
-
-<!-- CART -->
-
-<div id="cart" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h2 class="title">سبد خرید 🛒</h2>
-<div class="panel" id="cartItems"></div>
-
-<div class="panel">
-<div id="cartSummary"></div>
-<h3>اطلاعات تحویل</h3>
-
-<div class="formgrid">
-<input id="custName" placeholder="نام و نام خانوادگی" autocomplete="name">
-<input id="custPhone" placeholder="شماره تماس" autocomplete="tel">
-<input id="custAddress" placeholder="آدرس کامل">
-</div>
-
-<textarea id="custNote" placeholder="توضیحات سفارش (اختیاری)"></textarea>
-<button class="primary" onclick="checkout()">ثبت سفارش آزمایشی</button>
-</div>
+<div class="grid" id="foods"></div>
 </div>
 </div>
 
-<!-- ABOUT -->
-
-<div id="about" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h1 class="title">درباره نارنج 🧡</h1>
-
-<div class="panel">
-<h2 style="color:var(--o);margin-bottom:12px">داستان ما</h2>
-<p style="line-height:2.4;color:#555">
-نارنج با هدف ایجاد تجربه‌ای ساده، سریع و خوشمزه برای سفارش غذا طراحی شده.
-ما باور داریم غذای خوب می‌تونه روز آدم رو بهتر کنه.
-</p>
+<div id="cart" class="hidden">
+<h2 class="title">🛒 سبد خرید</h2>
+<div id="cartItems"></div>
+<div id="checkoutBox" class="box hidden">
+<div class="coupon">
+<b>🎁 کد تخفیف</b>
+<p>کد NARENJ20 — تخفیف ۲۰٪ برای خرید بالای ۲۰۰ هزار تومان</p>
+<input id="couponInput" placeholder="کد تخفیف">
+<button class="btn" onclick="applyCoupon()">اعمال تخفیف</button>
+<button class="btn secondary hidden" id="removeCoupon" onclick="discount=0;calculate()">حذف تخفیف</button>
+<p id="couponMsg"></p>
 </div>
-
-<div class="aboutgrid">
-<div class="aboutbox"><h3>🍊 کیفیت</h3><p>تمرکز روی کیفیت، طعم و تجربه خوب مشتری.</p></div>
-<div class="aboutbox"><h3>⚡ سرعت</h3><p>تجربه سفارش آسان و سریع.</p></div>
-<div class="aboutbox"><h3>💛 رضایت</h3><p>ساختن تجربه‌ای خوشایند برای همه.</p></div>
-</div>
+<div id="totalBox"></div>
+<button class="btn" style="width:100%" onclick="checkout()">ثبت سفارش</button>
 </div>
 </div>
 
-<!-- SUPPORT -->
-
-<div id="support" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h1 class="title">پشتیبانی 💬</h1>
-
-<div class="panel">
-<h3>پیام به پشتیبانی</h3>
-<form onsubmit="sendSupport(event)">
-<input id="supportName" placeholder="نام شما" required>
-<input id="supportSubject" placeholder="موضوع پیام" required>
-<textarea id="supportMessage" placeholder="متن پیام..." required></textarea>
-<button class="primary">ثبت پیام آزمایشی</button>
-</form>
-</div>
-
-<div class="panel">
-<h3 style="color:var(--o)">راه‌های ارتباطی</h3>
-<p style="margin-top:12px">📧 support@narenj.example</p>
-<p style="margin-top:12px">☎️ ۰۹۰۰۰۰۰۰۰۰۰</p>
-<small>اطلاعات نمونه هستند.</small>
-</div>
+<div id="track" class="hidden">
+<h2 class="title">📦 پیگیری سفارش</h2>
+<div class="box">
+<input id="trackInput" placeholder="کد پیگیری ۶ رقمی">
+<button class="btn" onclick="trackOrder()">پیگیری</button>
+<div id="trackResult"></div>
 </div>
 </div>
 
-<!-- REVIEWS -->
+<div id="history" class="hidden">
+<h2 class="title">📋 سفارش‌های من</h2>
+<div id="historyItems"></div>
+</div>
 
-<div id="reviews" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h1 class="title">نظر مشتریان ⭐</h1>
+<div id="about" class="hidden">
+<h2 class="title">درباره نارنج 🍊</h2>
+<div class="box">
+<p style="line-height:2.5">نارنج تجربه‌ای ساده و خوشمزه از سفارش آنلاین غذاست. با ما طعم غذاهای تازه را تجربه کنید.</p>
+</div>
+</div>
 
-<div class="panel">
+<div id="support" class="hidden">
+<h2 class="title">پشتیبانی</h2>
+<div class="box">
+<input id="supportName" placeholder="نام">
+<input id="supportSubject" placeholder="موضوع">
+<textarea id="supportText" placeholder="پیام"></textarea>
+<button class="btn" onclick="sendSupport()">ارسال</button>
+</div>
+</div>
+
+<div id="reviews" class="hidden">
+<h2 class="title">⭐ نظرات</h2>
+<div class="box">
+<input id="reviewName" placeholder="نام">
+<select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
+<textarea id="reviewText" placeholder="نظر شما"></textarea>
+<button class="btn" onclick="addReview()">ثبت نظر</button>
+</div>
 <div id="reviewList"></div>
 </div>
 
-<div class="panel">
-<h3>ثبت نظر</h3>
-<form onsubmit="addReview(event)">
-<input id="reviewName" placeholder="نام (اختیاری)">
-<select id="reviewRating">
-<option value="5">۵ ستاره</option>
-<option value="4">۴ ستاره</option>
-<option value="3">۳ ستاره</option>
-<option value="2">۲ ستاره</option>
-<option value="1">۱ ستاره</option>
-</select>
-<textarea id="reviewText" placeholder="نظر شما..." required></textarea>
-<button class="primary">ثبت نظر</button>
-</form>
-</div>
+<div id="admin" class="hidden">
+<h2 class="title">⚙️ مدیریت نارنج</h2>
+<div id="adminLogin">
+<div class="box">
+<input type="password" id="adminPassword" placeholder="رمز مدیریت">
+<button class="btn" onclick="adminLogin()">ورود</button>
 </div>
 </div>
 
-<!-- TRACKING -->
-
-<div id="track" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h1 class="title">پیگیری سفارش 🍊</h1>
-
-<div class="panel">
-<p style="color:#777;margin-bottom:15px">
-شماره سفارش خود را وارد کنید.
-</p>
-
-<input id="trackCode" placeholder="۶ رقم آخر شماره سفارش" inputmode="numeric">
-
-<button class="primary" onclick="trackOrder()">پیگیری سفارش</button>
-
-<div id="trackResult" style="margin-top:20px"></div>
+<div id="adminPanel" class="hidden">
+<div class="box">
+<h3>➕ افزودن غذا</h3>
+<input id="newName" placeholder="نام غذا">
+<input id="newPrice" type="number" placeholder="قیمت">
+<input id="newImage" placeholder="لینک تصویر">
+<input id="newCategory" placeholder="دسته‌بندی">
+<textarea id="newDesc" placeholder="توضیحات"></textarea>
+<button class="btn" onclick="addFood()">ثبت غذا</button>
+</div>
+<h2 class="title">مدیریت سفارش‌ها</h2>
+<div id="adminOrders"></div>
+<h2 class="title">مدیریت غذاها</h2>
+<div id="adminFoods"></div>
+<h2 class="title">پیام‌ها</h2>
+<div id="adminMessages"></div>
 </div>
 </div>
-</div>
 
-<!-- ADMIN -->
+</main>
 
-<div id="admin" class="page">
-<div class="section">
-<button class="back" onclick="showPage('home')">← بازگشت</button>
-<h1 class="title">پنل مدیریت نارنج ⚙️</h1>
-
-<div class="admin-note">
-این پنل نمایشی است و اطلاعات فقط در همین مرورگر ذخیره می‌شود.
-برای مدیریت واقعی و دسترسی امن از چند دستگاه، به سرور و احراز هویت نیاز است.
-</div>
-
-<div class="panel">
-<h3>سفارش‌های ثبت‌شده</h3>
-<div id="ordersList"></div>
-</div>
-
-<div class="panel">
-<h3>افزودن غذا به منو</h3>
-
-<form onsubmit="addFood(event)">
-<div class="formgrid">
-<input id="newFoodName" placeholder="نام غذا" required>
-<input id="newFoodPrice" type="number" placeholder="قیمت (تومان)" required>
-<select id="newFoodCat">
-<option>پیتزا</option>
-<option>برگر</option>
-<option>پاستا</option>
-<option>سالاد</option>
-<option>نوشیدنی</option>
-<option>سایر</option>
-</select>
-<input id="newFoodImage" placeholder="آدرس تصویر (اختیاری)">
-</div>
-
-<textarea id="newFoodDesc" placeholder="توضیح غذا"></textarea>
-<button class="primary">افزودن غذا</button>
-</form>
-</div>
-
-<div class="panel">
-<h3>مدیریت منو</h3>
-<div id="manageFoods"></div>
-</div>
-
-<button class="primary" style="background:#555" onclick="resetDemo()">بازنشانی داده‌های آزمایشی</button>
-</div>
-</div>
+<button class="floating" id="floatingCart" onclick="page('cart')">🛒 سبد خرید <span id="cartCount">0</span></button>
 
 <footer>
-<div class="logo">نارنج.</div>
-<p>طعم خوب، حال خوب!</p>
-<p>این سایت یک پروژه نمایشی است.</p>
-<p style="text-align:center;margin-top:25px">© نارنج | همه حقوق محفوظ است</p>
+<h2>🍊 نارنج</h2>
+<p>طعم خوش زندگی</p>
 </footer>
 
-<div class="toast" id="toast"></div>
-
 <script>
-const defaultFoods=[
-{id:1,name:"پیتزا مخصوص",cat:"پیتزا",price:320000,desc:"پیتزای خوشمزه با پنیر فراوان",img:"https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=500&q=75"},
-{id:2,name:"برگر کلاسیک",cat:"برگر",price:240000,desc:"برگر با گوشت و سبزیجات تازه",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=75"},
-{id:3,name:"پاستا آلفردو",cat:"پاستا",price:260000,desc:"پاستای خامه‌ای و خوش طعم",img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=500&q=75"},
-{id:4,name:"سالاد سزار",cat:"سالاد",price:180000,desc:"سالاد تازه با سس مخصوص",img:"https://images.unsplash.com/photo-1546793665-c74683d8c8d1?auto=format&fit=crop&w=500&q=75"},
-{id:5,name:"پیتزا پپرونی",cat:"پیتزا",price:350000,desc:"پپرونی و پنیر کش‌دار",img:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=500&q=75"},
-{id:6,name:"چیزبرگر",cat:"برگر",price:290000,desc:"برگر ویژه با پنیر",img:"https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=500&q=75"},
-{id:7,name:"پاستا سبزیجات",cat:"پاستا",price:220000,desc:"پاستای تازه با سبزیجات",img:"https://images.unsplash.com/photo-1473093295043-cdd812d0e601?auto=format&fit=crop&w=500&q=75"},
-{id:8,name:"سالاد یونانی",cat:"سالاد",price:190000,desc:"ترکیبی تازه و خوشمزه",img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=500&q=75"}
-];
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+const money=n=>Number(n).toLocaleString("fa-IR")+" تومان";
+const escapeHTML=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){let e=document.createElement("div");e.className="toast";e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2500)}
 
-let data=load("narenjFoods",defaultFoods);
-let cart={};
-let category="همه";
-let orders=load("narenjOrders",[]);
-let reviews=load("narenjReviews",[]);
-let favorites=load("narenjFavs",[]);
-let narenjOnlyFavs=false;
-let narenjSort="default";
+let foods=read("n_foods",[
+{id:1,name:"پیتزا مخصوص",price:280000,category:"پیتزا",desc:"پیتزا با مواد تازه",image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=700&q=85"},
+{id:2,name:"برگر کلاسیک",price:220000,category:"برگر",desc:"برگر خوشمزه",image:"https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=700&q=85"},
+{id:3,name:"سیب زمینی",price:95000,category:"پیش غذا",desc:"سیب زمینی ترد",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=700&q=85"},
+{id:4,name:"سالاد",price:150000,category:"سالاد",desc:"سبزیجات تازه",image:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=700&q=85"},
+{id:5,name:"پیتزا سبزیجات",price:240000,category:"پیتزا",desc:"پیتزای سبزیجات",image:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=700&q=85"},
+{id:6,name:"برگر ویژه",price:300000,category:"برگر",desc:"برگر ویژه نارنج",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=700&q=85"},
+{id:7,name:"ساندویچ مرغ",price:190000,category:"ساندویچ",desc:"ساندویچ مرغ",image:"https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=700&q=85"},
+{id:8,name:"نوشیدنی",price:65000,category:"نوشیدنی",desc:"نوشیدنی خنک",image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85"}
+]);
 
-function load(k,d){
-try{return JSON.parse(localStorage.getItem(k))??d}
-catch{return d}
-}
+let cart=read("n_cart",[]),orders=read("n_orders",[]),favorites=read("n_favs",[]),reviews=read("n_reviews",[]),messages=read("n_support",[]);
+let discount=0,category="همه",favoriteMode=false,admin=false;
 
-function save(k,v){
-localStorage.setItem(k,JSON.stringify(v))
-}
+const stages=["ثبت سفارش","تأیید سفارش","آماده‌سازی","ارسال","تحویل"];
+const statuses=["در انتظار تایید","تأیید سفارش","در حال آماده‌سازی","ارسال شده","تحویل داده شده","لغو شده"];
+const icons=["📝","✔","🍳","🚚","🏁"];
+const stageMap={"در انتظار تایید":0,"تأیید سفارش":1,"در حال آماده‌سازی":2,"ارسال شده":3,"تحویل داده شده":4,"لغو شده":-1};
 
-function money(n){
-return Number(n).toLocaleString("fa-IR")+" تومان"
-}
-
-function toast(t){
-let x=document.getElementById("toast");
-x.textContent=t;
-x.classList.add("show");
-setTimeout(()=>x.classList.remove("show"),2400)
-}
-
-function showPage(p){
-document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
-document.getElementById(p).classList.add("active");
+function page(p){
+document.querySelectorAll("main>div").forEach(x=>x.classList.add("hidden"));
+$(p).classList.remove("hidden");
+$("floatingCart").style.display=p==="cart"?"none":"block";
 if(p==="cart")renderCart();
-if(p==="admin")renderAdmin();
+if(p==="history")renderHistory();
 if(p==="reviews")renderReviews();
+if(p==="admin")renderAdmin();
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
-function updateCount(){
-document.getElementById("cartCount").textContent=Object.values(cart).reduce((a,b)=>a+b,0)
+function scrollMenu(){$("menu").scrollIntoView({behavior:"smooth"})}
+function renderCategories(){
+let cs=["همه",...new Set(foods.map(f=>f.category))];
+$("categories").innerHTML=cs.map(c=>`<button class="${category===c?"active":""}" onclick="category='${c}';renderFoods()">${escapeHTML(c)}</button>`).join("");
 }
-
-function renderCats(){
-let cats=["همه","پیتزا","برگر","پاستا","سالاد","نوشیدنی","سایر"];
-document.getElementById("categories").innerHTML=cats.map(c=>`
-<button class="category ${c===category?"active":""}" onclick="filterCat('${c}')">${c}</button>
-`).join("");
-}
-
-function filterCat(c){
-category=c;
-renderCats();
-renderFoods();
-}
-
-function toggleOnlyFavs(){
-narenjOnlyFavs=!narenjOnlyFavs;
-document.getElementById("narenjFavFilter").classList.toggle("on",narenjOnlyFavs);
-renderFoods();
-}
-
 function renderFoods(){
-let q=document.getElementById("search").value.trim().toLowerCase();
-
-let list=data.filter(f=>
-(category==="همه"||f.cat===category)&&
-(f.name.toLowerCase().includes(q)||f.cat.toLowerCase().includes(q))&&
-(!narenjOnlyFavs||favorites.includes(f.id))
-);
-
-if(narenjSort==="low")list.sort((a,b)=>a.price-b.price);
-if(narenjSort==="high")list.sort((a,b)=>b.price-a.price);
-
-document.getElementById("foods").innerHTML=list.map(f=>`
-<div class="food-card">
-<img src="${f.img||placeholder()}" alt="${esc(f.name)}" onerror="this.src='${placeholder()}'">
+renderCategories();
+let q=$("search").value.toLowerCase();
+let arr=foods.filter(f=>(category==="همه"||f.category===category)&&(!favoriteMode||favorites.includes(f.id))&&(f.name.toLowerCase().includes(q)||f.desc.toLowerCase().includes(q)));
+if($("sort").value==="low")arr.sort((a,b)=>a.price-b.price);
+if($("sort").value==="high")arr.sort((a,b)=>b.price-a.price);
+$("foods").innerHTML=arr.map(f=>`
+<div class="food">
+<img src="${escapeHTML(f.image)}" onerror="this.src='https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=700&q=85'">
 <div class="food-content">
-<h3>${esc(f.name)}</h3>
-<p>${esc(f.desc||"")}</p>
-<div class="food-bottom">
-<span class="price">${money(f.price)}</span>
-<div>
-<button class="fav" onclick="toggleFav(${f.id})" title="علاقه‌مندی">${favorites.includes(f.id)?"♥":"♡"}</button>
-<button class="add" onclick="addCart(${f.id})">+</button>
+<h3>${escapeHTML(f.name)}</h3>
+<p>${escapeHTML(f.desc)}</p>
+<div class="price">${money(f.price)}</div>
+<div class="row" style="margin-top:15px">
+<button class="btn" onclick="addCart(${f.id})">افزودن 🛒</button>
+<button class="heart ${favorites.includes(f.id)?"active":""}" onclick="toggleFav(${f.id})">${favorites.includes(f.id)?"❤️":"🤍"}</button>
 </div>
 </div>
-</div>
-</div>
-`).join("")||"<p style='padding:20px'>چیزی پیدا نشد؛ فیلترها رو تغییر بده 🧡</p>";
+</div>`).join("")||"غذایی پیدا نشد";
 }
-
-function placeholder(){
-return "https://placehold.co/500x300/fff0e6/ff6b22?text=Food"
-}
-
-function esc(s){
-return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
-}
-
-function addCart(id){
-cart[id]=(cart[id]||0)+1;
-updateCount();
-toast("به سبد خرید اضافه شد 🧡")
-}
-
-function toggleFav(id){
-favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
-save("narenjFavs",favorites);
-renderFoods();
-toast(favorites.includes(id)?"به علاقه‌مندی‌ها اضافه شد":"از علاقه‌مندی‌ها حذف شد");
-}
-
+function toggleFav(id){favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);save("n_favs",favorites);renderFoods()}
+function addCart(id){let x=cart.find(a=>a.id===id);x?x.qty++:cart.push({id,qty:1});save("n_cart",cart);updateCount();toast("به سبد خرید اضافه شد")}
+function updateCount(){$("cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0)}
 function renderCart(){
-let entries=Object.entries(cart).filter(([id,q])=>q>0&&data.some(f=>f.id==id));
-let el=document.getElementById("cartItems");
-
-if(!entries.length){
-el.innerHTML="<p style='text-align:center;padding:25px;color:#777'>سبد خرید خالیه 🥲</p>";
-document.getElementById("cartSummary").innerHTML="";
-return;
+if(!cart.length){$("cartItems").innerHTML='<div class="box">سبد خرید خالی است</div>';$("checkoutBox").classList.add("hidden");discount=0;return}
+$("checkoutBox").classList.remove("hidden");
+$("cartItems").innerHTML=cart.map(x=>{let f=foods.find(a=>a.id===x.id);if(!f)return"";return `<div class="box cart-item"><img src="${escapeHTML(f.image)}"><div><b>${escapeHTML(f.name)}</b><p class="price">${money(f.price)}</p><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${x.qty}<button onclick="changeQty(${x.id},1)">+</button><button class="btn" onclick="removeCart(${x.id})">حذف</button></div></div></div>`}).join("");
+calculate();
 }
-
-el.innerHTML=entries.map(([id,q])=>{
-let f=data.find(x=>x.id==id);
-return `
-<div class="cart-item">
-<img src="${f.img||placeholder()}" onerror="this.src='${placeholder()}'">
-<div class="cart-info">
-<h3>${esc(f.name)}</h3>
-<p>${money(f.price*q)}</p>
-</div>
-<div class="qty">
-<button onclick="changeQty(${id},1)">+</button>
-<span>${q}</span>
-<button onclick="changeQty(${id},-1)">−</button>
-</div>
-</div>`;
-}).join("");
-
-let sub=entries.reduce((s,[id,q])=>s+data.find(x=>x.id==id).price*q,0);
-let del=25000;
-
-document.getElementById("cartSummary").innerHTML=`
-<p>جمع سفارش: ${money(sub)}</p>
-<p style="margin-top:10px">هزینه ارسال: ${money(del)}</p>
-<div class="total">مجموع: ${money(sub+del)}</div>`;
+function changeQty(id,n){let x=cart.find(a=>a.id===id);if(!x)return;x.qty+=n;if(x.qty<=0)cart=cart.filter(a=>a.id!==id);save("n_cart",cart);renderCart();updateCount()}
+function removeCart(id){cart=cart.filter(x=>x.id!==id);save("n_cart",cart);renderCart();updateCount()}
+function subtotal(){return cart.reduce((s,x)=>s+(foods.find(f=>f.id===x.id)?.price||0)*x.qty,0)}
+function calculate(){
+let sub=subtotal(),d=discount?sub*.2:0;
+$("totalBox").innerHTML=`<div class="line"><span>جمع محصولات</span><b>${money(sub)}</b></div><div class="line"><span>تخفیف</span><b>${money(d)}</b></div><div class="line"><span>ارسال</span><b>${money(sub?25000:0)}</b></div><hr><div class="line total"><span>مبلغ نهایی</span><span>${money(sub-d+(sub?25000:0))}</span></div>`;
 }
-
-function changeQty(id,d){
-cart[id]=(cart[id]||0)+d;
-if(cart[id]<=0)delete cart[id];
-updateCount();
-renderCart();
+function applyCoupon(){
+let code=$("couponInput").value.trim().toUpperCase();
+if(code==="NARENJ20"&&subtotal()>=200000){discount=1;$("couponMsg").textContent="🎉 تخفیف اعمال شد";$("removeCoupon").classList.remove("hidden")}
+else{discount=0;$("couponMsg").textContent=code==="NARENJ20"?"حداقل خرید ۲۰۰ هزار تومان":"کد نامعتبر";$("removeCoupon").classList.add("hidden")}
+calculate();
 }
-
 function checkout(){
-let entries=Object.entries(cart);
-
-if(!entries.length){
-toast("سبد خرید خالی است");
-return;
+if(!cart.length)return;
+let sub=subtotal(),code=String(Math.floor(100000+Math.random()*900000));
+let o={code,items:cart.map(x=>{let f=foods.find(a=>a.id===x.id);return{name:f.name,price:f.price,qty:x.qty}}),subtotal:sub,discount:discount?sub*.2:0,delivery:25000,total:sub-(discount?sub*.2:0)+25000,status:"در انتظار تایید",date:new Date().toLocaleString("fa-IR")};
+orders.unshift(o);save("n_orders",orders);cart=[];discount=0;save("n_cart",cart);updateCount();$("trackInput").value=code;$("trackResult").innerHTML=progressHTML(o)+detailsHTML(o);page("track");toast("سفارش ثبت شد");
 }
-
-let name=document.getElementById("custName").value.trim();
-let phone=document.getElementById("custPhone").value.trim();
-let address=document.getElementById("custAddress").value.trim();
-
-if(!name||!phone||!address){
-toast("نام، شماره و آدرس را وارد کنید");
-return;
+function progressHTML(o){
+let s=stageMap[o.status]??0;
+if(s<0)return'<div class="box">⛔ سفارش لغو شده</div>';
+let pct=s*25;
+return `<div class="box"><div class="row"><b>📦 وضعیت سفارش</b><strong class="price">${pct}٪</strong></div><div class="progress"><div class="progress-fill" style="width:${pct*.9}%"></div>${stages.map((t,i)=>`<div class="step ${i<s?"done":i===s?"current":""}"><div class="circle">${i<s?"✓":icons[i]}</div><small>${t}</small></div>`).join("")}</div><div class="progress-detail">${s===4?"🎉 سفارش تحویل شده است!":s===3?"🚚 سفارش در مسیر ارسال":s===2?"👨‍🍳 سفارش در حال آماده‌سازی":s===1?"✔ سفارش تأیید شده":"📝 سفارش ثبت شده و منتظر تأیید"}<br><small>این نمودار با تغییر وضعیت مدیریت به‌روز می‌شود.</small></div></div>`;
 }
-
-let items=entries.map(([id,q])=>{
-let f=data.find(x=>x.id==id);
-return {name:f.name,price:f.price,qty:q};
-});
-
-let subtotal=items.reduce((s,i)=>s+i.price*i.qty,0);
-
-let order={
-id:Date.now(),
-name,
-phone,
-address,
-note:document.getElementById("custNote").value,
-items,
-total:subtotal+25000,
-status:"در انتظار بررسی",
-date:new Date().toLocaleString("fa-IR")
-};
-
-orders.unshift(order);
-save("narenjOrders",orders);
-
-cart={};
-updateCount();
-
-document.getElementById("custName").value="";
-document.getElementById("custPhone").value="";
-document.getElementById("custAddress").value="";
-document.getElementById("custNote").value="";
-
-toast("سفارش آزمایشی ثبت شد! شماره "+String(order.id).slice(-6));
-showPage("track");
-document.getElementById("trackCode").value=String(order.id).slice(-6);
-trackOrder();
-}
-
-function trackOrder(){
-const code=document.getElementById("trackCode").value.trim();
-const result=document.getElementById("trackResult");
-
-if(!code){
-result.innerHTML="<p style='color:#ff6b22'>شماره سفارش را وارد کنید.</p>";
-return;
-}
-
-const order=orders.find(o=>String(o.id).slice(-6)===code);
-
-if(!order){
-result.innerHTML=`
-<div class="panel">
-<p style="color:#ff6b22;font-weight:800">سفارش پیدا نشد.</p>
-<p>شماره سفارش را دوباره بررسی کنید.</p>
-</div>`;
-return;
-}
-
-const stages=["در انتظار بررسی","در حال آماده‌سازی","ارسال شده","تحویل شده"];
-const cancelled=order.status==="لغو شده";
-
-result.innerHTML=`
-<div class="panel" style="border:1px solid #ff6b22">
-<h3 style="color:#ff6b22">سفارش #${String(order.id).slice(-6)}</h3>
-
-<p style="margin-top:12px"><strong>نام:</strong> ${esc(order.name)}</p>
-<p style="margin-top:8px"><strong>وضعیت:</strong> ${esc(order.status)}</p>
-<p style="margin-top:8px"><strong>مجموع:</strong> ${money(order.total)}</p>
-
-<div style="margin-top:20px">
-${cancelled?`
-<div class="track-step current">❌ سفارش لغو شده</div>
-`:stages.map(s=>`
-<div class="track-step ${s===order.status?"current":""}">
-${s===order.status?"🟠":"⚪"} ${s}
-</div>
-`).join("")}
-</div>
-
-<h4 style="margin-top:20px">اقلام سفارش</h4>
-${order.items.map(i=>`
-<p style="margin-top:10px">${esc(i.name)} × ${i.qty}</p>
-`).join("")}
-</div>`;
-}
-
-function addFood(e){
-e.preventDefault();
-
-let f={
-id:Date.now(),
-name:document.getElementById("newFoodName").value.trim(),
-price:Number(document.getElementById("newFoodPrice").value),
-cat:document.getElementById("newFoodCat").value,
-desc:document.getElementById("newFoodDesc").value.trim(),
-img:document.getElementById("newFoodImage").value.trim()||placeholder()
-};
-
-if(!f.name||!f.price||f.price<=0){
-toast("نام و قیمت معتبر وارد کنید");
-return;
-}
-
-data.push(f);
-save("narenjFoods",data);
-e.target.reset();
-renderFoods();
+function detailsHTML(o){return `<div class="box"><h3>سفارش ${o.code}</h3><p>${o.date}</p>${o.items.map(x=>`<p>${escapeHTML(x.name)} × ${x.qty} — ${money(x.price*x.qty)}</p>`).join("")}<hr><p>جمع: ${money(o.subtotal)}</p><p>تخفیف: ${money(o.discount)}</p><p>ارسال: ${money(o.delivery)}</p><h3 class="price">مبلغ نهایی: ${money(o.total)}</h3></div>`}
+function trackOrder(){let o=orders.find(x=>x.code===$("trackInput").value.trim());$("trackResult").innerHTML=o?progressHTML(o)+detailsHTML(o):"سفارش پیدا نشد"}
+function renderHistory(){$("historyItems").innerHTML=orders.map(o=>progressHTML(o)+detailsHTML(o)).join("")||"سفارشی ندارید"}
+function sendSupport(){let n=$("supportName").value.trim(),s=$("supportSubject").value.trim(),t=$("supportText").value.trim();if(!n||!s||!t)return toast("فیلدها را کامل کنید");messages.unshift({name:n,subject:s,text:t,date:new Date().toLocaleString("fa-IR")});save("n_support",messages);toast("پیام ارسال شد")}
+function addReview(){let n=$("reviewName").value.trim(),t=$("reviewText").value.trim();if(!n||!t)return toast("نام و نظر را وارد کنید");reviews.unshift({name:n,text:t,rating:Number($("rating").value)});save("n_reviews",reviews);renderReviews();toast("نظر ثبت شد")}
+function renderReviews(){$("reviewList").innerHTML=reviews.map(x=>`<div class="box"><b>${escapeHTML(x.name)}</b> ${"⭐".repeat(x.rating)}<p>${escapeHTML(x.text)}</p></div>`).join("")||"نظری ثبت نشده"}
+function adminLogin(){
+let password=$("adminPassword").value.trim();
+if(password==="narenj123"){
+admin=true;
+$("adminLogin").classList.add("hidden");
+$("adminPanel").classList.remove("hidden");
 renderAdmin();
-toast("غذا اضافه شد");
+toast("ورود موفق 🍊");
+}else toast("رمز اشتباه است");
 }
-
-function deleteFood(id){
-if(!confirm("این غذا حذف شود؟"))return;
-data=data.filter(f=>f.id!==id);
-save("narenjFoods",data);
-renderFoods();
-renderAdmin();
-}
-
 function renderAdmin(){
-document.getElementById("ordersList").innerHTML=orders.length?
-orders.map(o=>`
-<div class="order">
-<strong>سفارش #${String(o.id).slice(-6)}</strong> — ${esc(o.name)}
-<br>
-<small>${esc(o.date||"")} | ${esc(o.phone)} | ${esc(o.address)}</small>
-
-<p style="margin:8px 0">
-${o.items.map(i=>esc(i.name)+" × "+i.qty).join("، ")}
-| ${money(o.total)}
-</p>
-
-<label>وضعیت: </label>
-<select onchange="setStatus(${o.id},this.value)">
-${["در انتظار بررسی","در حال آماده‌سازی","ارسال شده","تحویل شده","لغو شده"].map(s=>`
-<option ${o.status===s?"selected":""}>${s}</option>
-`).join("")}
-</select>
-
-<button class="fav" onclick="deleteOrder(${o.id})">حذف سفارش</button>
-</div>
-`).join(""):"<p>هنوز سفارشی ثبت نشده.</p>";
-
-document.getElementById("manageFoods").innerHTML=data.map(f=>`
-<div class="cart-item">
-<img src="${f.img||placeholder()}" onerror="this.src='${placeholder()}'">
-<div class="cart-info">
-<strong>${esc(f.name)}</strong>
-<p>${money(f.price)}</p>
-</div>
-<button class="fav" onclick="deleteFood(${f.id})">حذف</button>
-</div>
-`).join("");
+if(!admin)return;
+$("adminLogin").classList.remove("hidden");
+$("adminPanel").classList.add("hidden");
+if(admin){$("adminLogin").classList.add("hidden");$("adminPanel").classList.remove("hidden")}
+$("adminOrders").innerHTML=orders.map(o=>`<div class="box"><b>کد ${o.code}</b><p>${o.status}</p><select onchange="changeStatus('${o.code}',this.value)">${statuses.map(s=>`<option ${o.status===s?"selected":""}>${s}</option>`).join("")}</select></div>`).join("")||"سفارشی نیست";
+$("adminFoods").innerHTML=foods.map(f=>`<div class="box row">${escapeHTML(f.name)} <button class="btn" onclick="deleteFood(${f.id})">حذف</button></div>`).join("");
+$("adminMessages").innerHTML=messages.map(m=>`<div class="box"><b>${escapeHTML(m.name)}</b><p>${escapeHTML(m.subject)}</p><p>${escapeHTML(m.text)}</p></div>`).join("");
 }
-
-function setStatus(id,s){
-orders=orders.map(o=>o.id===id?{...o,status:s}:o);
-save("narenjOrders",orders);
-toast("وضعیت به‌روز شد");
-}
-
-function deleteOrder(id){
-if(!confirm("سفارش حذف شود؟"))return;
-orders=orders.filter(o=>o.id!==id);
-save("narenjOrders",orders);
-renderAdmin();
-}
-
-function renderReviews(){
-document.getElementById("reviewList").innerHTML=reviews.length?
-reviews.map(r=>`
-<div class="review">
-<strong>${esc(r.name||"مشتری نارنج")}</strong>
-<span class="stars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</span>
-<p style="margin-top:8px">${esc(r.text)}</p>
-</div>
-`).join(""):"هنوز نظری ثبت نشده؛ اولین نفر باشید!";
-}
-
-function addReview(e){
-e.preventDefault();
-
-reviews.unshift({
-name:document.getElementById("reviewName").value.trim(),
-rating:Number(document.getElementById("reviewRating").value),
-text:document.getElementById("reviewText").value.trim()
-});
-
-save("narenjReviews",reviews);
-e.target.reset();
-renderReviews();
-toast("نظر ثبت شد");
-}
-
-function sendSupport(e){
-e.preventDefault();
-toast("پیام در نسخه نمایشی ثبت شد");
-e.target.reset();
-}
-
-function resetDemo(){
-if(!confirm("داده‌های منو، سفارش‌ها و نظرات به حالت اولیه برگردند؟"))return;
-
-localStorage.removeItem("narenjFoods");
-localStorage.removeItem("narenjOrders");
-localStorage.removeItem("narenjReviews");
-localStorage.removeItem("narenjFavs");
-
-data=defaultFoods;
-orders=[];
-reviews=[];
-favorites=[];
-cart={};
-narenjOnlyFavs=false;
-narenjSort="default";
-
-renderFoods();
-renderAdmin();
-renderReviews();
-updateCount();
-renderCats();
-
-toast("داده‌ها بازنشانی شدند");
-}
-
-document.getElementById("search").addEventListener("input",renderFoods);
-document.getElementById("trackCode").addEventListener("input",function(){
-this.value=this.value.replace(/[^\d]/g,"");
-});
-
-renderCats();
-renderFoods();
-updateCount();
+function changeStatus(code,status){let o=orders.find(x=>x.code===code);if(o){o.status=status;save("n_orders",orders);renderAdmin();toast("وضعیت تغییر کرد")}}
+function addFood(){let n=$("newName").value.trim(),p=Number($("newPrice").value),i=$("newImage").value.trim(),c=$("newCategory").value.trim(),d=$("newDesc").value.trim();if(!n||!p||!i||!c||!d)return toast("تمام فیلدها را تکمیل کنید");foods.push({id:Date.now(),name:n,price:p,image:i,category:c,desc:d});save("n_foods",foods);renderFoods();renderAdmin();toast("غذا اضافه شد")}
+function deleteFood(id){foods=foods.filter(x=>x.id!==id);save("n_foods",foods);renderFoods();renderAdmin()}
+let slide=0;function move(n){slide=(slide+n+3)%3;$("slides").style.transform=`translateX(-${slide*100}%)`}
+setInterval(()=>move(1),5000);
+renderFoods();updateCount();
 </script>
 </body>
 </html>

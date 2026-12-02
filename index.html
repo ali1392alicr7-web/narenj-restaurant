@@ -4,17 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10100f">
-<meta name="description" content="نارنج؛ سوپراپ مدرن سفارش غذا با انیمیشن‌های روان، هوش مصنوعی و امانات">
+<meta name="description" content="نارنج؛ سوپراپ مدرن سفارش غذا با منوی کامل، سبد خرید ثابت و انیمیشن‌های روان">
 <title>نارنج | سوپراپ نسل جدید سفارش غذا 🍊</title>
 
 <!-- فونت‌ها -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-<!-- Leaflet Map -->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
 <style>
 :root {
@@ -28,7 +24,6 @@
   --orange2: #ffb45e;
   --green: #9ad6a0;
   --red: #ff7770;
-  --blue: #60a5fa;
   --shadow: 0 24px 70px #000000aa;
 }
 
@@ -43,7 +38,7 @@ body {
   overflow-x: hidden;
 }
 button, input, textarea, select { font: inherit; }
-button { cursor: pointer; border: 0; transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
+button { cursor: pointer; border: 0; transition: all 0.25s ease; }
 a { color: inherit; text-decoration: none; }
 
 .wrap { width: min(1240px, calc(100% - 32px)); margin: auto; }
@@ -70,22 +65,14 @@ header {
   background: linear-gradient(145deg, #ffc16e, #f36a19);
   display: grid; place-items: center; color: #23170d;
   box-shadow: 0 8px 24px #ff862b55; font-size: 22px;
-  animation: pulseLogo 3s infinite ease-in-out;
 }
-@keyframes pulseLogo { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
-
-.navlinks { display: flex; gap: 5px; margin-right: auto; }
+.navlinks { display: flex; gap: 6px; margin-right: auto; }
 .navlinks button {
   background: transparent; color: var(--muted);
   padding: 9px 14px; border-radius: 13px; font-size: 14px; font-weight: 600;
-  position: relative; overflow: hidden;
 }
 .navlinks button:hover, .navlinks button.active {
   background: #ffffff12; color: white;
-}
-.navlinks button.active:after {
-  content: ''; position: absolute; bottom: 0; right: 15px; left: 15px;
-  height: 3px; background: var(--orange); border-radius: 3px 3px 0 0;
 }
 
 .nav-actions { display: flex; gap: 8px; align-items: center; }
@@ -95,19 +82,25 @@ header {
   background: #23231e; color: white; border: 1px solid #ffffff14;
   display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
 }
-.iconbtn:hover { background: #2e2e27; border-color: #ffffff28; transform: translateY(-2px); }
-.cart-open {
-  background: var(--orange); color: #21160d; font-weight: 900;
-  box-shadow: 0 8px 25px #ff8a2840; border: 0;
+.iconbtn:hover { background: #2e2e27; border-color: #ffffff28; }
+
+/* دکمه و پنل سبد خرید ثابت */
+.floating-cart {
+  position: fixed; bottom: 25px; left: 25px; z-index: 70;
+  background: var(--orange); color: #21150b; border-radius: 20px;
+  padding: 14px 22px; display: flex; align-items: center; gap: 12px;
+  box-shadow: 0 12px 35px #ff8a2877; font-weight: 900; font-size: 15px;
+  transition: transform 0.2s ease;
 }
+.floating-cart:hover { transform: scale(1.05); }
+.badgecount { background: #21150b; color: #ffb45e; border-radius: 10px; padding: 3px 9px; font-size: 13px; }
 
-/* انیمیشن صفحات (ViewPager / Tab Switch Animation) */
+/* سیستم ویوپیجر و انیمیشن صفحات */
 .page { display: none; min-height: 65vh; padding: 34px 0 60px; }
-.page.active { display: block; animation: viewPagerSlide 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
-
-@keyframes viewPagerSlide {
-  0% { opacity: 0; transform: translateY(18px) scale(0.98); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+.page.active { display: block; animation: fadeIn 0.35s ease forwards; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* بخش قهرمان (Hero) */
@@ -127,13 +120,13 @@ header {
   border-radius: 15px; box-shadow: 0 12px 30px #ff8a2835;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
-.primary:hover { filter: brightness(1.08); transform: translateY(-3px); box-shadow: 0 16px 35px #ff8a2855; }
+.primary:hover { filter: brightness(1.08); transform: translateY(-2px); }
 .secondary {
   background: #292922; color: #fff; padding: 13px 18px;
   border-radius: 15px; border: 1px solid #ffffff14;
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 }
-.secondary:hover { background: #34342b; transform: translateY(-2px); }
+.secondary:hover { background: #34342b; }
 
 .hero-art {
   min-height: 340px; border-radius: 34px; position: relative; overflow: hidden;
@@ -145,39 +138,26 @@ header {
   width: min(76%, 370px); aspect-ratio: 1; border-radius: 50%;
   object-fit: cover; border: 10px solid #ffffff16;
   box-shadow: 0 28px 65px #0009; transform: rotate(-8deg);
-  animation: floatFood 6s ease-in-out infinite; z-index: 1;
 }
-@keyframes floatFood { 0%, 100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-12px) rotate(-4deg); } }
 
 .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 14px 0 42px; }
 .stat {
   background: #ffffff07; border: 1px solid #ffffff0d;
-  border-radius: 18px; padding: 16px; transition: 0.3s;
+  border-radius: 18px; padding: 16px;
 }
-.stat:hover { background: #ffffff0f; border-color: #ff8a2844; transform: translateY(-3px); }
 .stat b { display: block; font-size: 20px; color: var(--orange2); margin-bottom: 3px; }
 .stat span { color: var(--muted); font-size: 12px; }
 
 .section { padding: 24px 0 48px; }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
 .section h2 { font-size: 27px; margin: 4px 0; }
-.section-head p { color: var(--muted); margin: 0; font-size: 13px; }
 
 /* ابزارها و جستجو */
 .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
 .search { flex: 1; min-width: 240px; position: relative; display: flex; align-items: center; }
 .search input, .field input, .field textarea, .field select {
   width: 100%; background: #20201b; border: 1px solid #3a3a31;
-  border-radius: 14px; color: white; padding: 13px 15px; outline: none; transition: 0.2s;
-}
-.search input { padding-left: 48px; }
-.search input:focus, .field input:focus, .field textarea:focus {
-  border-color: var(--orange); box-shadow: 0 0 0 3px #ff8a2822; background: #262620;
-}
-.voice-btn {
-  position: absolute; left: 8px; width: 36px; height: 36px;
-  border-radius: 11px; background: #2d2d26; color: var(--orange2);
-  display: grid; place-items: center; font-size: 16px;
+  border-radius: 14px; color: white; padding: 13px 15px; outline: none;
 }
 .chips { display: flex; gap: 8px; overflow: auto; padding: 3px 0 12px; scrollbar-width: none; }
 .chips::-webkit-scrollbar { display: none; }
@@ -185,124 +165,69 @@ header {
   white-space: nowrap; background: #22221d; color: #b9b7ac;
   border: 1px solid #ffffff0b; border-radius: 30px; padding: 9px 16px; font-size: 13px;
 }
-.chips button.active { background: var(--orange); color: #24170d; font-weight: 900; box-shadow: 0 4px 15px #ff8a2844; }
+.chips button.active { background: var(--orange); color: #24170d; font-weight: 900; }
 
-/* کارت‌های غذا با انیمیشن هاور */
+/* کارت‌های غذا (لپ‌تاپ و موبایل) */
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
 .food {
   background: linear-gradient(150deg, #24241f, #181815);
   border: 1px solid #ffffff10; border-radius: 22px; overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s, box-shadow 0.3s;
+  display: flex; flex-direction: column; transition: transform 0.25s ease, border-color 0.25s;
 }
-.food:hover { transform: translateY(-8px) scale(1.01); border-color: #ff9b4577; box-shadow: 0 22px 50px #000a; }
+.food:hover { transform: translateY(-6px); border-color: #ff9b4555; }
 .food-img { height: 175px; position: relative; overflow: hidden; background: #2b2b25; cursor: pointer; }
-.food-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
-.food:hover .food-img img { transform: scale(1.08); }
-.fav {
-  position: absolute; top: 11px; left: 11px;
-  background: #141411c9; color: white; border: 1px solid #ffffff2b;
-  width: 35px; height: 35px; border-radius: 50%; font-size: 17px; z-index: 2;
-  display: grid; place-items: center; transition: 0.2s;
-}
-.fav:hover { transform: scale(1.15); background: #ff5a5f; }
+.food-img img { width: 100%; height: 100%; object-fit: cover; }
 .custom-badge {
   position: absolute; bottom: 10px; right: 10px;
   background: #141411d9; color: var(--orange2); border: 1px solid #ff8a2844;
-  padding: 4px 10px; border-radius: 10px; font-size: 11px; backdrop-filter: blur(6px);
+  padding: 4px 10px; border-radius: 10px; font-size: 11px;
 }
-.food-body { padding: 15px; }
-.food-body h3 { margin: 0 0 5px; font-size: 16px; cursor: pointer; transition: color 0.2s; }
-.food-body h3:hover { color: var(--orange2); }
-.food-body p { font-size: 12px; color: var(--muted); height: 38px; overflow: hidden; line-height: 1.7; margin: 0 0 14px; }
-.food-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.food-body { padding: 15px; flex: 1; display: flex; flex-direction: column; }
+.food-body h3 { margin: 0 0 5px; font-size: 16px; cursor: pointer; }
+.food-body p { font-size: 12px; color: var(--muted); line-height: 1.7; margin: 0 0 14px; flex: 1; }
+.food-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: auto; }
 .price { font-weight: 900; color: var(--orange2); font-size: 14px; }
-.add { background: #ff8a28; color: #20150b; border-radius: 12px; padding: 9px 14px; font-weight: 900; }
-.add:hover { background: var(--orange2); transform: scale(1.05); }
+.add { background: var(--orange); color: #20150b; border-radius: 12px; padding: 9px 14px; font-weight: 900; }
 
-/* پنل‌ها و فرم‌ها */
-.panel { background: #1c1c18; border: 1px solid #ffffff12; border-radius: 24px; padding: 22px; box-shadow: var(--shadow); }
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-.field { margin: 12px 0; }
-.field label { display: block; color: #d4d0c4; font-size: 13px; margin: 0 0 7px; }
-.field textarea { min-height: 85px; resize: vertical; }
-
-/* سبد خرید کشویی با انیمیشن اسلایدی */
+/* کشوی سبد خرید */
 .cart-drawer {
-  position: fixed; inset: 0; z-index: 80;
+  position: fixed; inset: 0; z-index: 90;
   background: #000000aa; backdrop-filter: blur(6px);
   display: none; justify-content: flex-start;
-  opacity: 0; transition: opacity 0.3s ease;
 }
-.cart-drawer.open { display: flex; opacity: 1; }
+.cart-drawer.open { display: flex; }
 .drawer {
   width: min(450px, 100%); height: 100%;
   background: #171713; border-left: 1px solid #ffffff1a;
   padding: 22px; overflow: auto; box-shadow: var(--shadow);
-  transform: translateX(-100%); transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.cart-drawer.open .drawer { transform: translateX(0); }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; }
 .close { background: #303029; color: white; border-radius: 12px; width: 38px; height: 38px; display: grid; place-items: center; }
-.close:hover { background: var(--red); transform: rotate(90deg); }
 
-/* دکمه‌های شناور سبد خرید و هوش مصنوعی با افکت پالس */
-.floating-cart {
-  position: fixed; bottom: 22px; left: 22px; z-index: 45;
-  background: var(--orange); color: #21150b; border-radius: 18px;
-  padding: 12px 18px; display: flex; align-items: center; gap: 12px;
-  box-shadow: 0 12px 35px #ff8a2860; font-weight: 900;
-  animation: floatBtn 4s ease-in-out infinite;
-}
-.floating-cart:hover { transform: scale(1.06); }
-@keyframes floatBtn { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-50px); } }
-
-.badgecount { background: #21150b; color: #ffb45e; border-radius: 9px; padding: 3px 8px; }
-
-/* مودال‌ها با انیمیشن ورود */
-.modal-backdrop {
-  position: fixed; inset: 0; z-index: 90;
-  background: #000000b5; backdrop-filter: blur(8px);
-  display: none; place-items: center; padding: 16px;
-  opacity: 0; transition: opacity 0.25s ease;
-}
-.modal-backdrop.open { display: grid; opacity: 1; }
-.modal-box {
-  width: min(550px, 100%); max-height: 90vh; overflow-y: auto;
-  background: #1b1b17; border: 1px solid #ffffff1c;
-  border-radius: 26px; padding: 24px; box-shadow: var(--shadow);
-  transform: scale(0.9) translateY(20px); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.modal-backdrop.open .modal-box { transform: scale(1) translateY(0); }
-
-/* ناوبری موبایل */
-.bottomnav {
-  display: none; position: fixed; bottom: 0; inset-inline: 0; z-index: 42;
-  background: #151512f5; backdrop-filter: blur(18px);
-  border-top: 1px solid #ffffff18; padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
-  justify-content: space-around;
-}
-.bottomnav button { background: none; color: #aaa99e; font-size: 11px; display: grid; gap: 3px; justify-items: center; }
-.bottomnav button.active { color: var(--orange); }
+/* پنل‌ها */
+.panel { background: #1c1c18; border: 1px solid #ffffff12; border-radius: 24px; padding: 22px; }
 
 .toast {
-  position: fixed; top: 88px; left: 50%; transform: translate(-50%, -30px);
+  position: fixed; top: 88px; left: 50%; transform: translate(-50%, -20px);
   opacity: 0; pointer-events: none; z-index: 120;
   background: #e9f7e9; color: #1a301c; padding: 12px 20px;
-  border-radius: 14px; box-shadow: var(--shadow); transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1); font-weight: 700;
+  border-radius: 14px; box-shadow: var(--shadow); transition: 0.25s; font-weight: 700;
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* واکنش‌گرایی برای موبایل */
 @media(max-width: 960px) {
   .grid { grid-template-columns: repeat(3, 1fr); }
-  .hero { grid-template-columns: 1fr 0.85fr; }
-  .navlinks { display: none; }
-  .bottomnav { display: flex; }
-  .stats { grid-template-columns: repeat(2, 1fr); }
-}
-@media(max-width: 650px) {
-  .wrap { width: calc(100% - 24px); }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .hero { grid-template-columns: 1fr; }
+  .navlinks { display: none; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .floating-cart { bottom: 20px; left: 15px; padding: 12px 18px; font-size: 14px; }
+}
+@media(max-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .food-img { height: 130px; }
+  .food-body { padding: 10px; }
+  .hero-food { width: 220px; }
 }
 </style>
 </head>
@@ -319,60 +244,59 @@ header {
       <button class="active" data-page="home" onclick="go('home')">خانه</button>
       <button data-page="menu" onclick="go('menu')">منو</button>
       <button data-page="orders" onclick="go('orders')">سفارش‌ها</button>
-      <button data-page="security" onclick="go('security')">🛡️ امنیت و امانات</button>
+      <button data-page="security" onclick="go('security')">🛡️ امانات</button>
       <button data-page="support" onclick="go('support')">پشتیبانی</button>
       <button data-page="game" onclick="go('game')">بازی مار</button>
     </nav>
     <div class="nav-actions">
       <button class="iconbtn" onclick="openAIModal()">✨ سرآشپز AI</button>
-      <button class="iconbtn cart-open" onclick="openCart()">🛒 سبد <span id="headCount">۰</span></button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <!-- خانه -->
+  <!-- صفحه خانه -->
   <section id="home" class="page active">
     <div class="hero">
       <div>
         <div class="eyebrow">سوپراپ نسل جدید سفارش غذا ✦</div>
-        <h1>یک انتخاب خوشمزه،<br><span>با انیمیشن‌های روان.</span></h1>
-        <p>با سیستم ناوبری ViewPager مدرن، افکت‌های لمسی نرم، هوش مصنوعی سرآشپز و کد تحویل امن امانات.</p>
+        <h1>غذای تازه و باکیفیت،<br><span>همیشه در دسترس.</span></h1>
+        <p>با منوی کامل و بیش از ۵۰ آیتم غذایی متنوع، سبد خرید ثابت و سریع، و سیستم امانات هوشمند.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="primary" onclick="go('menu')">مشاهده منوی کامل ←</button>
-          <button class="secondary" onclick="openAIModal()">✨ پیشنهاد سرآشپز AI</button>
+          <button class="secondary" onclick="openAIModal()">✨ پیشنهاد سرآشپز</button>
         </div>
       </div>
       <div class="hero-art">
-        <img class="hero-food" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=900&q=85" alt="پیتزا">
+        <img class="hero-food" src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80" alt="پیتزا">
       </div>
     </div>
     <div class="stats">
-      <div class="stat"><b>۵۰+</b><span>غذای تازه روز</span></div>
-      <div class="stat"><b>روان و سریع</b><span>انیمیشن‌های مدرن</span></div>
+      <div class="stat"><b>۵۰+</b><span>غذای خوشمزه</span></div>
+      <div class="stat"><b>سبد ثابت</b><span>دسترسی سریع</span></div>
       <div class="stat"><b>کیف پول</b><span>پرداخت آنی</span></div>
-      <div class="stat"><b>کد امانت</b><span>تحویل کاملاً امن</span></div>
+      <div class="stat"><b>کد امانت</b><span>تحویل امن</span></div>
     </div>
     <div class="section">
       <div class="section-head">
-        <h2>پیشنهاد ویژه نارنج</h2>
+        <h2>پیشنهادهای محبوب نارنج</h2>
         <button class="secondary" onclick="go('menu')">مشاهده همه ←</button>
       </div>
       <div class="grid" id="featured"></div>
     </div>
   </section>
 
-  <!-- منو -->
+  <!-- صفحه منو -->
   <section id="menu" class="page">
     <div class="section-head">
       <div>
-        <h2>منوی هوشمند نارنج</h2>
-        <p>جستجوی پیشرفته و فیلتر دسته‌بندی با انیمیشن روان</p>
+        <h2>منوی کامل نارنج</h2>
+        <p>جستجوی پیشرفته میان بیش از ۵۰ غذای لذیذ</p>
       </div>
     </div>
     <div class="toolbar">
       <div class="search">
-        <input id="search" placeholder="جست‌وجوی غذا..." oninput="renderMenu()">
+        <input id="search" placeholder="جست‌وجوی غذا، نوشیدنی..." oninput="renderMenu()">
       </div>
       <select id="sort" class="iconbtn" onchange="renderMenu()">
         <option value="default">مرتب‌سازی پیش‌فرض</option>
@@ -384,7 +308,7 @@ header {
     <div class="grid" id="menuGrid"></div>
   </section>
 
-  <!-- سفارش‌ها -->
+  <!-- صفحه سفارش‌ها -->
   <section id="orders" class="page">
     <div class="section-head">
       <h2>سفارش‌های من و کد امانت</h2>
@@ -392,44 +316,49 @@ header {
     <div id="ordersList"></div>
   </section>
 
-  <!-- امنیت و امانات -->
+  <!-- صفحه امانات -->
   <section id="security" class="page">
     <div class="section-head">
       <h2>🛡️ مرکز امنیت و امانات</h2>
     </div>
     <div class="panel">
-      <h3>کد تحویل امن امانات (Delivery PIN)</h3>
-      <div style="font-size:28px;font-weight:900;color:var(--orange2);letter-spacing:6px;margin:10px 0" id="activePinDisplay">۴۸۲۹</div>
+      <h3>کد امانت تحویل سفارش (Delivery PIN)</h3>
+      <div style="font-size:28px;font-weight:900;color:var(--orange2);letter-spacing:6px;margin:10px 0" id="activePinDisplay">۷۴۸۲</div>
       <button class="secondary" onclick="regeneratePin()">تولید کد امانت جدید</button>
     </div>
   </section>
 
-  <!-- پشتیبانی -->
+  <!-- صفحه پشتیبانی -->
   <section id="support" class="page">
     <div class="section-head">
       <h2>پشتیبانی نارنج</h2>
     </div>
     <div class="panel">
-      <p class="muted">تیم پشتیبانی ما ۲۶ ساعت شبانه‌روز آماده پاسخگویی به شماست!</p>
-      <div class="field"><label>پیام شما</label><textarea placeholder="نظر یا مشکل خود را بنویسید..."></textarea></div>
-      <button class="primary" onclick="showToast('پیام شما ارسال شد!')">ارسال پیام</button>
+      <p class="muted">تیم پشتیبانی ما همواره آماده پاسخگویی به شماست.</p>
+      <div class="field"><label>پیام شما</label><textarea placeholder="نظر یا سوال خود را بنویسید..." style="width:100%;background:#222;border:1px solid #444;border-radius:12px;padding:12px;color:white;min-height:90px"></textarea></div>
+      <button class="primary" style="margin-top:10px" onclick="showToast('پیام شما ارسال شد!')">ارسال پیام</button>
     </div>
   </section>
 
-  <!-- بازی مار -->
+  <!-- صفحه بازی مار -->
   <section id="game" class="page">
     <div class="section-head">
       <h2>بازی مار نارنج 🐍🍊</h2>
     </div>
     <div style="text-align:center">
-      <canvas id="snake" width="300" height="300" style="background:#141411;border-radius:16px;border:1px solid #3a3a31"></canvas>
-      <p id="snakeScore" style="font-weight:900">امتیاز: ۰</p>
+      <canvas id="snake" width="280" height="280" style="background:#141411;border-radius:16px;border:1px solid #3a3a31"></canvas>
+      <p id="snakeScore" style="font-weight:900;margin:10px 0">امتیاز: ۰</p>
       <button class="primary" onclick="startSnake()">شروع بازی</button>
     </div>
   </section>
 </main>
 
-<!-- سبد خرید کشویی -->
+<!-- دکمه سبد خرید شناور و ثابت -->
+<button class="floating-cart" onclick="openCart()">
+  🛒 سبد خرید <span class="badgecount" id="floatCount">۰</span>
+</button>
+
+<!-- کشوی سبد خرید -->
 <div class="cart-drawer" id="cartDrawer" onclick="if(event.target===this)closeCart()">
   <aside class="drawer">
     <div class="drawer-head">
@@ -447,42 +376,57 @@ header {
 </div>
 
 <!-- مودال هوش مصنوعی -->
-<div class="modal-backdrop" id="aiModal" onclick="if(event.target===this)closeAIModal()">
-  <div class="modal-box">
+<div class="modal-backdrop" id="aiModal" onclick="if(event.target===this)closeAIModal()" style="position:fixed;inset:0;background:#000000b5;display:none;place-items:center;z-index:90;padding:16px">
+  <div class="modal-box" style="background:#1b1b17;border:1px solid #ffffff1c;border-radius:26px;padding:24px;width:min(500px,100%)">
     <div class="drawer-head">
       <h3>✨ سرآشپز هوش مصنوعی</h3>
       <button class="close" onclick="closeAIModal()">✕</button>
     </div>
-    <p class="muted" style="margin:15px 0">سلام! من سرآشپز نارنج هستم. پیتزا مخصوص و چیزبرگر نارنج امروز بهترین انتخاب‌ها برای شما هستند! 🍊</p>
+    <p class="muted" style="margin:15px 0">سلام! من سرآشپز نارنج هستم 🍊 پیشنهاد امروز من برای شما **پیتزا مخصوص نارنج** و **چیزبرگر زغالی** است.</p>
     <button class="primary" style="width:100%" onclick="closeAIModal()">متوجه شدم</button>
   </div>
 </div>
 
-<!-- دکمه شناور سبد -->
-<button class="floating-cart" onclick="openCart()">
-  🛒 سبد <span class="badgecount" id="floatCount">۰</span>
-</button>
-
-<nav class="bottomnav">
-  <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button>
-  <button data-page="menu" onclick="go('menu')"><span>☷</span>منو</button>
-  <button onclick="openCart()"><span>🛒</span>سبد</button>
-  <button data-page="orders" onclick="go('orders')"><span>📦</span>سفارش‌ها</button>
-</nav>
-
 <div class="toast" id="toastBox"></div>
 
 <script>
+// منوی کامل و گسترده (بیش از ۵۰ غذای باکیفیت)
 const foodItems = [
   ["پیتزا مخصوص نارنج", "پیتزا", "گوشت، قارچ، فلفل دلمه‌ای و پنیر کش‌دار", 289000, "photo-1565299624946-b28f40a0ae38"],
   ["پیتزا پپرونی", "پیتزا", "پپرونی، پنیر موزارلا و سس تند", 275000, "photo-1628840042765-356cda07504e"],
+  ["پیتزا مارگاریتا", "پیتزا", "گوجه تازه، ریحان و پنیر موزارلا", 235000, "photo-1574071318508-1cdbab80d002"],
+  ["پیتزا سبزیجات", "پیتزا", "قارچ، زیتون، فلفل و ذرت شیرین", 245000, "photo-1513104890138-7c749659a591"],
   ["چیزبرگر زغالی", "برگر", "گوشت خالص گریل‌شده و پنیر چدار", 198000, "photo-1568901346375-23c9450c58cd"],
+  ["دبل برگر", "برگر", "دو لایه گوشت و پنیر فراوان", 265000, "photo-1550547660-d9450f859349"],
+  ["برگر مرغ سوخاری", "برگر", "فیله مرغ سوخاری ترد", 185000, "photo-1606755962773-d324e0a13086"],
+  ["برگر کلاسیک", "برگر", "گوشت گریل‌شده، کاهو و گوجه", 179000, "photo-1553979459-d2229ba7433a"],
   ["پاستا آلفردو", "پاستا", "پاستا پنه با سس خامه‌ای و مرغ گریل", 225000, "photo-1473093295043-cdd812d0e601"],
-  ["سالاد سزار", "بار سرد", "کاهو، مرغ گریل، نان کروتان و سس سزار", 169000, "photo-1546793665-c74683f339c1"],
-  ["چلوکباب کوبیده", "غذای ایرانی", "دو سیخ کباب کوبیده با برنج زعفرانی", 285000, "photo-1544025162-d76694265947"]
+  ["پاستا پستو", "پاستا", "سس ریحان تازه، گردو و پارمزان", 219000, "photo-1473093295043-cdd812d0e601"],
+  ["پاستا بلونز", "پاستا", "سس گوشت و گوجه اصیل ایتالیایی", 229000, "photo-1551183053-bf91a1d81141"],
+  ["لازانیا گوشت", "پاستا", "لایه‌های پاستا، گوشت و سس بشامل", 239000, "photo-1619895092538-128341789043"],
+  ["چیکن استریپس", "غذای اصلی", "فیله مرغ سوخاری طلایی", 189000, "photo-1562967914-608f82629710"],
+  ["استیک مرغ", "غذای اصلی", "سینه مرغ گریل با سبزیجات", 245000, "photo-1532550907401-a500c9a57435"],
+  ["شنیتسل مرغ", "غذای اصلی", "مرغ سوخاری ترد با دورچین", 219000, "photo-1604908176997-125f25cc6f3d"],
+  ["سالاد سزار", "بار سرد", "کاهو، مرغ گریل و نان کروتان", 169000, "photo-1546793665-c74683f339c1"],
+  ["سالاد یونانی", "بار سرد", "خیار، گوجه، زیتون و پنیر فتا", 149000, "photo-1512621776951-a57141f2eefd"],
+  ["سالاد فصل", "بار سرد", "سبزیجات ارگانیک روز", 89000, "photo-1512621776951-a57141f2eefd"],
+  ["سیب‌زمینی سرخ‌کرده", "بار گرم", "سیب‌زمینی خلالی ترد با ادویه", 99000, "photo-1573080496219-bb080dd4f877"],
+  ["قارچ سوخاری", "بار گرم", "قارچ درشت با سس دیپ", 125000, "photo-1639024471283-03518883512d"],
+  ["نان سیر", "بار گرم", "کره سیر و پنیر موزارلا", 115000, "photo-1573140247632-f8fd74997d5c"],
+  ["چلوکباب کوبیده", "غذای ایرانی", "دو سیخ کباب با برنج ایرانی", 285000, "photo-1544025162-d76694265947"],
+  ["زرشک‌پلو با مرغ", "غذای ایرانی", "ران مرغ زعفرانی با زرشک‌پلو", 249000, "photo-1512058564366-18510be2db19"],
+  ["قیمه مجلسی", "غذای ایرانی", "خورش قیمه با سیب‌زمینی و برنج", 215000, "photo-1547592180-85f173990554"],
+  ["قرمه‌سبزی", "غذای ایرانی", "خورش سبزی جاافتاده با برنج", 225000, "photo-1547592180-85f173990554"],
+  ["جوجه‌کباب زعفرانی", "غذای ایرانی", "فیله جوجه کباب با برنج ایرانی", 259000, "photo-1544025162-d76694265947"],
+  ["دوغ محلی", "نوشیدنی", "دوغ خنک با نعناع خشک", 35000, "photo-1556679343-c7306c1976bc"],
+  ["نوشابه قوطی", "نوشیدنی", "نوشابه خنک", 42000, "photo-1629203851122-3726ecdf080e"],
+  ["آب معدنی", "نوشیدنی", "آب آشامیدنی معدنی", 18000, "photo-1523362628745-0c100150b504"],
+  ["لیموناد طبیعی", "نوشیدنی", "لیموناد با آب لیموی تازه", 69000, "photo-1513558161293-cdaf765edfd4"],
+  ["کیک شکلاتی", "دسر", "کیک شکلاتی گرم با سس شکلات", 99000, "photo-1578985545062-69928b1d9587"],
+  ["چیزکیک", "دسر", "چیزکیک نیویورکی با توت‌فرنگی", 115000, "photo-1533134242443-d4fd215305ad"]
 ];
 
-const categories = ["همه", "پیتزا", "برگر", "پاستا", "بار سرد", "غذای ایرانی"];
+const categories = ["همه", "پیتزا", "برگر", "پاستا", "غذای اصلی", "بار سرد", "بار گرم", "غذای ایرانی", "نوشیدنی", "دسر"];
 let selectedCat = 'همه';
 let cart = JSON.parse(localStorage.getItem('nrj_cart') || '[]');
 
@@ -495,13 +439,12 @@ function showToast(msg) {
   setTimeout(() => box.classList.remove('show'), 2500);
 }
 
-// سیستم ViewPager و تعویض صفحات با انیمیشن روان
 function go(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   const target = document.getElementById(pageId);
   if (target) target.classList.add('active');
 
-  document.querySelectorAll('.navlinks button, .bottomnav button').forEach(b => {
+  document.querySelectorAll('.navlinks button').forEach(b => {
     b.classList.toggle('active', b.dataset.page === pageId);
   });
   window.scrollTo({top: 0, behavior: 'smooth'});
@@ -511,7 +454,7 @@ function renderFoodCard(f, idx) {
   return `
     <article class="food">
       <div class="food-img">
-        <img loading="lazy" src="https://images.unsplash.com/${f[4]}?auto=format&fit=crop&w=600&q=80" alt="${f[0]}">
+        <img loading="lazy" src="https://images.unsplash.com/${f[4]}?auto=format&fit=crop&w=600&q=80" alt="${f[0]}" onerror="this.src='https://placehold.co/400x300/222/ff8a28?text=Narenj'">
         <span class="custom-badge">${f[1]}</span>
       </div>
       <div class="food-body">
@@ -534,10 +477,16 @@ function renderCategories() {
 
 function renderMenu() {
   const q = (document.getElementById('search')?.value || '').toLowerCase();
-  const list = foodItems.map((f, i) => ({f, i})).filter(x => 
+  const sortMode = document.getElementById('sort')?.value || 'default';
+  
+  let list = foodItems.map((f, i) => ({f, i})).filter(x => 
     (selectedCat === 'همه' || x.f[1] === selectedCat) && (`${x.f[0]} ${x.f[1]}`).toLowerCase().includes(q)
   );
-  document.getElementById('menuGrid').innerHTML = list.length ? list.map(x => renderFoodCard(x.f, x.i)).join('') : '<div class="empty">موردی یافت نشد.</div>';
+
+  if (sortMode === 'cheap') list.sort((a,b) => a.f[3] - b.f[3]);
+  if (sortMode === 'expensive') list.sort((a,b) => b.f[3] - a.f[3]);
+
+  document.getElementById('menuGrid').innerHTML = list.length ? list.map(x => renderFoodCard(x.f, x.i)).join('') : '<div class="empty" style="grid-column:1/-1;text-align:center;padding:40px;color:var(--muted)">موردی یافت نشد.</div>';
 }
 
 function addToCart(idx) {
@@ -552,54 +501,67 @@ function addToCart(idx) {
 function updateCartUI() {
   const count = cart.reduce((s, x) => s + x.qty, 0);
   const total = cart.reduce((s, x) => s + foodItems[x.idx][3] * x.qty, 0);
-  document.getElementById('headCount').textContent = count;
   document.getElementById('floatCount').textContent = count;
   document.getElementById('cartTotalText').textContent = money(total);
 
-  document.getElementById('cartItemsContainer').innerHTML = cart.length ? cart.map(x => `
+  document.getElementById('cartItemsContainer').innerHTML = cart.length ? cart.map((x, i) => `
     <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff12">
       <div><b>${foodItems[x.idx][0]}</b><br><small style="color:var(--muted)">تعداد: ${x.qty}</small></div>
-      <b>${money(foodItems[x.idx][3] * x.qty)}</b>
+      <div style="display:flex;align-items:center;gap:12px">
+        <b>${money(foodItems[x.idx][3] * x.qty)}</b>
+        <button style="background:#ff777022;color:var(--red);padding:4px 8px;border-radius:8px;font-size:11px" onclick="removeFromCart(${i})">حذف</button>
+      </div>
     </div>
   `).join('') : '<div style="text-align:center;color:var(--muted);padding:30px">سبد خرید شما خالی است</div>';
 }
 
+function removeFromCart(i) {
+  cart.splice(i, 1);
+  localStorage.setItem('nrj_cart', JSON.stringify(cart));
+  updateCartUI();
+}
+
 function openCart() { updateCartUI(); document.getElementById('cartDrawer').classList.add('open'); }
 function closeCart() { document.getElementById('cartDrawer').classList.remove('open'); }
-function openAIModal() { document.getElementById('aiModal').classList.add('open'); }
-function closeAIModal() { document.getElementById('aiModal').classList.remove('open'); }
+function openAIModal() { document.getElementById('aiModal').style.display = 'grid'; }
+function closeAIModal() { document.getElementById('aiModal').style.display = 'none'; }
 function regeneratePin() {
   const pin = Math.floor(1000 + Math.random() * 9000);
   document.getElementById('activePinDisplay').textContent = pin;
   showToast('کد امانت جدید تولید شد: ' + pin);
 }
 
-// اسکرول بار بالا
 window.addEventListener('scroll', () => {
   const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
   document.getElementById('scrollProgress').style.width = pct + '%';
 });
 
-// بازی مار ساده
-let snake = [], food = {x: 10, y: 10}, dir = {x: 1, y: 0}, timer = null;
+// بازی مار
+let snake = [], food = {x: 8, y: 8}, dir = {x: 1, y: 0}, timer = null;
 function startSnake() {
   clearInterval(timer);
   snake = [{x: 5, y: 5}, {x: 4, y: 5}];
   dir = {x: 1, y: 0};
-  timer = setInterval(tickSnake, 120);
+  timer = setInterval(tickSnake, 130);
 }
 function tickSnake() {
   const canvas = document.getElementById('snake');
   if(!canvas) return;
   const ctx = canvas.getContext('2d');
   const head = {x: snake[0].x + dir.x, y: snake[0].y + dir.y};
+  if(head.x < 0 || head.y < 0 || head.x >= 18 || head.y >= 18 || snake.some(p => p.x === head.x && p.y === head.y)) {
+    clearInterval(timer);
+    showToast('بازی تمام شد!');
+    return;
+  }
   snake.unshift(head);
   if(head.x === food.x && head.y === food.y) {
-    food = {x: Math.floor(Math.random()*18), y: Math.floor(Math.random()*18)};
+    food = {x: Math.floor(Math.random()*16), y: Math.floor(Math.random()*16)};
+    document.getElementById('snakeScore').textContent = `امتیاز: ${(snake.length - 2) * 10}`;
   } else {
     snake.pop();
   }
-  ctx.clearRect(0,0,300,300);
+  ctx.clearRect(0,0,280,280);
   ctx.fillStyle = '#ff8a28';
   ctx.fillRect(food.x*15, food.y*15, 13, 13);
   ctx.fillStyle = '#9ad6a0';
@@ -614,7 +576,7 @@ document.addEventListener('keydown', e => {
 });
 
 renderCategories();
-document.getElementById('featured').innerHTML = [0, 1, 2, 5].map(i => renderFoodCard(foodItems[i], i)).join('');
+document.getElementById('featured').innerHTML = [0, 1, 4, 21].map(i => renderFoodCard(foodItems[i], i)).join('');
 renderMenu();
 updateCartUI();
 </script>

@@ -9,12 +9,12 @@
 <meta property="og:description" content="منوی کامل، سبد خرید هوشمند، کیف پول و کد امانت">
 <title>نارنج | سوپراپ نسل جدید سفارش غذا 🍊</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🍊%3C/text%3E%3C/svg%3E">
- 
+
 <!-- فونت‌ها -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
- 
+
 <style>
 :root{
   --bg:#10100f; --panel:#191916; --panel2:#22221e; --line:#34342d;
@@ -38,7 +38,7 @@ h1,h2,h3,h4{margin:0}
 .wrap{width:min(1240px,calc(100% - 32px));margin:auto}
 :focus-visible{outline:2px solid var(--orange2);outline-offset:2px}
 kbd{font-family:Outfit,monospace;font-size:11px;background:#ffffff14;border:1px solid #ffffff18;border-radius:7px;padding:2px 7px;color:var(--muted)}
- 
+
 /* پس‌زمینه زنده (Aurora) */
 .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .aurora i{position:absolute;width:55vmax;height:55vmax;border-radius:50%;filter:blur(90px);opacity:.26;animation:drift 22s ease-in-out infinite alternate}
@@ -46,10 +46,10 @@ kbd{font-family:Outfit,monospace;font-size:11px;background:#ffffff14;border:1px 
 .aurora i:nth-child(2){background:#7a3a10;bottom:-30vmax;left:-20vmax;animation-delay:-8s}
 .aurora i:nth-child(3){background:#ffb45e;width:30vmax;height:30vmax;top:40%;left:35%;opacity:.07;animation-delay:-14s}
 @keyframes drift{to{transform:translate3d(-8vmax,6vmax,0) scale(1.15)}}
- 
+
 .scroll-progress{position:fixed;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,#ff7026,#ffd28f);z-index:140;box-shadow:0 0 12px #ff8a28}
 #confetti{position:fixed;inset:0;z-index:125;pointer-events:none;display:none}
- 
+
 /* هدر */
 header{position:sticky;top:0;z-index:35;background:#10100fe8;backdrop-filter:blur(18px);border-bottom:1px solid #ffffff12;transition:box-shadow .3s}
 header.scrolled{box-shadow:0 10px 40px #000a}
@@ -69,7 +69,7 @@ header.scrolled .nav{height:64px}
 .iconbtn b{font-weight:800;color:var(--orange2)}
 select.iconbtn{appearance:none;padding:0 14px;min-width:150px}
 select option{background:#1b1b17;color:#fff}
- 
+
 /* سبد شناور */
 .floating-cart{position:fixed;bottom:25px;left:25px;z-index:70;background:var(--orange);color:#21150b;border-radius:20px;padding:14px 22px;display:flex;align-items:center;gap:10px;box-shadow:0 12px 35px #ff8a2877;font-weight:900;font-size:15px;transition:transform .25s var(--ease)}
 .floating-cart:hover{transform:scale(1.06)}
@@ -80,7 +80,7 @@ select option{background:#1b1b17;color:#fff}
 @keyframes bump{40%{transform:scale(1.5)}}
 #floatTotal{font-size:12px;font-weight:700;opacity:.8}
 .fly{position:fixed;z-index:200;font-size:30px;pointer-events:none;filter:drop-shadow(0 6px 10px #0008)}
- 
+
 /* صفحات */
 .page{display:none;min-height:65vh;padding:34px 0 40px}
 .page.active{display:block;animation:fadeIn .45s var(--ease) both}
@@ -88,7 +88,7 @@ select option{background:#1b1b17;color:#fff}
 .reveal{opacity:0}
 .reveal.in{opacity:1;animation:rise .7s var(--ease) backwards;animation-delay:var(--d,0ms)}
 @keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
- 
+
 /* Hero */
 .hero{padding:46px 0 28px;display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}
 .eyebrow{color:var(--orange2);font-weight:800;font-size:13px;display:inline-flex;align-items:center;gap:8px;background:#ff8a2814;border:1px solid #ff8a2833;padding:6px 13px;border-radius:30px}
@@ -109,7 +109,7 @@ select option{background:#1b1b17;color:#fff}
 .secondary:hover{background:#34342b;transform:translateY(-1px)}
 .w100{width:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
- 
+
 .hero-art{min-height:380px;border-radius:34px;position:relative;overflow:hidden;background:linear-gradient(135deg,#5c2d13,#23160f 65%,#171713);border:1px solid #ffffff18;box-shadow:var(--shadow);display:grid;place-items:center}
 .ring{position:absolute;width:min(88%,430px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 0deg,transparent,#ff8a2899,transparent 38%,#ffd28f77,transparent 78%);animation:spin 14s linear infinite;-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px))}
 .food-float{width:min(74%,360px);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;border:10px solid #ffffff16;background:radial-gradient(circle,#4a2a14,#2a1a10);box-shadow:0 28px 65px #0009;animation:floaty 6s ease-in-out infinite;translate:calc(var(--px,0)*-18px) calc(var(--py,0)*-18px);rotate:-8deg;transition:translate .25s ease-out}
@@ -124,13 +124,13 @@ select option{background:#1b1b17;color:#fff}
 .fc1{bottom:6%;left:50%;margin-left:-70px;animation-delay:-2s}.fc2{top:5%;left:50%;margin-left:-60px}
 .spark{position:absolute;bottom:-10px;width:6px;height:6px;border-radius:50%;background:#ffb45e;opacity:0;animation:rise2 8s linear infinite}
 @keyframes rise2{10%{opacity:.8}100%{transform:translateY(-440px) translateX(30px);opacity:0}}
- 
+
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 26px}
 .stat{background:#ffffff07;border:1px solid #ffffff0d;border-radius:18px;padding:16px;transition:transform .3s var(--ease),border-color .3s}
 .stat:hover{transform:translateY(-4px);border-color:#ff8a2844}
 .stat b{display:block;font-size:22px;color:var(--orange2);margin-bottom:3px}
 .stat span{color:var(--muted);font-size:12px}
- 
+
 /* پیشنهاد ویژه + شمارنده */
 .promo{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#3a1f0d,#22150c 55%,#2a1a0e);border:1px solid #ff8a2840;border-radius:24px;padding:20px 24px;position:relative;overflow:hidden;margin-bottom:34px}
 .promo::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff10 50%,transparent 70%);transform:translateX(-120%);animation:sweep 5s infinite}
@@ -143,7 +143,7 @@ select option{background:#1b1b17;color:#fff}
 .countdown div{background:#0000004d;border:1px solid #ffffff14;border-radius:12px;padding:8px 10px;text-align:center;min-width:54px}
 .countdown b{display:block;font-size:20px;color:var(--orange2);font-variant-numeric:tabular-nums}
 .countdown small{font-size:10px;color:var(--muted)}
- 
+
 /* نوار متحرک دسته‌ها */
 .marquee{overflow:hidden;margin:0 0 30px;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .mq-track{display:flex;gap:12px;width:max-content;animation:mq 34s linear infinite}
@@ -151,24 +151,24 @@ select option{background:#1b1b17;color:#fff}
 @keyframes mq{to{transform:translateX(50%)}}
 .mq-track button{background:#22221d;border:1px solid #ffffff10;color:#d8d6cb;padding:11px 20px;border-radius:40px;white-space:nowrap;font-size:14px}
 .mq-track button:hover{background:var(--orange);color:#21150b}
- 
+
 .section{padding:24px 0 36px}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:20px;flex-wrap:wrap}
 .section h2{font-size:27px;margin:4px 0}
 .section-head p{margin:4px 0 0;color:var(--muted);font-size:14px}
- 
+
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .step{background:#ffffff07;border:1px solid #ffffff0d;border-radius:22px;padding:22px;position:relative;overflow:hidden;transition:transform .3s var(--ease),border-color .3s}
 .step:hover{transform:translateY(-5px);border-color:#ff8a2844}
 .step i{font-style:normal;position:absolute;left:14px;top:6px;font-family:Outfit;font-weight:800;font-size:64px;color:#ffffff08}
 .step .ic{width:52px;height:52px;border-radius:16px;background:#ff8a2820;display:grid;place-items:center;font-size:26px;margin-bottom:14px}
 .step h3{font-size:17px;margin-bottom:6px}.step p{margin:0;color:var(--muted);font-size:13px;line-height:1.9}
- 
+
 .teaser{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:linear-gradient(120deg,#1f2a1f,#181815);border:1px solid #9ad6a030;border-radius:24px;padding:22px 26px;margin-top:10px}
 .teaser .big{font-size:46px;animation:floaty 3s ease-in-out infinite}
 .teaser div:nth-child(2){flex:1;min-width:200px}
 .teaser p{margin:4px 0 0;color:var(--muted);font-size:13px}
- 
+
 /* ابزارها و جستجو */
 .toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 12px}
 .search{flex:1;min-width:240px;position:relative;display:flex;align-items:center}
@@ -191,7 +191,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .chips.small button{padding:6px 13px;font-size:12px}
 .result-info{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin:6px 2px 14px;min-height:24px}
 .result-info button{color:var(--orange2);font-size:13px;text-decoration:underline}
- 
+
 /* کارت غذا */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .food{background:linear-gradient(150deg,#24241f,#181815);border:1px solid #ffffff10;border-radius:22px;overflow:hidden;display:flex;flex-direction:column;position:relative;
@@ -231,7 +231,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .skel .food-body i:nth-child(1){width:70%;height:16px}.skel .food-body i:nth-child(3){width:45%}
 .empty{grid-column:1/-1;text-align:center;padding:50px 20px;color:var(--muted)}
 .empty .big{font-size:60px;display:block;animation:floaty 3s ease-in-out infinite;margin-bottom:8px}
- 
+
 /* کشوی سبد */
 .cart-drawer{position:fixed;inset:0;z-index:90;background:#000000aa;backdrop-filter:blur(6px);display:flex;justify-content:flex-start;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .cart-drawer.open{opacity:1;visibility:visible}
@@ -287,7 +287,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .drawer-foot .primary{margin-top:12px;padding:15px}
 .shake{animation:shake .45s}
 @keyframes shake{20%,60%{transform:translateX(7px)}40%,80%{transform:translateX(-7px)}}
- 
+
 /* مودال‌ها */
 .modal-backdrop{position:fixed;inset:0;z-index:110;background:#000000b5;backdrop-filter:blur(7px);display:grid;place-items:center;padding:16px;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
 .modal-backdrop.open{opacity:1;visibility:visible}
@@ -342,7 +342,7 @@ header.scrolled~main .chips-wrap{top:64px}
 @keyframes dot{50%{transform:translateY(-6px);opacity:.4}}
 .combo{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #ffffff10}
 .combo .e{font-size:26px}.combo span{flex:1}.combo b{color:var(--orange2);font-size:13px}
- 
+
 /* پنل و سفارش‌ها */
 .panel{background:#1c1c18;border:1px solid #ffffff12;border-radius:24px;padding:22px}
 .order{background:#1c1c18;border:1px solid #ffffff12;border-radius:24px;padding:20px;margin-bottom:14px}
@@ -366,7 +366,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .o-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .pinrow{margin-top:6px;font-size:13px}
 .pinbtn{background:#ff8a2820;border:1px dashed #ff8a2877;color:var(--orange2);border-radius:10px;padding:3px 14px;font-weight:900;letter-spacing:5px;margin-right:6px}
- 
+
 /* امانات */
 .pin-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
 .pin-digits{display:flex;gap:10px;margin:14px 0;direction:ltr;justify-content:flex-end}
@@ -390,7 +390,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .tip{background:#ffffff07;border:1px solid #ffffff0d;border-radius:18px;padding:16px;font-size:13px;line-height:1.9;color:var(--muted)}
 .tip b{display:block;color:var(--text);margin-bottom:4px}
 .two{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}
- 
+
 /* پشتیبانی */
 .faq details{background:#1c1c18;border:1px solid #ffffff12;border-radius:18px;margin-bottom:10px;overflow:hidden;transition:border-color .25s}
 .faq details[open]{border-color:#ff8a2855}
@@ -403,7 +403,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .field textarea{min-height:110px;resize:vertical}
 .field .err{color:var(--red);font-size:12px;margin-top:4px;min-height:16px}
 .field.bad input,.field.bad textarea{border-color:var(--red)}
- 
+
 /* بازی */
 .game-wrap{max-width:420px;margin:0 auto;text-align:center}
 .game-bar{display:flex;justify-content:space-between;margin-bottom:10px;font-weight:800}
@@ -418,7 +418,7 @@ header.scrolled~main .chips-wrap{top:64px}
 .dpad button:active{background:var(--orange);color:#21150b}
 .dpad .u{grid-column:2}.dpad .l{grid-row:2;grid-column:1}.dpad .d{grid-row:2;grid-column:2}.dpad .r{grid-row:2;grid-column:3}
 @media(hover:none){.dpad{display:grid}}
- 
+
 /* توست */
 #toasts{position:fixed;top:84px;left:50%;transform:translateX(-50%);z-index:130;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(92%,420px)}
 .toast{background:#e9f7e9;color:#1a301c;padding:11px 18px;border-radius:14px;box-shadow:var(--shadow);font-weight:700;font-size:13.5px;display:flex;gap:8px;align-items:center;animation:toastIn .45s var(--ease)}
@@ -427,19 +427,19 @@ header.scrolled~main .chips-wrap{top:64px}
 @keyframes toastIn{from{opacity:0;transform:translateY(-20px) scale(.9)}}
 .ripple{position:absolute;border-radius:50%;background:#ffffff40;transform:scale(0);animation:rip .6s ease-out;pointer-events:none}
 @keyframes rip{to{transform:scale(1);opacity:0}}
- 
+
 /* پایین صفحه */
 footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:var(--muted);font-size:13px}
 .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 .foot nav{display:flex;gap:16px;flex-wrap:wrap}.foot nav button{color:var(--muted);font-size:13px}.foot nav button:hover{color:var(--orange2)}
- 
+
 /* ناوبری پایین موبایل */
 .bottomnav{display:none;position:fixed;bottom:0;right:0;left:0;z-index:60;background:#14140fee;backdrop-filter:blur(18px);border-top:1px solid #ffffff14;padding:6px 8px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
 .bottomnav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;color:var(--muted);padding:6px 10px;border-radius:14px;min-width:58px}
 .bottomnav button span{font-size:20px;transition:transform .3s var(--ease)}
 .bottomnav button.active{color:var(--orange2);background:#ff8a2818}
 .bottomnav button.active span{transform:translateY(-2px) scale(1.15)}
- 
+
 /* واکنش‌گرایی */
 @media(max-width:960px){
   .grid{grid-template-columns:repeat(3,1fr)}
@@ -477,7 +477,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
 <div class="scroll-progress" id="scrollProgress"></div>
 <canvas id="confetti" aria-hidden="true"></canvas>
 <div id="toasts" aria-live="polite"></div>
- 
+
 <header id="top">
   <div class="wrap nav">
     <div class="brand" onclick="go('home')" role="link" tabindex="0" onkeydown="if(event.key==='Enter')go('home')">
@@ -499,7 +499,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
     </div>
   </div>
 </header>
- 
+
 <main class="wrap">
   <!-- خانه -->
   <section id="home" class="page active">
@@ -525,14 +525,14 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
         <div class="float-card fc1"><span style="font-size:22px">🛵</span><div>ارسال سریع<small>پیک تا درب منزل</small></div></div>
       </div>
     </div>
- 
+
     <div class="stats">
       <div class="stat reveal" id="statCount" style="--d:0ms"><b>۰</b><span>غذای خوشمزه</span></div>
       <div class="stat reveal" style="--d:80ms"><b>سبد ثابت</b><span>دسترسی سریع</span></div>
       <div class="stat reveal" style="--d:160ms"><b>کیف پول</b><span>پرداخت آنی</span></div>
       <div class="stat reveal" style="--d:240ms"><b>کد امانت</b><span>تحویل امن</span></div>
     </div>
- 
+
     <div class="promo reveal">
       <div>
         <b>🔥 پیشنهاد ویژه امروز</b>
@@ -543,9 +543,9 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
       </div>
       <button class="secondary" onclick="copyCode('NARENJ20')">📋 کپی کد</button>
     </div>
- 
+
     <div class="marquee reveal" aria-hidden="true"><div class="mq-track" id="mqTrack"></div></div>
- 
+
     <div class="section">
       <div class="section-head">
         <div><h2>پیشنهادهای محبوب نارنج</h2><p>انتخاب‌های پرطرفدار برای شروع</p></div>
@@ -553,7 +553,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
       </div>
       <div class="grid" id="featured"></div>
     </div>
- 
+
     <div class="section">
       <div class="section-head"><div><h2>سفارش در سه قدم</h2></div></div>
       <div class="steps">
@@ -568,7 +568,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
       </div>
     </div>
   </section>
- 
+
   <!-- منو -->
   <section id="menu" class="page">
     <div class="section-head">
@@ -597,13 +597,13 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
     <div class="result-info"><span id="resultInfo"></span><button id="resetFilters" style="display:none">پاک‌کردن فیلترها</button></div>
     <div class="grid" id="menuGrid"></div>
   </section>
- 
+
   <!-- سفارش‌ها -->
   <section id="orders" class="page">
     <div class="section-head"><div><h2>سفارش‌های من و کد امانت</h2><p>وضعیت سفارش‌ها به‌صورت زنده به‌روز می‌شود (زمان‌ها برای نمایش، سریع شبیه‌سازی شده‌اند)</p></div></div>
     <div id="ordersList"></div>
   </section>
- 
+
   <!-- امانات -->
   <section id="security" class="page">
     <div class="section-head"><div><h2>🛡️ مرکز امنیت و امانات</h2><p>کد امانت را فقط هنگام تحویل سفارش به پیک بگویید</p></div></div>
@@ -635,7 +635,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
       <div class="tip reveal" style="--d:180ms"><b>♻️ کد جدید بگیرید</b>هر زمان شک کردید، با یک ضربه کد را عوض کنید.</div>
     </div>
   </section>
- 
+
   <!-- پشتیبانی -->
   <section id="support" class="page">
     <div class="section-head"><div><h2>پشتیبانی نارنج</h2><p>تیم پشتیبانی ما همواره آماده پاسخگویی به شماست.</p></div></div>
@@ -652,7 +652,7 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
       </div>
     </div>
   </section>
- 
+
   <!-- بازی -->
   <section id="game" class="page">
     <div class="section-head"><div><h2>بازی مار نارنج 🐍🍊</h2><p>با کلیدهای جهت‌نما یا WASD، یا با کشیدن انگشت روی صفحه بازی کنید. Space برای توقف.</p></div></div>
@@ -666,14 +666,14 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
     </div>
   </section>
 </main>
- 
+
 <footer>
   <div class="wrap foot">
     <div><b style="color:var(--text);font-size:16px">نارنج<span style="color:var(--orange)">.</span></b><div style="margin-top:4px">ساخته‌شده با 🍊 و کلی عشق • <span id="year"></span></div></div>
     <nav><button onclick="go('menu')">منو</button><button onclick="go('orders')">سفارش‌ها</button><button onclick="go('security')">امانات</button><button onclick="go('support')">پشتیبانی</button><button onclick="go('game')">بازی</button></nav>
   </div>
 </footer>
- 
+
 <!-- ناوبری موبایل -->
 <nav class="bottomnav" aria-label="ناوبری اصلی">
   <button class="active" data-page="home" onclick="go('home')"><span>🏠</span>خانه</button>
@@ -682,12 +682,12 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
   <button data-page="security" onclick="go('security')"><span>🛡️</span>امانات</button>
   <button data-page="support" onclick="go('support')"><span>💬</span>پشتیبانی</button>
 </nav>
- 
+
 <!-- سبد شناور -->
 <button class="floating-cart" id="floatCart" onclick="openCart()" aria-label="باز کردن سبد خرید">
   🛒 سبد خرید <span class="badgecount" id="floatCount">۰</span> <span id="floatTotal"></span>
 </button>
- 
+
 <!-- کشوی سبد -->
 <div class="cart-drawer" id="cartDrawer">
   <aside class="drawer" role="dialog" aria-label="سبد خرید">
@@ -720,10 +720,10 @@ footer{border-top:1px solid #ffffff10;margin-top:30px;padding:30px 0 40px;color:
     </div>
   </aside>
 </div>
- 
+
 <!-- مودال عمومی -->
 <div class="modal-backdrop" id="modal"></div>
- 
+
 <script>
 'use strict';
 /* ============ ابزارها ============ */
@@ -758,7 +758,7 @@ function copyText(t){
   try{ const a=document.createElement('textarea'); a.value=t; a.style.cssText='position:fixed;opacity:0'; document.body.appendChild(a); a.select(); const ok=document.execCommand('copy'); a.remove(); return Promise.resolve(ok); }catch(e){ return Promise.resolve(false); }
 }
 function copyCode(c){ copyText(c).then(ok=>toast(ok?`کد ${c} کپی شد`:`کد تخفیف: ${c}`,ok?'ok':'info')); }
- 
+
 /* ============ منوی غذا (۵۴ آیتم) ============ */
 // [نام، دسته، توضیح، قیمت، تصویر، ایموجی، امتیاز نمونه، دقیقه، برچسب‌ها]
 const RAW=[
@@ -840,7 +840,7 @@ const COUPONS={
 };
 const DELIVERY=45000, FREE_SHIP=500000;
 const PAYN={wallet:'کیف پول',online:'پرداخت آنلاین',cash:'پرداخت در محل'};
- 
+
 /* ============ وضعیت ============ */
 let cart=store.get('nrj_cart_v2',null);
 if(!cart){ // مهاجرت از نسخه قدیمی
@@ -858,7 +858,7 @@ const saveCart=()=>store.set('nrj_cart_v2',cart);
 const saveWallet=()=>store.set('nrj_wallet',wallet);
 const savePrefs=()=>store.set('nrj_prefs',prefs);
 orders.forEach(o=>{ if(stageOf(o)===4) o.done=true; });
- 
+
 /* ============ کانفتی ============ */
 function confetti(n=150){
   if(RM) return;
@@ -875,7 +875,7 @@ function confetti(n=150){
     if(alive) requestAnimationFrame(loop); else cv.style.display='none';
   })();
 }
- 
+
 /* ============ مودال عمومی ============ */
 function lock(){ document.body.classList.toggle('noscroll',modalOpen||cartOpen); }
 function openModal(html,cls=''){ const m=$('#modal'); m.className='modal-backdrop open '+cls; m.innerHTML=html; modalOpen=true; lock(); }
@@ -883,12 +883,12 @@ function setModal(html){ $('#modal').innerHTML=html; }
 function closeModal(){ const m=$('#modal'); m.classList.remove('open'); modalOpen=false; lock(); setTimeout(()=>{ if(!modalOpen) m.innerHTML=''; },300); }
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal') closeModal(); });
 $('#cartDrawer').addEventListener('click',e=>{ if(e.target.id==='cartDrawer') closeCart(); });
- 
+
 /* ============ تصاویر ============ */
 const photo=(f,w=600)=>`<span class="emo">${f.emoji}</span><img loading="lazy" decoding="async" src="https://images.unsplash.com/${f.img}?auto=format&fit=crop&w=${w}&q=75" alt="${f.name}" onload="this.classList.add('ok')" onerror="this.remove()">`;
 const tagsHTML=(f,n=2)=>f.tags.slice(0,n).map(t=>`<span class="tg">${TAGN[t]}</span>`).join('');
 const ratingTxt=r=>fa(r.toFixed(1)).replace('.','٫');
- 
+
 /* ============ کارت غذا ============ */
 const keyOf=(id,ex)=>id+'|'+[...ex].sort().join(',');
 const plainQty=id=>(cart.find(x=>x.key===keyOf(id,[]))||{}).qty||0;
@@ -922,7 +922,7 @@ function toggleFav(id){
   if(F.fav&&!on) renderMenu();
 }
 function updateFavCount(){ $('#favCount').textContent=fa(favs.size); }
- 
+
 /* ============ فیلتر و منو ============ */
 const F={cat:'همه',q:'',sort:'default',max:350000,tag:'all',fav:false};
 function buildChips(){
@@ -961,7 +961,7 @@ $('#sort').addEventListener('change',e=>{ F.sort=e.target.value; renderMenu(); }
 $('#maxPrice').addEventListener('input',e=>{ F.max=+e.target.value; syncPrice(); renderMenu(); });
 $('#favOnly').addEventListener('click',e=>{ F.fav=!F.fav; e.currentTarget.style.borderColor=F.fav?'var(--orange)':''; renderMenu(); });
 $('#resetFilters').addEventListener('click',resetFilters);
- 
+
 /* ============ سبد خرید ============ */
 const unit=it=>MENU[it.id].price+it.ex.reduce((s,k)=>s+(EX[k]?EX[k].p:0),0);
 function calc(){
@@ -1063,7 +1063,7 @@ $('#couponInput').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.prevent
 $('#addr').value=prefs.address||'';
 $('#addr').addEventListener('input',e=>{ prefs.address=e.target.value; savePrefs(); });
 $$('input[name=pay]').forEach(r=>{ r.checked=r.value===prefs.pay; r.addEventListener('change',()=>{ prefs.pay=r.value; savePrefs(); }); });
- 
+
 function checkout(){
   const c=calc(); if(!c.count) return;
   const a=$('#addr');
@@ -1083,7 +1083,7 @@ function checkout(){
   },1100);
 }
 $('#checkoutBtn').addEventListener('click',checkout);
- 
+
 /* ============ جزئیات غذا ============ */
 let IM=null;
 function openItem(id){
@@ -1108,7 +1108,7 @@ function imPaint(){ $('#imPrice').textContent=money(imUnit()); $('#imQty').textC
 function imToggle(k,on){ on?IM.ex.add(k):IM.ex.delete(k); imPaint(); }
 function imQty(d){ IM.qty=Math.min(20,Math.max(1,IM.qty+d)); imPaint(); }
 function imAddToCart(btn){ addItem(IM.id,{qty:IM.qty,ex:[...IM.ex],note:$('#imNote').value.trim(),src:btn}); closeModal(); }
- 
+
 /* ============ کیف پول ============ */
 function updateWalletChip(){ $('#walletChip').textContent=moneyS(wallet.balance); }
 function walletHTML(){
@@ -1130,7 +1130,7 @@ function charge(a){
   toast(`${money(a)} به کیف پول اضافه شد`);
 }
 function chargeCustom(){ charge(en($('#wAmt').value).replace(/[^\d]/g,'')); }
- 
+
 /* ============ سرآشپز (پیشنهاد هوشمند بر پایه قوانین) ============ */
 const MOODS=[['filling','🧀','سیر و کامل'],['spicy','🌶','تند و پرانرژی'],['light','🥗','سبک و سالم'],['persian','🍢','ایرانی اصیل'],['sweet','🍰','هوس شیرین']];
 const CHEF={mood:'filling',budget:400000,res:null};
@@ -1186,7 +1186,7 @@ function chefGo(){
   },900);
 }
 function chefAddAll(btn){ (CHEF.res||[]).forEach((f,i)=>addItem(f.id,{src:i===0?btn:null})); closeModal(); setTimeout(openCart,250); }
- 
+
 /* ============ پالت جستجوی سریع (Ctrl+K) ============ */
 const PAGES=[['home','🏠','خانه'],['menu','🍽️','منوی کامل'],['orders','📦','سفارش‌ها'],['security','🛡️','امانات و امنیت'],['support','💬','پشتیبانی'],['game','🐍','بازی مار']];
 const PAL={items:[],i:0};
@@ -1214,7 +1214,7 @@ function openPalette(){
   openModal(`<div class="sheet palette" role="dialog" aria-modal="true" aria-label="جستجوی سریع"><div class="pal-in"><span>🔍</span><input id="palInput" placeholder="جستجوی غذا یا صفحه… (↑ ↓ و Enter)" autocomplete="off"><kbd>Esc</kbd></div><div class="pal-list" id="palList"></div></div>`,'top');
   const inp=$('#palInput'); inp.addEventListener('input',()=>palRender(inp.value)); inp.addEventListener('keydown',palKey); palRender(''); setTimeout(()=>inp.focus(),50);
 }
- 
+
 /* ============ سفارش‌ها و ردیابی ============ */
 const STAGES=[['ثبت سفارش','📝'],['تأیید رستوران','✅'],['آماده‌سازی','👨‍🍳'],['پیک در مسیر','🛵'],['تحویل شد','🏠']];
 const STAGE_AT=[0,6000,20000,45000,80000]; // میلی‌ثانیه (شبیه‌سازی سریع برای نمایش)
@@ -1255,7 +1255,7 @@ function reorder(id){
   o.items.forEach(i=>{ if(MENU[i.id]) addItem(i.id,{qty:i.qty,ex:i.ex||[],note:i.note||''}); });
   openCart();
 }
- 
+
 /* ============ کد امانت ============ */
 const PIN_TTL=10*60*1000;
 function newPin(){ pin={code:String(Math.floor(1000+Math.random()*9000)),exp:Date.now()+PIN_TTL}; store.set('nrj_pin',pin); return pin; }
@@ -1277,7 +1277,7 @@ function togglePinShow(){ pinShown=!pinShown; renderPin(false); }
 $('#swContactless').checked=!!prefs.contactless; $('#swPin').checked=!!prefs.pinAsk;
 $('#swContactless').addEventListener('change',e=>{ prefs.contactless=e.target.checked; savePrefs(); toast(e.target.checked?'تحویل بدون تماس فعال شد':'تحویل بدون تماس غیرفعال شد','info'); });
 $('#swPin').addEventListener('change',e=>{ prefs.pinAsk=e.target.checked; savePrefs(); toast(e.target.checked?'درخواست کد هنگام تحویل فعال شد':'درخواست کد هنگام تحویل غیرفعال شد',e.target.checked?'ok':'warn'); });
- 
+
 /* ============ پشتیبانی ============ */
 const FAQ=[
  ['هزینه ارسال چقدر است؟',`هزینه ارسال ${money(DELIVERY)} است و برای سفارش‌های بالای ${money(FREE_SHIP)} (یا با کد FREESHIP) رایگان می‌شود.`],
@@ -1300,7 +1300,7 @@ $('#supForm').addEventListener('submit',e=>{
   e.target.reset(); toast(`پیام شما ثبت شد. شماره پیگیری: ${fa(t)}`);
 });
 $$('#supForm input,#supForm textarea').forEach(el=>el.addEventListener('input',()=>{ el.closest('.field').classList.remove('bad'); $('.err',el.closest('.field')).textContent=''; }));
- 
+
 /* ============ بازی مار ============ */
 const SN={N:20,C:18,snake:[],dir:{x:1,y:0},q:[],food:{x:10,y:10},score:0,best:store.get('nrj_best',0),state:'idle',t:null,ctx:null,ready:false};
 function snInit(){
@@ -1380,7 +1380,7 @@ function snDraw(){
     for(let k=0;k<2;k++){ c.beginPath(); c.arc((h.x+.5)*C+d.x*3+ex[k],(h.y+.5)*C+d.y*3+ey[k],1.8,0,6.3); c.fill(); }
   }
 }
- 
+
 /* ============ ناوبری ============ */
 function showPage(id,silent){
   const el=document.getElementById(id);
@@ -1400,7 +1400,7 @@ function go(id){
   try{ if(location.hash!=='#'+id) history.pushState(null,'','#'+id); }catch(e){}
 }
 window.addEventListener('popstate',()=>showPage((location.hash||'#home').slice(1),true));
- 
+
 /* ============ جلوه‌ها: reveal، count-up، ripple، tilt ============ */
 function countUp(el,to){
   if(RM){ el.textContent=fa(to)+'+'; return; }
@@ -1411,7 +1411,7 @@ const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEac
   if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); if(en.target.id==='statCount') countUp($('b',en.target),Math.floor(MENU.length/10)*10); }
 }),{threshold:.12,rootMargin:'0px 0px -30px 0px'}):null;
 function observeReveals(root=document){ $$('.reveal:not(.in)',root).forEach(el=>{ if(io) io.observe(el); else el.classList.add('in'); }); }
- 
+
 document.addEventListener('pointerdown',e=>{
   const b=e.target.closest&&e.target.closest('.primary,.secondary,.add,.iconbtn,.chips button,.mood,.up,.mq-track button');
   if(!b||RM) return;
@@ -1443,7 +1443,7 @@ window.addEventListener('scroll',()=>{
     ticking=false;
   });
 },{passive:true});
- 
+
 /* ============ کلیدهای میان‌بر ============ */
 document.addEventListener('keydown',e=>{
   const tag=(e.target.tagName||'').toLowerCase(),typing=tag==='input'||tag==='textarea'||tag==='select';
@@ -1460,7 +1460,7 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) snPause()
 window.addEventListener('blur',snPause);
 window.addEventListener('offline',()=>toast('اتصال اینترنت قطع شد','warn'));
 window.addEventListener('online',()=>toast('اتصال دوباره برقرار شد','ok'));
- 
+
 /* ============ تایمرها ============ */
 function tickCountdown(){
   const n=new Date(),end=new Date(n); end.setHours(24,0,0,0);
@@ -1473,7 +1473,7 @@ setInterval(()=>{
   tickCountdown(); tickOrders();
   if(pin&&curPage==='security'){ if(pin.exp<=Date.now()){ newPin(); renderPin(true); toast('کد امانت به‌صورت خودکار تازه شد','info'); } else paintPinRing(); }
 },1000);
- 
+
 /* ============ راه‌اندازی ============ */
 (function init(){
   const h=new Date().getHours();
@@ -1498,4 +1498,3 @@ setInterval(()=>{
 </script>
 </body>
 </html>
- 

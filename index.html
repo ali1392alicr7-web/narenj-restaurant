@@ -293,7 +293,7 @@ header {
 .field select option { background: #222; }
 .muted { color: var(--muted); }
 
-/* نقشه تعاملی و شبکه جایگزین آفلاین */
+/* نقشه تعاملی */
 #deliveryMap {
   height: 220px; width: 100%; border-radius: 16px;
   border: 1px solid #3a3a31; margin-top: 8px; z-index: 1;
@@ -351,27 +351,6 @@ header {
 .totalrow { display: flex; justify-content: space-between; margin: 12px 0; color: var(--muted); }
 .totalrow.final { font-size: 19px; color: white; font-weight: 900; border-top: 1px solid #ffffff22; padding-top: 16px; }
 .drawer-foot { position: sticky; bottom: -22px; background: #171713; padding: 14px 0 4px; }
-
-/* دکمه‌های شناور */
-.floating-cart {
-  position: fixed; bottom: 22px; left: 22px; z-index: 45;
-  background: var(--orange); color: #21150b; border-radius: 18px;
-  padding: 12px 17px; display: flex; align-items: center; gap: 12px;
-  box-shadow: 0 12px 35px #ff8a2860; font-weight: 900;
-}
-.floating-cart.bump { animation: bump 0.35s; }
-@keyframes bump { 50% { transform: scale(1.1); } }
-.badgecount { background: #21150b; color: #ffb45e; border-radius: 9px; padding: 3px 8px; }
-
-.floating-ai {
-  position: fixed; bottom: 22px; right: 22px; z-index: 45;
-  background: linear-gradient(135deg, #2b2118, #1a1815);
-  color: var(--orange2); border: 1px solid #ff8a2866;
-  border-radius: 18px; padding: 12px 16px;
-  display: flex; align-items: center; gap: 9px;
-  box-shadow: 0 12px 35px #00000099; font-weight: 800;
-}
-.floating-ai:hover { border-color: var(--orange); transform: translateY(-2px); }
 
 /* مودال‌ها */
 .modal-backdrop {
@@ -459,8 +438,6 @@ footer { border-top: 1px solid #ffffff12; padding: 28px 0 110px; color: var(--mu
   .navlinks { display: none; }
   .bottomnav { display: flex; }
   .stats { grid-template-columns: repeat(2, 1fr); }
-  .floating-cart { bottom: 78px; left: 14px; }
-  .floating-ai { bottom: 78px; right: 14px; }
 }
 @media(max-width: 650px) {
   .wrap { width: calc(100% - 24px); }
@@ -732,28 +709,23 @@ footer { border-top: 1px solid #ffffff12; padding: 28px 0 110px; color: var(--mu
   <section id="club" class="page">
     <div class="section-head">
       <div>
-        <div class="eyebrow">باشگاه مشتریان وفادار</div>
+        <div class="eyebrow">باشگاه مشتریان نارنج</div>
         <h2>نارنج‌کلاب 🍊</h2>
+        <p>با هر سفارش امتیاز جمع کنید و گردونه شانس را بچرخانید!</p>
       </div>
     </div>
     <div class="two">
-      <div class="panel">
-        <h3>سطح عضویت و امتیازهای شما</h3>
-        <p class="muted">تعداد سفارش‌های ثبت‌شده: <b id="clubCount" style="color:var(--orange2)">۰</b></p>
-        <p class="muted">امتیاز نارنجی شما: <b id="clubPoints" style="color:var(--green)">۰</b> امتیاز</p>
-        <div class="steps" style="margin-top:18px"><i class="done"></i><i id="clubStep2"></i><i id="clubStep3"></i></div>
-        <small class="muted">با ثبت ۵ سفارش به سطح طلایی و دریافت ارسال رایگان دائمی می‌رسید.</small>
+      <div class="panel" style="text-align:center">
+        <h3>امتیاز فعلی شما</h3>
+        <div style="font-size:38px;font-weight:900;color:var(--orange2);margin:15px 0" id="clubPointsDisplay">۱۲۵ امتیاز</div>
+        <p class="muted">با هر ۱۰ هزار تومان خرید، ۵ امتیاز دریافت کنید.</p>
+        <button class="primary" onclick="spinWheel()">🎡 چرخش گردونه شانس (۵۰ امتیاز)</button>
+        <div id="wheelResult" style="margin-top:15px;font-weight:700;color:var(--green)"></div>
       </div>
       <div class="panel">
         <h3>جوایز قابل دریافت</h3>
-        <div class="sec-row">
-          <div><b>کد تخفیف ۲۰٪ ویژه اعضا</b><div class="muted" style="font-size:12px">قابل استفاده روی سبد بالای ۲۰۰ هزار تومان</div></div>
-          <code>NARENJ20</code>
-        </div>
-        <div class="sec-row">
-          <div><b>بسته امانات و تحویل VIP</b><div class="muted" style="font-size:12px">بسته‌بندی پلمب‌شده با کد امنیتی ۴ رقمی</div></div>
-          <span class="status-pill">فعال</span>
-        </div>
+        <div class="notif-item"><b>کد تخفیف ۵۰ هزار تومانی</b><br><span class="muted">هزینه: ۲۰۰ امتیاز</span> <button class="secondary" style="float:left;padding:3px 8px;font-size:11px" onclick="redeemPrize(200, 'تخفیف ۵۰ تومانی')">دریافت</button></div>
+        <div class="notif-item" style="margin-top:10px"><b>نوشابه رایگان با سفارش بعدی</b><br><span class="muted">هزینه: ۸۰ امتیاز</span> <button class="secondary" style="float:left;padding:3px 8px;font-size:11px" onclick="redeemPrize(80, 'نوشابه رایگان')">دریافت</button></div>
       </div>
     </div>
   </section>
@@ -762,72 +734,63 @@ footer { border-top: 1px solid #ffffff12; padding: 28px 0 110px; color: var(--mu
   <section id="security" class="page">
     <div class="section-head">
       <div>
-        <div class="eyebrow">حفاظت از حساب، کیف پول و تحویل بسته</div>
-        <h2>مرکز امنیت و امانات نارنج 🛡️</h2>
-        <p>مدیریت کد امانت تحویل، کمد هوشمند، تایید دو مرحله‌ای و پشتیبان‌گیری رمزنگاری‌شده</p>
+        <div class="eyebrow">حفاظت از سفارش‌ها و حریم خصوصی</div>
+        <h2>🛡️ مرکز امنیت و امانات نارنج</h2>
       </div>
-      <button class="primary" onclick="openInstallModal()">📲 راهنمای نصب PWA</button>
     </div>
-
     <div class="two">
       <div class="panel">
-        <h3>تنظیمات امنیتی و امانات</h3>
-        <div class="sec-row">
+        <h3>کد امانت تحویل سفارش (Delivery PIN)</h3>
+        <p class="muted" style="font-size:13px">برای تحویل کاملاً امن و جلوگیری از اشتباه، یک کد ۴ رقمی اختصاصی دارید.</p>
+        <div class="pin-box">
           <div>
-            <b>تایید دو مرحله‌ای پیامکی (2FA)</b>
-            <div class="muted" style="font-size:12px">دریافت کد یک‌بارمصرف هنگام ورود به حساب کاربری</div>
+            <small class="muted">کد امانت فعال فعلی:</small>
+            <div class="pin-digits" id="activeCustodyPin">۷۲۴۹</div>
           </div>
-          <button class="switch-btn on" id="toggle2FABtn" onclick="toggleSecuritySetting('twoFA')">فعال</button>
-        </div>
-        <div class="sec-row">
-          <div>
-            <b>کد امانت ۴ رقمی تحویل سفارش (Delivery PIN)</b>
-            <div class="muted" style="font-size:12px">تحویل بسته به شما یا قرار دادن در کمد امانات فقط با کد ۴ رقمی</div>
-          </div>
-          <button class="switch-btn on" id="togglePinBtn" onclick="toggleSecuritySetting('deliveryPin')">فعال</button>
-        </div>
-        <div class="sec-row">
-          <div>
-            <b>هشدار تراکنش‌های کیف پول</b>
-            <div class="muted" style="font-size:12px">ارسال اعلان فوری هنگام شارژ یا برداشت از کیف پول</div>
-          </div>
-          <button class="switch-btn on" id="toggleWalletAlertBtn" onclick="toggleSecuritySetting('walletAlert')">فعال</button>
-        </div>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <button class="secondary" onclick="exportEncryptedBackup()">🔐 دانلود گاوصندوق پشتیبان (Base64)</button>
-          <button class="secondary" onclick="lockAppSession()">🔒 قفل فوری نشست</button>
+          <button class="secondary" onclick="regeneratePin()">تولید کد جدید</button>
         </div>
       </div>
-
       <div class="panel">
-        <h3>نشست‌های فعال و وضعیت حفاظت</h3>
-        <div id="activeSessionsList"></div>
-        <div class="review-card" style="margin-top:14px;border-color:#9ad6a033">
-          <b style="color:var(--green)">✓ گواهی سلامت و ذخیره‌سازی امن PWA</b>
-          <p class="muted" style="margin:6px 0 0;font-size:12px">اطلاعات سفارش‌ها، کیف پول و کدهای امانت تحویل شما به صورت محلی و ایزوله در دستگاه ذخیره می‌شوند.</p>
+        <h3>تنظیمات امنیتی حساب</h3>
+        <div class="sec-row">
+          <div><b>تایید دو مرحله‌ای (2FA)</b><div class="muted" style="font-size:11px">رمز امنیتی هنگام برداشت از کیف پول</div></div>
+          <button class="switch-btn on" id="btn2fa" onclick="toggleSec('twofa')">فعال</button>
+        </div>
+        <div class="sec-row">
+          <div><b>تحویل خودکار در کمد هوشمند</b><div class="muted" style="font-size:11px">بدون نیاز به تماس حضوری</div></div>
+          <button class="switch-btn off" id="btnlocker" onclick="toggleSec('locker')">غیرفعال</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- صفحه پشتیبانی و نظرات -->
+  <!-- صفحه پشتیبانی -->
   <section id="support" class="page">
     <div class="section-head">
       <div>
-        <div class="eyebrow">همیشه کنار تو</div>
-        <h2>پشتیبانی نارنج</h2>
-        <p>پیام یا پیشنهادت را برای ما بنویس.</p>
+        <div class="eyebrow">همیشه در کنار شما</div>
+        <h2>پشتیبانی و نظرات</h2>
       </div>
     </div>
-    <div class="panel" style="max-width:680px">
-      <div class="field"><label>نام</label><input id="supportName" placeholder="نام شما"></div>
-      <div class="field"><label>پیام</label><textarea id="supportText" placeholder="چطور می‌توانیم کمک کنیم؟"></textarea></div>
-      <button class="primary" onclick="sendSupport()">ارسال پیام</button>
+    <div class="two">
+      <div class="panel">
+        <h3>ارسال پیام به پشتیبانی</h3>
+        <div class="field"><label>نام</label><input id="supName" placeholder="نام شما"></div>
+        <div class="field"><label>متن پیام یا شماره سفارش</label><textarea id="supText" placeholder="پیام خود را بنویسید..."></textarea></div>
+        <button class="primary" onclick="sendSupportMsg()">ارسال پیام</button>
+      </div>
+      <div class="panel">
+        <h3>ثبت نظر درباره سفارش</h3>
+        <div id="reviewFormBox">
+          <div class="field"><label>امتیاز</label><select id="revStars"><option value="5">⭐⭐⭐⭐⭐ (عالی)</option><option value="4">⭐⭐⭐⭐ (خوب)</option></select></div>
+          <div class="field"><label>نظر شما</label><textarea id="revText" placeholder="تجربه خود را بنویسید..."></textarea></div>
+          <button class="primary" onclick="submitReview()">ثبت نظر</button>
+        </div>
+      </div>
     </div>
-    <div style="margin-top:35px">
-      <h2>ثبت نظر درباره سفارش</h2>
-      <div id="reviewForm"></div>
-      <div id="allReviews" style="margin-top:16px"></div>
+    <div style="margin-top:24px">
+      <h3>دیدگاه‌های کاربران</h3>
+      <div id="allReviewsContainer"></div>
     </div>
   </section>
 
@@ -835,1500 +798,926 @@ footer { border-top: 1px solid #ffffff12; padding: 28px 0 110px; color: var(--mu
   <section id="game" class="page">
     <div class="section-head">
       <div>
-        <div class="eyebrow">استراحت خوشمزه</div>
-        <h2>بازی مار نارنج 🍊</h2>
-        <p>نارنج‌ها را بخور و رکورد جدید ثبت کن!</p>
+        <div class="eyebrow">سرگرمی و جایزه</div>
+        <h2>بازی مار نارنج 🐍🍊</h2>
+        <p>با رسیدن به امتیاز ۱۰، کد تخفیف ویژه جایزه بگیرید!</p>
       </div>
     </div>
     <div class="gamebox">
-      <canvas id="snake" width="320" height="320"></canvas>
-      <p id="gameScore" style="font-weight:800;margin:12px 0">امتیاز: ۰</p>
-      <button class="primary" onclick="startGame()">شروع / شروع مجدد بازی</button>
-      <div style="margin:15px auto;max-width:220px;display:grid;grid-template-columns:repeat(3,1fr);gap:7px">
-        <span></span><button class="secondary" onclick="turn(0,-1)">▲</button><span></span>
-        <button class="secondary" onclick="turn(-1,0)">◀</button>
-        <button class="secondary" onclick="turn(0,1)">▼</button>
-        <button class="secondary" onclick="turn(1,0)">▶</button>
+      <canvas id="snakeCanvas" width="300" height="300"></canvas>
+      <div style="margin:12px 0;font-weight:900;font-size:17px" id="snakeScore">امتیاز: ۰ | رکورد: ۰</div>
+      <div style="display:flex;justify-content:center;gap:10px">
+        <button class="primary" onclick="startSnakeGame()">شروع بازی</button>
       </div>
-      <small class="muted">با کلیدهای جهت‌دار کیبورد، سوایپ لمسی یا دکمه‌ها حرکت کن.</small>
-    </div>
-  </section>
-
-  <!-- پنل مدیریت مخفی (۵ کلیک روی لوگو) -->
-  <section id="admin" class="page">
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">مدیریت سیستم</div>
-        <h2>پنل مدیریت نارنج</h2>
-      </div>
-    </div>
-    <div class="panel">
-      <p class="muted">پنل مدیریت سفارش‌ها و خروجی داده‌ها (رمز پیش‌فرض: narenj123)</p>
-      <div class="field"><label>رمز مدیریت</label><input id="adminPass" type="password" placeholder="رمز عبور"></div>
-      <button class="primary" onclick="adminLogin()">ورود به پنل</button>
-      <div id="adminArea" class="hidden" style="margin-top:20px">
-        <h3>سفارش‌های ثبت‌شده</h3>
-        <div id="adminOrders"></div>
-        <button class="secondary" style="margin-top:12px" onclick="exportData()">خروجی اطلاعات JSON</button>
+      <div style="margin:14px auto 0;max-width:200px;display:grid;grid-template-columns:repeat(3,1fr);gap:6px">
+        <span></span><button class="secondary" onclick="snakeDir(0,-1)">▲</button><span></span>
+        <button class="secondary" onclick="snakeDir(-1,0)">◀</button><button class="secondary" onclick="snakeDir(0,1)">▼</button><button class="secondary" onclick="snakeDir(1,0)">▶</button>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">
-    <div style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
-      <div><b style="font-size:20px;color:white">نارنج 🍊</b><p>طعم خوب، تجربه هوشمند و وب‌اپلیکیشن نسل جدید سفارش غذا.</p></div>
-      <div style="display:flex;gap:16px;flex-wrap:wrap">
-        <a href="#" onclick="go('home');return false">خانه</a>
-        <a href="#" onclick="go('menu');return false">منو</a>
-        <a href="#" onclick="go('orders');return false">سفارش‌ها</a>
-        <a href="#" onclick="go('security');return false">امنیت و امانات</a>
-        <a href="#" onclick="go('support');return false">پشتیبانی</a>
-      </div>
-      <div>© نارنج — وب‌اپلیکیشن PWA نسل جدید</div>
+  <div class="wrap" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px">
+    <div>
+      <b style="font-size:18px">نارنج 🍊</b>
+      <p style="margin:4px 0 0;font-size:12px">سوپراپ هوشمند سفارش غذا با قابلیت‌های پیشرفته PWA</p>
     </div>
+    <div class="muted" style="font-size:12px">© ۱۴۰۵ نارنج — تمامی حقوق محفوظ است.</div>
   </div>
 </footer>
 
-<!-- کشوی سبد خرید -->
+<!-- سبد خرید کشویی -->
 <div class="cart-drawer" id="cartDrawer" onclick="if(event.target===this)closeCart()">
   <aside class="drawer">
     <div class="drawer-head">
       <h2>سبد خرید 🛒</h2>
       <button class="close" onclick="closeCart()">✕</button>
     </div>
-    <div id="cartItems"></div>
+    <div id="cartItemsContainer" style="margin-top:14px"></div>
     <div class="drawer-foot">
-      <div class="totalrow"><span>جمع جزء</span><b id="cartSubtotal">۰ تومان</b></div>
-      <div class="totalrow"><span>هزینه ارسال تخمینی</span><b id="drawerShipping">۲۵٬۰۰۰ تومان</b></div>
-      <div class="totalrow final"><span>مبلغ نهایی</span><b id="cartTotal">۰ تومان</b></div>
-      <button class="primary" style="width:100%" onclick="checkout()">ادامه و انتخاب لوکیشن ←</button>
+      <div class="totalrow"><span>جمع جزء:</span><b id="cartSubtotalText">۰ تومان</b></div>
+      <div class="totalrow"><span>هزینه ارسال:</span><b id="cartDeliveryText">۲۵٬۰۰۰ تومان</b></div>
+      <div class="totalrow final"><span>مبلغ قابل پرداخت:</span><b id="cartTotalText">۰ تومان</b></div>
+      <button class="primary" style="width:100%" onclick="proceedToCheckout()">ادامه و انتخاب لوکیشن ←</button>
     </div>
   </aside>
 </div>
 
-<!-- دکمه‌های شناور -->
-<button class="floating-cart" id="floatingCart" onclick="openCart()">
-  🛒 <span>سبد</span>
-  <span class="badgecount" id="floatCount">۰</span>
-  <span id="floatTotal">۰ تومان</span>
-</button>
+<!-- مودال چت هوش مصنوعی سرآشپز -->
+<div class="modal-backdrop" id="aiModal" onclick="if(event.target===this)closeAIModal()">
+  <div class="modal-box">
+    <div class="drawer-head">
+      <h3>✨ دستیار سرآشپز هوش مصنوعی</h3>
+      <button class="close" onclick="closeAIModal()">✕</button>
+    </div>
+    <div class="ai-chat-box" id="aiChatBox">
+      <div class="msg bot">سلام! من سرآشپز هوشمند نارنج هستم 🍊<br>امروز هوس چه طعمی کردی؟ یا بودجه‌ات رو بگو تا بهترین غذای منو رو بهت پیشنهاد کنم.</div>
+    </div>
+    <div class="ai-suggestions">
+      <button class="ai-chip" onclick="askAI('غذای اقتصادی زیر ۲۰۰ هزار تومان')">💸 زیر ۲۰۰ تومن</button>
+      <button class="ai-chip" onclick="askAI('پیتزا و برگر پرطرفدار')">🍕 پیتزا و برگر</button>
+      <button class="ai-chip" onclick="askAI('غذای ایرانی مجلسی')">🍲 غذای ایرانی</button>
+      <button class="ai-chip" onclick="askAI('نوشیدنی و دسر خنک')">🥤 دسر و نوشیدنی</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input id="aiUserInput" placeholder="مثلاً: یه شام رژیمی یا پیتزای تند پیشنهاد بده..." style="flex:1;background:#23221c;border:1px solid #3a3a31;border-radius:12px;padding:11px 14px;color:white;outline:none" onkeydown="if(event.key==='Enter')sendAIChat()">
+      <button class="primary" onclick="sendAIChat()">ارسال</button>
+    </div>
+  </div>
+</div>
 
-<button class="floating-ai" onclick="openAIModal()">
-  ✨ <span>سرآشپز AI</span>
-</button>
+<!-- مودال حساب کاربری و کیف پول -->
+<div class="modal-backdrop" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
+  <div class="modal-box">
+    <div class="drawer-head">
+      <h3>👤 حساب کاربری و کیف پول نارنج</h3>
+      <button class="close" onclick="closeAccountModal()">✕</button>
+    </div>
+    <div style="margin-top:16px" id="accountModalBody">
+      <div style="background:linear-gradient(135deg,#322013,#1a1814);border:1px solid #ff8a2844;border-radius:18px;padding:18px;margin-bottom:16px">
+        <div class="muted" style="font-size:12px">موجودی کیف پول شما</div>
+        <div style="font-size:26px;font-weight:900;color:var(--orange2);margin:6px 0" id="walletBalanceModal">۱۵۰٬۰۰۰ تومان</div>
+        <div class="muted" style="font-size:12px">امتیاز نارنج‌کلاب: <b id="clubPointsModal" style="color:white">۱۲۵ امتیاز</b></div>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap">
+        <button class="secondary" onclick="topUpWallet(100000)">+ ۱۰۰ هزار تومان</button>
+        <button class="secondary" onclick="topUpWallet(250000)">+ ۲۵۰ هزار تومان</button>
+        <button class="primary" onclick="topUpWallet(500000)">+ ۵۰۰ هزار تومان</button>
+      </div>
+      <div class="field"><label>نام و نام خانوادگی</label><input id="accNameInput" placeholder="مثلاً: علی رضایی"></div>
+      <div class="field"><label>شماره موبایل</label><input id="accPhoneInput" placeholder="09123456789"></div>
+      <button class="primary" style="width:100%;margin-top:10px" onclick="saveAccountInfo()">ذخیره اطلاعات حساب</button>
+    </div>
+  </div>
+</div>
 
-<!-- منوی پایین موبایل -->
+<!-- مودال شخصی‌سازی و مخلفات غذا -->
+<div class="modal-backdrop" id="customizerModal" onclick="if(event.target===this)closeCustomizer()">
+  <div class="modal-box" id="customizerModalBody"></div>
+</div>
+
+<!-- نویگیشن موبایل پایین صفحه -->
 <nav class="bottomnav">
   <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>خانه</button>
   <button data-page="menu" onclick="go('menu')"><span>☷</span>منو</button>
   <button onclick="openCart()"><span>🛒</span>سبد</button>
-  <button data-page="orders" onclick="go('orders')"><span>▤</span>سفارش‌ها</button>
-  <button data-page="security" onclick="go('security')"><span>🛡️</span>امانات</button>
+  <button data-page="orders" onclick="go('orders')"><span>📦</span>سفارش‌ها</button>
+  <button data-page="club" onclick="go('club')"><span>🎁</span>کلاب</button>
 </nav>
 
-<!-- مودال حساب کاربری، ورود با OTP و کیف پول -->
-<div class="modal-backdrop" id="accountModal" onclick="if(event.target===this)closeAccountModal()">
-  <div class="modal-box">
-    <div class="drawer-head">
-      <h3 style="margin:0">حساب کاربری و کیف پول نارنج 👤</h3>
-      <button class="close" onclick="closeAccountModal()">✕</button>
-    </div>
-
-    <div id="authSection" style="margin-top:14px">
-      <p class="muted" style="font-size:13px">با شماره موبایل وارد شوید تا کیف پول و آدرس‌های شما فعال شود.</p>
-      <div class="field">
-        <label>نام و نام خانوادگی</label>
-        <input id="authNameInput" placeholder="مثلاً: سارا محمدی">
-      </div>
-      <div class="field">
-        <label>شماره موبایل</label>
-        <div style="display:flex;gap:8px">
-          <input id="authPhoneInput" inputmode="numeric" placeholder="09123456789">
-          <button class="secondary" onclick="sendOTPCode()">ارسال کد</button>
-        </div>
-      </div>
-      <div class="field hidden" id="otpStepField">
-        <label>کد تایید ۴ رقمی (OTP)</label>
-        <div style="display:flex;gap:8px">
-          <input id="authOtpInput" inputmode="numeric" maxlength="4" placeholder="کد ارسال‌شده">
-          <button class="primary" onclick="verifyOTPAndLogin()">تایید و ورود</button>
-        </div>
-        <small id="otpHintText" style="color:var(--green);display:block;margin-top:6px"></small>
-      </div>
-    </div>
-
-    <div id="profileDashboard" class="hidden" style="margin-top:14px">
-      <div class="sec-row" style="background:linear-gradient(135deg,#2a2117,#1e1d18);border-color:#ff8a2844">
-        <div>
-          <b id="profUserName" style="font-size:16px">کاربر نارنج</b>
-          <div id="profUserPhone" class="muted" style="font-size:12px">09xxxxxxxxx</div>
-        </div>
-        <button class="secondary" style="padding:7px 12px;font-size:12px" onclick="logoutUser()">خروج</button>
-      </div>
-
-      <div class="panel" style="margin:12px 0;padding:16px;background:#161613">
-        <div style="display:flex;justify-content:space-between;align-items:center">
-          <span class="muted" style="font-size:13px">موجودی کیف پول نارنج 💳</span>
-          <b id="walletBalanceText" style="font-size:18px;color:var(--green)">۰ تومان</b>
-        </div>
-        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
-          <button class="secondary" style="padding:8px 12px;font-size:12px" onclick="topUpWallet(100000)">+ ۱۰۰ هزار</button>
-          <button class="secondary" style="padding:8px 12px;font-size:12px" onclick="topUpWallet(250000)">+ ۲۵۰ هزار</button>
-          <button class="secondary" style="padding:8px 12px;font-size:12px" onclick="topUpWallet(500000)">+ ۵۰۰ هزار</button>
-        </div>
-      </div>
-
-      <div style="margin-top:14px">
-        <b style="font-size:14px">📍 آدرس‌های ذخیره‌شده من</b>
-        <div id="savedAddressesList" style="margin:8px 0"></div>
-        <div style="display:flex;gap:8px;margin-top:8px">
-          <input id="newAddressTitle" placeholder="عنوان (منزل)" style="width:34%;background:#20201b;border:1px solid #3a3a31;border-radius:12px;color:white;padding:10px">
-          <input id="newAddressFull" placeholder="نشانی کامل..." style="flex:1;background:#20201b;border:1px solid #3a3a31;border-radius:12px;color:white;padding:10px">
-          <button class="primary" style="padding:10px 14px" onclick="addSavedAddress()">＋</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- مودال راهنمای نصب وب‌اپلیکیشن (PWA) -->
-<div class="modal-backdrop" id="installModal" onclick="if(event.target===this)closeInstallModal()">
-  <div class="modal-box">
-    <div class="drawer-head">
-      <h3 style="margin:0">نصب وب‌اپلیکیشن نارنج (PWA) 📲</h3>
-      <button class="close" onclick="closeInstallModal()">✕</button>
-    </div>
-    <p class="muted" style="font-size:13px;line-height:1.8;margin-top:10px">
-      وب‌اپلیکیشن نارنج بدون نیاز به دانلود از مارکت‌ها، مستقیماً روی صفحه اصلی گوشی یا کامپیوتر شما نصب می‌شود:
-    </p>
-    <div class="review-card">
-      <b>🤖 اندروید و کروم دسکتاپ:</b>
-      <p class="muted" style="margin:5px 0 0;font-size:12.5px">از منوی سه‌نقطه بالای مرورگر گزینه <b>«نصب برنامه / Install App»</b> یا <b>Add to Home Screen</b> را انتخاب کنید.</p>
-    </div>
-    <div class="review-card">
-      <b>🍎 آیفون و آیپد (Safari):</b>
-      <p class="muted" style="margin:5px 0 0;font-size:12.5px">دکمه <b>Share</b> در پایین مرورگر سافاری را بزنید و گزینه <b>Add to Home Screen</b> را انتخاب کنید.</p>
-    </div>
-    <button class="primary" style="width:100%;margin-top:10px" onclick="closeInstallModal()">متوجه شدم 🍊</button>
-  </div>
-</div>
-
-<!-- مودال شخصی‌سازی غذا -->
-<div class="modal-backdrop" id="customModal" onclick="if(event.target===this)closeCustomModal()">
-  <div class="modal-box">
-    <div class="drawer-head">
-      <h3 id="customTitle" style="margin:0">شخصی‌سازی غذا</h3>
-      <button class="close" onclick="closeCustomModal()">✕</button>
-    </div>
-    <p id="customDesc" class="muted" style="font-size:13px;margin:8px 0 14px"></p>
-    <div style="font-weight:700;font-size:14px;margin-bottom:8px">افزودنی‌ها و مخلفات دلخواه:</div>
-    <div id="addonList"></div>
-    <div class="totalrow final" style="margin-top:16px">
-      <span>قیمت نهایی این آیتم</span>
-      <b id="customFinalPrice" style="color:var(--orange2)">۰ تومان</b>
-    </div>
-    <button class="primary" style="width:100%" onclick="confirmCustomAdd()">＋ افزودن به سبد خرید</button>
-  </div>
-</div>
-
-<!-- مودال دستیار هوش مصنوعی سرآشپز نارنج -->
-<div class="modal-backdrop" id="aiModal" onclick="if(event.target===this)closeAIModal()">
-  <div class="modal-box">
-    <div class="drawer-head">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span style="font-size:24px">👨‍🍳</span>
-        <div>
-          <h3 style="margin:0">سرآشپز هوشمند نارنج</h3>
-          <small class="muted">پیشنهاد غذا بر اساس سلیقه و بودجه شما</small>
-        </div>
-      </div>
-      <button class="close" onclick="closeAIModal()">✕</button>
-    </div>
-
-    <div class="ai-chat-box" id="aiChatBox">
-      <div class="msg bot">سلام! من <b>سرآشپز هوشمند نارنج</b> هستم 🍊✨<br>بگو چه سبکی دوست داری یا چقدر بودجه در نظر گرفتی تا بهترین غذاهای منو رو بهت پیشنهاد بدم!</div>
-    </div>
-
-    <div class="ai-suggestions">
-      <button class="ai-chip" onclick="askAIChip('یه شام خوشمزه زیر ۵۰۰ هزار تومان پیشنهاد بده')">🍕 شام زیر ۵۰۰ هزار تومان</button>
-      <button class="ai-chip" onclick="askAIChip('غذای رژیمی و سبک چی دارید؟')">🥗 غذای سبک و رژیمی</button>
-      <button class="ai-chip" onclick="askAIChip('یه غذای اصیل ایرانی با نوشیدنی سنتی میخوام')">🍢 غذای ایرانی اصیل</button>
-      <button class="ai-chip" onclick="askAIChip('پرفروش‌ترین برگر و پیتزای نارنج چیه؟')">🍔 پرفروش‌ترین‌ها</button>
-    </div>
-
-    <div style="display:flex;gap:8px">
-      <input id="aiInput" placeholder="مثلاً: یک پیتزای تند و نوشیدنی خنک پیشنهاد بده..." style="flex:1;background:#20201b;border:1px solid #3a3a31;border-radius:14px;color:white;padding:12px 14px;outline:none" onkeydown="if(event.key==='Enter')sendAIMessage()">
-      <button class="primary" onclick="sendAIMessage()">ارسال ✨</button>
-    </div>
-  </div>
-</div>
-
-<div class="toast" id="toast"></div>
+<div class="toast" id="toastBox"></div>
 
 <script>
-// داده‌های ۵۰ آیتم غذایی منوی نارنج
-const foods = [
-  ["پیتزا مخصوص نارنج","پیتزا","ترکیب ویژه گوشت، قارچ، فلفل دلمه‌ای و پنیر کش‌دار",289000,"photo-1565299624946-b28f40a0ae38"],
-  ["پیتزا پپرونی","پیتزا","پپرونی، پنیر موزارلا و سس مخصوص",275000,"photo-1628840042765-356cda07504e"],
-  ["پیتزا مارگاریتا","پیتزا","گوجه تازه، ریحان و پنیر موزارلا",235000,"photo-1574071318508-1cdbab80d002"],
-  ["پیتزا سبزیجات","پیتزا","قارچ، زیتون، فلفل و ذرت",245000,"photo-1513104890138-7c749659a591"],
-  ["پیتزا مرغ و قارچ","پیتزا","مرغ مزه‌دار، قارچ و پنیر",269000,"photo-1571407970349-bc81e7e96d47"],
-  ["چیزبرگر","برگر","برگر گوشت، پنیر چدار و سس مخصوص",198000,"photo-1568901346375-23c9450c58cd"],
-  ["دبل برگر","برگر","دو لایه گوشت و پنیر با نان تازه",265000,"photo-1550547660-d9450f859349"],
-  ["برگر مرغ","برگر","فیله مرغ سوخاری و سس خانگی",185000,"photo-1606755962773-d324e0a13086"],
-  ["برگر کلاسیک","برگر","گوشت گریل‌شده، کاهو و گوجه",179000,"photo-1553979459-d2229ba7433a"],
-  ["برگر قارچ و پنیر","برگر","قارچ تفت‌داده و پنیر فراوان",215000,"photo-1571091718767-18b5b1457add"],
-  ["پاستا آلفردو","پاستا","سس خامه‌ای، مرغ و قارچ",225000,"photo-1473093295043-cdd812d0e601"],
-  ["پاستا پستو","پاستا","ریحان، گردو و پنیر پارمزان",219000,"photo-1473093295043-cdd812d0e601"],
-  ["پاستا بلونز","پاستا","سس گوشت و گوجه ایتالیایی",229000,"photo-1551183053-bf91a1d81141"],
-  ["لازانیا","پاستا","لایه‌های پاستا، گوشت و پنیر",239000,"photo-1619895092538-128341789043"],
-  ["چیکن استریپس","غذای اصلی","فیله مرغ سوخاری با سس",189000,"photo-1562967914-608f82629710"],
-  ["استیک مرغ","غذای اصلی","سینه مرغ گریل با دورچین",245000,"photo-1532550907401-a500c9a57435"],
-  ["شنیتسل مرغ","غذای اصلی","مرغ سوخاری با پوشش ترد",219000,"photo-1604908176997-125f25cc6f3d"],
-  ["بال و کتف","غذای اصلی","بال مرغ مزه‌دار و گریل‌شده",199000,"photo-1527477396000-e27163b481c2"],
-  ["ماهی سوخاری","غذای اصلی","فیله ماهی با دورچین",259000,"photo-1519708227418-c8fd9a32b7a2"],
-  ["سالاد سزار","بار سرد","کاهو، مرغ گریل، نان کروتان و سس سزار",169000,"photo-1546793665-c74683f339c1"],
-  ["سالاد یونانی","بار سرد","خیار، گوجه، زیتون و پنیر فتا",149000,"photo-1512621776951-a57141f2eefd"],
-  ["سالاد فصل","بار سرد","سبزیجات تازه روز",89000,"photo-1512621776951-a57141f2eefd"],
-  ["سالاد کلم","بار سرد","کلم تازه با سس مخصوص",75000,"photo-1625938144755-652e08e359b7"],
-  ["ماست موسیر","بار سرد","ماست چکیده و موسیر",59000,"photo-1488477181946-6428a0291777"],
-  ["زیتون پرورده","بار سرد","زیتون، گردو و رب انار",85000,"photo-1604908176997-125f25cc6f3d"],
-  ["حمص","بار سرد","نخود، ارده و روغن زیتون",89000,"photo-1547592180-85f173990554"],
-  ["کشک بادمجان","بار سرد","بادمجان کبابی و کشک",105000,"photo-1547592180-85f173990554"],
-  ["سوپ روز","بار گرم","سوپ تازه روز با سبزیجات",79000,"photo-1547592166-23ac45744acd"],
-  ["سیب‌زمینی سرخ‌کرده","بار گرم","سیب‌زمینی ترد با ادویه نارنج",99000,"photo-1573080496219-bb080dd4f877"],
-  ["قارچ سوخاری","بار گرم","قارچ سوخاری با سس",125000,"photo-1639024471283-03518883512d"],
-  ["نان سیر","بار گرم","نان تازه، سیر و پنیر",115000,"photo-1573140247632-f8fd74997d5c"],
-  ["هات‌داگ","غذای اصلی","هات‌داگ با مخلفات و سس",159000,"photo-1612392062631-94dd858cba88"],
-  ["ساندویچ ژامبون","غذای اصلی","ساندویچ سرد با سبزیجات",145000,"photo-1553909489-cd47e0ef937f"],
-  ["ساندویچ مرغ","غذای اصلی","مرغ گریل و سس مخصوص",169000,"photo-1528735602780-2552fd46c7af"],
-  ["چلوکباب","غذای ایرانی","کباب کوبیده با برنج ایرانی",285000,"photo-1544025162-d76694265947"],
-  ["زرشک‌پلو با مرغ","غذای ایرانی","مرغ زعفرانی و زرشک‌پلو",249000,"photo-1512058564366-18510be2db19"],
-  ["قیمه","غذای ایرانی","خورش قیمه با سیب‌زمینی و برنج",215000,"photo-1547592180-85f173990554"],
-  ["قرمه‌سبزی","غذای ایرانی","خورش سبزی جاافتاده با برنج",225000,"photo-1547592180-85f173990554"],
-  ["جوجه‌کباب","غذای ایرانی","جوجه زعفرانی و دورچین",259000,"photo-1544025162-d76694265947"],
-  ["دوغ","نوشیدنی","دوغ خنک",35000,"photo-1556679343-c7306c1976bc"],
-  ["نوشابه","نوشیدنی","نوشابه قوطی",42000,"photo-1629203851122-3726ecdf080e"],
-  ["آب معدنی","نوشیدنی","آب آشامیدنی",18000,"photo-1523362628745-0c100150b504"],
-  ["لیموناد","نوشیدنی","لیموناد تازه",69000,"photo-1513558161293-cdaf765edfd4"],
-  ["موهیتو","نوشیدنی","نعناع و لیموی تازه",79000,"photo-1556679343-c7306c1976bc"],
-  ["چای","نوشیدنی","چای تازه‌دم",35000,"photo-1544787219-7f47ccb76574"],
-  ["قهوه سرد","نوشیدنی","آیس کافی",89000,"photo-1461023058943-07fcbe16d735"],
-  ["کیک شکلاتی","دسر","کیک شکلاتی نرم",99000,"photo-1578985545062-69928b1d9587"],
-  ["چیزکیک","دسر","چیزکیک روز",115000,"photo-1533134242443-d4fd215305ad"],
-  ["بستنی","دسر","بستنی وانیلی",65000,"photo-1563805042-7684c019e1cb"],
-  ["براونی","دسر","براونی شکلاتی",85000,"photo-1606313564200-e75d5e30476c"]
+// آرشیو کامل منوی غذاها (۵۰ آیتم)
+const foodItems = [
+  ["پیتزا مخصوص نارنج", "پیتزا", "ترکیب ویژه گوشت، قارچ، فلفل دلمه‌ای و پنیر کش‌دار", 289000, "photo-1565299624946-b28f40a0ae38", 780],
+  ["پیتزا پپرونی", "پیتزا", "پپرونی، پنیر موزارلا و سس مخصوص تند", 275000, "photo-1628840042765-356cda07504e", 820],
+  ["پیتزا مارگاریتا", "پیتزا", "گوجه تازه، ریحان ایتالیایی و پنیر موزارلا", 235000, "photo-1574071318508-1cdbab80d002", 640],
+  ["پیتزا سبزیجات", "پیتزا", "قارچ تازه، زیتون سیاه، فلفل دلمه‌ای و ذرت شیرین", 245000, "photo-1513104890138-7c749659a591", 590],
+  ["پیتزا مرغ و قارچ", "پیتزا", "فیله مرغ مزه‌دار، قارچ اسلایس و پنیر فراوان", 269000, "photo-1571407970349-bc81e7e96d47", 730],
+  ["چیزبرگر", "برگر", "برگر گوشت خالص، پنیر چدار ذوب‌شده و سس مخصوص", 198000, "photo-1568901346375-23c9450c58cd", 690],
+  ["دبل برگر", "برگر", "دو لایه گوشت گریل‌شده و پنیر چدار با نان بریوش تازه", 265000, "photo-1550547660-d9450f859349", 940],
+  ["برگر مرغ", "برگر", "فیله مرغ سوخاری ترد و سس تارتار خانگی", 185000, "photo-1606755962773-d324e0a13086", 610],
+  ["برگر کلاسیک", "برگر", "گوشت گریل‌شده، کاهو فرانسوی، گوجه و خیارشور", 179000, "photo-1553979459-d2229ba7433a", 580],
+  ["برگر قارچ و پنیر", "برگر", "قارچ تفت‌داده‌شده با کره و پنیر گودا فراوان", 215000, "photo-1571091718767-18b5b1457add", 740],
+  ["پاستا آلفردو", "پاستا", "پاستا پنه با سس خامه‌ای، مرغ گریل و قارچ", 225000, "photo-1473093295043-cdd812d0e601", 710],
+  ["پاستا پستو", "پاستا", "سس ریحان تازه، گردو، روغن زیتون و پارمزان", 219000, "photo-1473093295043-cdd812d0e601", 650],
+  ["پاستا بلونز", "پاستا", "سس گوشت و گوجه اصیل ایتالیایی با پارمزان", 229000, "photo-1551183053-bf91a1d81141", 720],
+  ["لازانیا", "پاستا", "لایه‌های پاستا، گوشت مزه‌دار، سس بشامل و پنیر", 239000, "photo-1619895092538-128341789043", 810],
+  ["چیکن استریپس", "غذای اصلی", "فیله مرغ سوخاری طلایی با سس سیر و سیب‌زمینی", 189000, "photo-1562967914-608f82629710", 620],
+  ["استیک مرغ", "غذای اصلی", "سینه مرغ گریل‌شده با سس قارچ و سبزیجات بخارپز", 245000, "photo-1532550907401-a500c9a57435", 510],
+  ["شنیتسل مرغ", "غذای اصلی", "مرغ سوخاری با پوشش ترد و دورچین تازه", 219000, "photo-1604908176997-125f25cc6f3d", 640],
+  ["بال و کتف", "غذای اصلی", "بال مرغ مزه‌دار و کبابی با سس باربیکیو", 199000, "photo-1527477396000-e27163b481c2", 560],
+  ["ماهی سوخاری", "غذای اصلی", "فیله ماهی تازه با دورچین و سس تارتار", 259000, "photo-1519708227418-c8fd9a32b7a2", 590],
+  ["سالاد سزار", "بار سرد", "کاهو رسمی، مرغ گریل، نان کروتان و سس سزار اصیل", 169000, "photo-1546793665-c74683f339c1", 420],
+  ["سالاد یونانی", "بار سرد", "خیار، گوجه گیلاسی، زیتون و پنیر فتا", 149000, "photo-1512621776951-a57141f2eefd", 310],
+  ["سالاد فصل", "بار سرد", "سبزیجات تازه و ارگانیک روز", 89000, "photo-1512621776951-a57141f2eefd", 180],
+  ["سالاد کلم", "بار سرد", "کلم سفید و بنفش تازه با سس مخصوص", 75000, "photo-1625938144755-652e08e359b7", 210],
+  ["ماست موسیر", "بار سرد", "ماست چکیده پرچرب و موسیر کوهی", 59000, "photo-1488477181946-6428a0291777", 150],
+  ["زیتون پرورده", "بار سرد", "زیتون شمالی، مغز گردو، رب انار و سبزی معطر", 85000, "photo-1604908176997-125f25cc6f3d", 240],
+  ["حمص", "بار سرد", "نخود پخته، ارده کنجد، سیر و روغن زیتون بکر", 89000, "photo-1547592180-85f173990554", 290],
+  ["کشک بادمجان", "بار سرد", "بادمجان کبابی، کشک محلی، نعناع داغ و گردو", 105000, "photo-1547592180-85f173990554", 360],
+  ["سوپ روز", "بار گرم", "سوپ تازه روز با سبزیجات و خامه", 79000, "photo-1547592166-23ac45744acd", 220],
+  ["سیب‌زمینی سرخ‌کرده", "بار گرم", "سیب‌زمینی خلالی ترد با ادویه مخصوص نارنج", 99000, "photo-1573080496219-bb080dd4f877", 450],
+  ["قارچ سوخاری", "بار گرم", "قارچ درشت سوخاری با سس دیپ پنیر", 125000, "photo-1639024471283-03518883512d", 390],
+  ["نان سیر", "بار گرم", "نان خمیر ترش تازه، کره سیر و پنیر موزارلا", 115000, "photo-1573140247632-f8fd74997d5c", 440],
+  ["هات‌داگ", "غذای اصلی", "هات‌داگ تنوری با پنیر، قارچ و سس خردل", 159000, "photo-1612392062631-94dd858cba88", 630],
+  ["ساندویچ ژامبون", "غذای اصلی", "ساندویچ سرد ژامبون گوشت با سبزیجات تازه", 145000, "photo-1553909489-cd47e0ef937f", 490],
+  ["ساندویچ مرغ", "غذای اصلی", "مرغ گریل‌شده، آووکادو و سس مخصوص", 169000, "photo-1528735602780-2552fd46c7af", 520],
+  ["چلوکباب", "غذای ایرانی", "دو سیخ کباب کوبیده ممتاز با برنج ایرانی زعفرانی", 285000, "photo-1544025162-d76694265947", 890],
+  ["زرشک‌پلو با مرغ", "غذای ایرانی", "ران مرغ زعفرانی مجلسی با زرشک‌پلو و خلال پسته", 249000, "photo-1512058564366-18510be2db19", 760],
+  ["قیمه", "غذای ایرانی", "خورش قیمه جاافتاده با سیب‌زمینی خلالی و برنج", 215000, "photo-1547592180-85f173990554", 680],
+  ["قرمه‌سبزی", "غذای ایرانی", "خورش سبزی معطر جاافتاده با لوبیا قرمز و برنج", 225000, "photo-1547592180-85f173990554", 710],
+  ["جوجه‌کباب", "غذای ایرانی", "فیله جوجه زعفرانی کبابی با گوجه و برنج ایرانی", 259000, "photo-1544025162-d76694265947", 670],
+  ["دوغ", "نوشیدنی", "دوغ محلی خنک با نعناع خشک", 35000, "photo-1556679343-c7306c1976bc", 95],
+  ["نوشابه", "نوشیدنی", "نوشابه قوطی خنک", 42000, "photo-1629203851122-3726ecdf080e", 140],
+  ["آب معدنی", "نوشیدنی", "آب آشامیدنی معدنی", 18000, "photo-1523362628745-0c100150b504", 0],
+  ["لیموناد", "نوشیدنی", "لیموناد طبیعی با آب لیموی تازه", 69000, "photo-1513558161293-cdaf765edfd4", 120],
+  ["موهیتو", "نوشیدنی", "ترکیب نعناع تازه، لیموترش و یخ خردشده", 79000, "photo-1556679343-c7306c1976bc", 130],
+  ["چای", "نوشیدنی", "چای ایرانی تازه‌دم با هل", 35000, "photo-1544787219-7f47ccb76574", 5],
+  ["قهوه سرد", "نوشیدنی", "آیس لاته با اسپرسو تازه‌رست", 89000, "photo-1461023058943-07fcbe16d735", 110],
+  ["کیک شکلاتی", "دسر", "کیک شکلاتی گرم با سس شکلات تلخ", 99000, "photo-1578985545062-69928b1d9587", 460],
+  ["چیزکیک", "دسر", "چیزکیک نیویورکی روز با تاپینگ توت‌فرنگی", 115000, "photo-1533134242443-d4fd215305ad", 430],
+  ["بستنی", "دسر", "دو اسکوپ بستنی وانیلی و زعفرانی", 65000, "photo-1563805042-7684c019e1cb", 280],
+  ["براونی", "دسر", "براونی شکلاتی با مغز گردو", 85000, "photo-1606313564200-e75d5e30476c", 410]
 ];
 
-const cats = ["همه","بار سرد","بار گرم","پیتزا","برگر","پاستا","غذای اصلی","غذای ایرانی","نوشیدنی","دسر"];
-
-const addonsData = [
-  { id: 'cheese', name: 'پنیر موزارلا / چدار اضافه', price: 32000 },
-  { id: 'sauce', name: 'سس مخصوص نارنج و سیر', price: 15000 },
-  { id: 'fries', name: 'دورچین سیب‌زمینی ترد', price: 45000 },
-  { id: 'drink', name: 'نوشابه قوطی خنک', price: 42000 }
+const availableAddons = [
+  {id: 'cheese', name: 'پنیر موزارلا اضافه', price: 35000},
+  {id: 'fries', name: 'سیب‌زمینی کنار غذا', price: 49000},
+  {id: 'sauce', name: 'سس سیر و قارچ دست‌ساز', price: 22000},
+  {id: 'jalapeno', name: 'فلفل هالوپینو تند', price: 18000}
 ];
 
-const money = n => new Intl.NumberFormat('fa-IR').format(Math.round(n)) + " تومان";
-const fa = n => new Intl.NumberFormat('fa-IR').format(n);
-const img = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`;
+const categoriesList = ["همه", "بار سرد", "بار گرم", "پیتزا", "برگر", "پاستا", "غذای اصلی", "غذای ایرانی", "نوشیدنی", "دسر"];
+const formatMoney = n => new Intl.NumberFormat('fa-IR').format(Math.round(n)) + " تومان";
+const formatNum = n => new Intl.NumberFormat('fa-IR').format(n);
+const getImg = id => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=700&q=80`;
 
-function safeGetStorage(key, fallback) {
-  try {
-    const val = localStorage.getItem(key);
-    return val ? JSON.parse(val) : fallback;
-  } catch (e) {
-    return fallback;
-  }
+let appState = {
+  cart: JSON.parse(localStorage.getItem('nrj_cart') || '[]'),
+  favorites: JSON.parse(localStorage.getItem('nrj_favs') || '[]'),
+  orders: JSON.parse(localStorage.getItem('nrj_orders') || '[]'),
+  reviews: JSON.parse(localStorage.getItem('nrj_reviews') || '[]'),
+  user: JSON.parse(localStorage.getItem('nrj_user') || 'null'),
+  wallet: Number(localStorage.getItem('nrj_wallet') ?? 150000),
+  points: Number(localStorage.getItem('nrj_points') ?? 125),
+  addresses: JSON.parse(localStorage.getItem('nrj_addrs') || '["تهران، سعادت‌آباد، بلوار دریا، پلاک ۲۴، واحد ۵"]'),
+  custodyPin: localStorage.getItem('nrj_pin') || String(Math.floor(1000 + Math.random() * 9000)),
+  secPrefs: JSON.parse(localStorage.getItem('nrj_sec') || '{"twofa":true, "locker":false}'),
+  notifs: JSON.parse(localStorage.getItem('nrj_notifs') || '[{"id":1,"text":"به سوپراپ نارنج خوش آمدید! ۱۵۰ هزار تومان اعتبار هدیه فعال شد.","read":false,"time":"هم‌اکنون"}]'),
+  highScore: Number(localStorage.getItem('nrj_snake_hi') || 0)
+};
+
+let selectedCategory = 'همه', activeDiscount = 0, deliveryFee = 25000;
+let deliveryMapInstance = null, deliveryMarker = null;
+
+function saveAppState() {
+  localStorage.setItem('nrj_cart', JSON.stringify(appState.cart));
+  localStorage.setItem('nrj_favs', JSON.stringify(appState.favorites));
+  localStorage.setItem('nrj_orders', JSON.stringify(appState.orders));
+  localStorage.setItem('nrj_reviews', JSON.stringify(appState.reviews));
+  localStorage.setItem('nrj_user', JSON.stringify(appState.user));
+  localStorage.setItem('nrj_wallet', String(appState.wallet));
+  localStorage.setItem('nrj_points', String(appState.points));
+  localStorage.setItem('nrj_addrs', JSON.stringify(appState.addresses));
+  localStorage.setItem('nrj_pin', appState.custodyPin);
+  localStorage.setItem('nrj_sec', JSON.stringify(appState.secPrefs));
+  localStorage.setItem('nrj_notifs', JSON.stringify(appState.notifs));
+  localStorage.setItem('nrj_snake_hi', String(appState.highScore));
 }
 
-let cart = safeGetStorage('n_cart_v2', {});
-let favorites = safeGetStorage('n_favs', []);
-let orders = safeGetStorage('n_orders', []);
-let reviews = safeGetStorage('n_reviews', []);
-let support = safeGetStorage('n_support', []);
-let bestSnakeScore = Number(safeGetStorage('n_snake_best', 0));
-let userAccount = safeGetStorage('n_user', null);
-let notifications = safeGetStorage('n_notifs', [
-  { id: 1, title: 'خوش آمدید به وب‌اپلیکیشن نارنج 🍊', text: 'سیستم امانات تحویل، کیف پول و سرآشپز هوش مصنوعی آماده است.', time: 'هم‌اکنون', read: false }
-]);
-let securitySettings = safeGetStorage('n_security', {
-  twoFA: true,
-  deliveryPin: true,
-  walletAlert: true
-});
-
-let generatedOTP = null;
-let deferredInstallPrompt = null;
-let category = 'همه';
-let discount = 0;
-let logoClicks = 0;
-let shippingCost = 25000;
-let selectedCoords = { lat: 35.7219, lng: 51.3347 };
-
-function save() {
-  try {
-    localStorage.setItem('n_cart_v2', JSON.stringify(cart));
-    localStorage.setItem('n_favs', JSON.stringify(favorites));
-    localStorage.setItem('n_orders', JSON.stringify(orders));
-    localStorage.setItem('n_reviews', JSON.stringify(reviews));
-    localStorage.setItem('n_support', JSON.stringify(support));
-    localStorage.setItem('n_snake_best', JSON.stringify(bestSnakeScore));
-    localStorage.setItem('n_user', JSON.stringify(userAccount));
-    localStorage.setItem('n_notifs', JSON.stringify(notifications));
-    localStorage.setItem('n_security', JSON.stringify(securitySettings));
-  } catch (e) {}
+function showToast(msg) {
+  const box = document.getElementById('toastBox');
+  box.textContent = msg;
+  box.classList.add('show');
+  setTimeout(() => box.classList.remove('show'), 2600);
 }
 
-// ==========================================
-// راه‌اندازی ایمن PWA (بدون ایجاد خطای صفحه سفید در سندباکس)
-// ==========================================
-function initSafePWA() {
-  try {
-    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="120" fill="#10100f"/><circle cx="256" cy="270" r="165" fill="#ff8a28"/><text x="256" y="315" font-size="150" font-weight="bold" text-anchor="middle" fill="#19120b" font-family="sans-serif">ن</text></svg>`;
-    const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
-    const manifestData = {
-      name: "نارنج | سفارش آنلاین غذا",
-      short_name: "نارنج",
-      start_url: ".",
-      display: "standalone",
-      background_color: "#10100f",
-      theme_color: "#ff8a28",
-      dir: "rtl",
-      lang: "fa",
-      icons: [{ src: iconUrl, sizes: "192x192", type: "image/svg+xml" }]
-    };
-    const link = document.createElement('link');
-    link.rel = 'manifest';
-    link.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifestData));
-    document.head.appendChild(link);
-  } catch (e) {}
-
-  window.addEventListener('beforeinstallprompt', (e) => {
-    try {
-      e.preventDefault();
-      deferredInstallPrompt = e;
-    } catch (err) {}
-  });
-
-  const updateOnline = () => {
-    const badge = document.getElementById('onlineBadge');
-    if (!badge) return;
-    if (navigator.onLine) {
-      badge.textContent = '● آنلاین و آماده';
-      badge.style.color = 'var(--green)';
-    } else {
-      badge.textContent = '● حالت آفلاین (حافظه محلی فعال)';
-      badge.style.color = 'var(--orange2)';
-    }
-  };
-  window.addEventListener('online', updateOnline);
-  window.addEventListener('offline', updateOnline);
-  updateOnline();
+function pushNotif(text) {
+  appState.notifs.unshift({id: Date.now(), text, read: false, time: new Date().toLocaleTimeString('fa-IR', {hour:'2-digit', minute:'2-digit'})});
+  saveAppState();
+  updateNotifBadge();
 }
 
-function openInstallModal() {
-  document.getElementById('installModal')?.classList.add('open');
-}
-function closeInstallModal() {
-  document.getElementById('installModal')?.classList.remove('open');
-}
-async function triggerPWAInstall() {
-  if (deferredInstallPrompt) {
-    try {
-      deferredInstallPrompt.prompt();
-      await deferredInstallPrompt.userChoice;
-      deferredInstallPrompt = null;
-      return;
-    } catch (e) {}
-  }
-  openInstallModal();
-}
-
-// ==========================================
-// مرکز اعلانات زنده
-// ==========================================
-function addNotification(title, text) {
-  notifications.unshift({
-    id: Date.now(),
-    title,
-    text,
-    time: new Date().toLocaleTimeString('fa-IR', { hour: '2-digit', minute: '2-digit' }),
-    read: false
-  });
-  if (notifications.length > 20) notifications.pop();
-  save();
-  renderNotifications();
-}
-
-function renderNotifications() {
-  const unread = notifications.filter(n => !n.read).length;
-  const badge = document.getElementById('notifBadge');
-  if (badge) {
-    badge.textContent = fa(unread);
-    badge.style.display = unread ? 'grid' : 'none';
-  }
-  const list = document.getElementById('notifList');
-  if (!list) return;
-  list.innerHTML = notifications.length ? notifications.map(n => `
-    <div class="notif-item ${n.read ? '' : 'unread'}">
-      <div style="display:flex;justify-content:space-between;gap:6px">
-        <b>${n.title}</b>
-        <small class="muted">${n.time}</small>
-      </div>
-      <div class="muted" style="margin-top:4px;line-height:1.6">${n.text}</div>
-    </div>
-  `).join('') : '<p class="muted" style="text-align:center;font-size:12px">اعلانی وجود ندارد.</p>';
-}
-
-function toggleNotifDropdown() {
-  const dd = document.getElementById('notifDropdown');
-  if (dd) dd.classList.toggle('open');
-}
-
-function markAllNotifsRead() {
-  notifications.forEach(n => n.read = true);
-  save();
-  renderNotifications();
-}
-
-function requestBrowserNotif() {
-  if (!('Notification' in window)) {
-    toast('مرورگر شما از اعلان سیستمی پشتیبانی نمی‌کند');
-    return;
-  }
-  Notification.requestPermission().then(p => {
-    toast(p === 'granted' ? 'اعلان مرورگر فعال شد 🔔' : 'دسترسی اعلان فعال نشد');
-  }).catch(() => toast('در حالت پیش‌نمایش امکان تغییر اعلان وجود ندارد'));
-}
-
-// ==========================================
-// حساب کاربری، ورود با OTP و کیف پول
-// ==========================================
-function openAccountModal() {
-  renderAccountUI();
-  document.getElementById('accountModal')?.classList.add('open');
-}
-function closeAccountModal() {
-  document.getElementById('accountModal')?.classList.remove('open');
-}
-
-function sendOTPCode() {
-  const phone = document.getElementById('authPhoneInput').value.trim();
-  if (!/^09\d{9}$/.test(phone)) {
-    toast('شماره موبایل معتبر وارد کنید (مثال: 09123456789)');
-    return;
-  }
-  generatedOTP = String(Math.floor(1000 + Math.random() * 9000));
-  document.getElementById('otpStepField').classList.remove('hidden');
-  document.getElementById('otpHintText').textContent = `کد تایید آزمایشی شما: ${generatedOTP}`;
-  toast(`کد تایید پیامکی: ${generatedOTP}`);
-}
-
-function verifyOTPAndLogin() {
-  const code = document.getElementById('authOtpInput').value.trim();
-  const phone = document.getElementById('authPhoneInput').value.trim();
-  const name = document.getElementById('authNameInput').value.trim() || 'کاربر ویژه نارنج';
-
-  if (code !== generatedOTP) {
-    toast('کد تایید واردشده صحیح نیست');
-    return;
-  }
-
-  userAccount = {
-    name,
-    phone,
-    wallet: 350000,
-    addresses: [{ title: 'منزل', full: 'تهران، خیابان ولیعصر، کوچه نارنج، پلاک ۱۲' }]
-  };
-  generatedOTP = null;
-  save();
-  renderAccountUI();
-  addNotification('ورود موفق به حساب نارنج 👤', `${name} عزیز، ۳۵۰٬۰۰۰ تومان هدیه در کیف پول شما فعال شد.`);
-  toast('خوش آمدید! حساب کاربری فعال شد 🎉');
-}
-
-function logoutUser() {
-  userAccount = null;
-  save();
-  renderAccountUI();
-  toast('از حساب کاربری خارج شدید');
-}
-
-function topUpWallet(amount) {
-  if (!userAccount) return;
-  userAccount.wallet += amount;
-  save();
-  renderAccountUI();
-  if (securitySettings.walletAlert) {
-    addNotification('شارژ کیف پول نارنج 💳', `مبلغ ${money(amount)} به کیف پول شما اضافه شد.`);
-  }
-  toast(`کیف پول به مبلغ ${money(amount)} شارژ شد`);
-}
-
-function addSavedAddress() {
-  if (!userAccount) return;
-  const title = document.getElementById('newAddressTitle').value.trim() || 'آدرس منتخب';
-  const full = document.getElementById('newAddressFull').value.trim();
-  if (!full) { toast('نشانی کامل را وارد کنید'); return; }
-  userAccount.addresses.push({ title, full });
-  document.getElementById('newAddressTitle').value = '';
-  document.getElementById('newAddressFull').value = '';
-  save();
-  renderAccountUI();
-  toast('آدرس جدید ذخیره شد 📍');
-}
-
-function deleteSavedAddress(idx) {
-  if (!userAccount) return;
-  userAccount.addresses.splice(idx, 1);
-  save();
-  renderAccountUI();
-}
-
-function renderAccountUI() {
-  const label = document.getElementById('headerUserLabel');
-  const authSec = document.getElementById('authSection');
-  const profDash = document.getElementById('profileDashboard');
-
-  if (userAccount) {
-    if (label) label.textContent = `${userAccount.name.split(' ')[0]} · ${fa(Math.round(userAccount.wallet / 1000))}هـ`;
-    authSec?.classList.add('hidden');
-    profDash?.classList.remove('hidden');
-    document.getElementById('profUserName').textContent = userAccount.name;
-    document.getElementById('profUserPhone').textContent = userAccount.phone;
-    document.getElementById('walletBalanceText').textContent = money(userAccount.wallet);
-
-    const addrList = document.getElementById('savedAddressesList');
-    if (addrList) {
-      addrList.innerHTML = userAccount.addresses.map((a, idx) => `
-        <div class="sec-row" style="padding:10px 12px">
-          <div>
-            <b style="font-size:13px;color:var(--orange2)">${a.title}</b>
-            <div class="muted" style="font-size:12px">${a.full}</div>
-          </div>
-          <button class="ghost" style="color:var(--red);padding:4px 8px" onclick="deleteSavedAddress(${idx})">حذف</button>
-        </div>
-      `).join('') || '<p class="muted" style="font-size:12px">آدرسی ذخیره نشده است.</p>';
-    }
-  } else {
-    if (label) label.textContent = 'ورود / کیف پول';
-    authSec?.classList.remove('hidden');
-    profDash?.classList.add('hidden');
-  }
-}
-
-// ==========================================
-// مرکز امنیت و امانات نارنج
-// ==========================================
-function renderSecurityCenter() {
-  const mapBtns = [
-    ['toggle2FABtn', securitySettings.twoFA],
-    ['togglePinBtn', securitySettings.deliveryPin],
-    ['toggleWalletAlertBtn', securitySettings.walletAlert]
-  ];
-  mapBtns.forEach(([id, state]) => {
-    const btn = document.getElementById(id);
-    if (!btn) return;
-    btn.textContent = state ? 'فعال' : 'غیرفعال';
-    btn.className = `switch-btn ${state ? 'on' : 'off'}`;
-  });
-
-  const sessionsEl = document.getElementById('activeSessionsList');
-  if (sessionsEl) {
-    const device = /Mobile|Android|iPhone/i.test(navigator.userAgent) ? 'موبایل هوشمند (PWA)' : 'مرورگر دسکتاپ';
-    sessionsEl.innerHTML = `
-      <div class="sec-row">
-        <div>
-          <b>دستگاه فعلی: ${device}</b>
-          <div class="muted" style="font-size:12px">وضعیت شبکه: ${navigator.onLine ? 'آنلاین و محافظت‌شده' : 'آفلاین (کش PWA)'}</div>
-        </div>
-        <span class="status-pill">نشست جاری</span>
-      </div>
-      <div class="sec-row">
-        <div>
-          <b>گاوصندوق سفارش‌ها و کدهای امانت</b>
-          <div class="muted" style="font-size:12px">${fa(orders.length)} سفارش دارای کد امانت ۴ رقمی</div>
-        </div>
-        <span style="color:var(--orange2);font-size:12px;font-weight:700">ایمن</span>
-      </div>
-    `;
-  }
-}
-
-function toggleSecuritySetting(key) {
-  securitySettings[key] = !securitySettings[key];
-  save();
-  renderSecurityCenter();
-  toast('تنظیمات امنیت و امانات به‌روز شد 🛡️');
-}
-
-function exportEncryptedBackup() {
-  try {
-    const rawPayload = JSON.stringify({ userAccount, orders, favorites, securitySettings, exportedAt: new Date().toISOString() });
-    const encoded = btoa(unescape(encodeURIComponent(rawPayload)));
-    const packageObj = { app: 'Narenj-PWA-Vault', encoding: 'Base64-UTF8', vaultData: encoded };
-    const blob = new Blob([JSON.stringify(packageObj, null, 2)], { type: 'application/json' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = `narenj-vault-${Date.now()}.json`;
-    a.click();
-    URL.revokeObjectURL(a.href);
-    toast('فایل گاوصندوق پشتیبان دانلود شد 🔐');
-  } catch (e) {
-    toast('خطا در ایجاد فایل پشتیبان');
-  }
-}
-
-function lockAppSession() {
-  closeAccountModal();
-  toast('نشست کاربری قفل شد 🔒');
-  go('home');
-}
-
-function updateClubUI() {
-  const c = orders.length;
-  const elCount = document.getElementById('clubCount');
-  const elPts = document.getElementById('clubPoints');
-  if (elCount) elCount.textContent = fa(c);
-  if (elPts) elPts.textContent = fa(c * 120);
-  if (c >= 2) document.getElementById('clubStep2')?.classList.add('done');
-  if (c >= 5) document.getElementById('clubStep3')?.classList.add('done');
-}
-
-function toast(s) {
-  const t = document.getElementById('toast');
-  if (!t) return;
-  t.textContent = s;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2400);
-}
-
-window.addEventListener('scroll', () => {
-  const winScroll = document.documentElement.scrollTop;
-  const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-  const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-  const bar = document.getElementById('scrollProgress');
-  if (bar) bar.style.width = scrolled + '%';
-});
-
-function go(id) {
+function go(pageId) {
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  const el = document.getElementById(id);
-  if (el) el.classList.add('active');
+  const target = document.getElementById(pageId);
+  if (target) target.classList.add('active');
 
   document.querySelectorAll('.navlinks button, .bottomnav button').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === id);
+    b.classList.toggle('active', b.dataset.page === pageId);
   });
+  window.scrollTo({top: 0, behavior: 'smooth'});
 
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  if (id === 'orders') renderOrders();
-  if (id === 'support') renderReviews();
-  if (id === 'favorites') renderFavorites();
-  if (id === 'security') renderSecurityCenter();
-  if (id === 'club') updateClubUI();
-  if (id === 'checkout') {
-    renderCheckout();
-    setTimeout(initDeliveryMap, 120);
-  }
+  if (pageId === 'orders') renderOrdersPage();
+  if (pageId === 'favorites') renderFavoritesPage();
+  if (pageId === 'club') renderClubPage();
+  if (pageId === 'security') renderSecurityPage();
+  if (pageId === 'support') renderSupportPage();
+  if (pageId === 'checkout') initCheckoutPage();
 }
 
-function card(f, i) {
-  const fav = favorites.includes(i);
+function renderFoodCard(f, index) {
+  const isFav = appState.favorites.includes(index);
   return `
     <article class="food">
-      <div class="food-img" onclick="openCustomModal(${i})">
-        <img loading="lazy" src="${img(f[4])}" alt="${f[0]}" onerror="this.src='https://placehold.co/400x300/24241f/ff8a28?text=${encodeURIComponent(f[0])}'">
-        <button class="fav" onclick="event.stopPropagation();toggleFav(${i})" title="علاقه‌مندی">${fav ? '♥' : '♡'}</button>
-        <span class="custom-badge">⚙️ شخصی‌سازی</span>
+      <div class="food-img" onclick="openCustomizer(${index})">
+        <img loading="lazy" src="${getImg(f[4])}" alt="${f[0]}" onerror="this.src='https://placehold.co/400x300/222/ff8a28?text=Narenj'">
+        <button class="fav ${isFav ? 'is-fav' : ''}" onclick="event.stopPropagation();toggleFav(${index})">${isFav ? '♥' : '♡'}</button>
+        <span class="custom-badge">${f[1]}</span>
       </div>
       <div class="food-body">
-        <h3 onclick="openCustomModal(${i})">${f[0]}</h3>
+        <h3 onclick="openCustomizer(${index})">${f[0]}</h3>
         <p>${f[2]}</p>
         <div class="food-bottom">
-          <span class="price">${money(f[3])}</span>
-          <button class="add" onclick="add(${i})">＋ افزودن</button>
+          <span class="price">${formatMoney(f[3])}</span>
+          <button class="add" onclick="addItemToCart(${index}, [])">＋ افزودن</button>
         </div>
       </div>
-    </article>`;
+    </article>
+  `;
+}
+
+function renderCategories() {
+  document.getElementById('categories').innerHTML = categoriesList.map(c => `
+    <button class="${c === selectedCategory ? 'active' : ''}" onclick="selectedCategory='${c}';renderCategories();renderMenu()">${c}</button>
+  `).join('');
 }
 
 function renderMenu() {
-  const q = (document.getElementById('search')?.value || '').trim().toLowerCase();
-  const sort = document.getElementById('sort')?.value || 'default';
-  let a = foods.map((f, i) => ({ f, i })).filter(x =>
-    (category === 'همه' || x.f[1] === category) &&
-    (`${x.f[0]} ${x.f[1]} ${x.f[2]}`).toLowerCase().includes(q)
-  );
-  if (sort === 'cheap') a.sort((x, y) => x.f[3] - y.f[3]);
-  if (sort === 'expensive') a.sort((x, y) => y.f[3] - x.f[3]);
-  if (sort === 'name') a.sort((x, y) => x.f[0].localeCompare(y.f[0], 'fa'));
+  const query = (document.getElementById('search')?.value || '').trim().toLowerCase();
+  const sortMode = document.getElementById('sort')?.value || 'default';
+  
+  let list = foodItems.map((f, i) => ({f, i})).filter(item => {
+    const matchCat = (selectedCategory === 'همه' || item.f[1] === selectedCategory);
+    const matchTxt = (`${item.f[0]} ${item.f[1]} ${item.f[2]}`).toLowerCase().includes(query);
+    return matchCat && matchTxt;
+  });
 
-  const grid = document.getElementById('menuGrid');
-  if (grid) {
-    grid.innerHTML = a.length
-      ? a.map(x => card(x.f, x.i)).join('')
-      : '<div class="empty">موردی پیدا نشد. از سرآشپز هوش مصنوعی کمک بگیر! 🍊</div>';
-  }
+  if (sortMode === 'cheap') list.sort((a,b) => a.f[3] - b.f[3]);
+  if (sortMode === 'expensive') list.sort((a,b) => b.f[3] - a.f[3]);
+  if (sortMode === 'name') list.sort((a,b) => a.f[0].localeCompare(b.f[0], 'fa'));
+
+  document.getElementById('menuGrid').innerHTML = list.length ? list.map(x => renderFoodCard(x.f, x.i)).join('') : '<div class="empty">غذایی با این مشخصات یافت نشد.</div>';
 }
 
-function renderCats() {
-  const el = document.getElementById('categories');
-  if (el) {
-    el.innerHTML = cats.map(c =>
-      `<button class="${c === category ? 'active' : ''}" onclick="category='${c}';renderCats();renderMenu()">${c}</button>`
-    ).join('');
-  }
-}
-
-function renderHome() {
-  const feat = document.getElementById('featured');
-  if (feat) feat.innerHTML = [0, 1, 5, 19].map(i => card(foods[i], i)).join('');
+function renderHomePage() {
+  document.getElementById('featured').innerHTML = [0, 1, 5, 34].map(idx => renderFoodCard(foodItems[idx], idx)).join('');
+  renderCategories();
   renderMenu();
 }
 
-// جستجوی صوتی فارسی
-function startVoiceSearch() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    toast('مرورگر شما از جستجوی صوتی پشتیبانی نمی‌کند');
-    return;
-  }
-  const btn = document.getElementById('voiceBtn');
-  const recognition = new SpeechRecognition();
-  recognition.lang = 'fa-IR';
-  recognition.interimResults = false;
-
-  recognition.onstart = () => {
-    btn?.classList.add('listening');
-    toast('در حال گوش دادن... نام غذا را بگویید 🎤');
-  };
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    const searchEl = document.getElementById('search');
-    if (searchEl) searchEl.value = transcript;
-    renderMenu();
-    toast(`جستجو برای: «${transcript}»`);
-  };
-  recognition.onerror = () => toast('صدایی دریافت نشد، دوباره تلاش کنید');
-  recognition.onend = () => btn?.classList.remove('listening');
-  recognition.start();
-}
-
-// شخصی‌سازی غذا
-let currentCustomFoodIdx = null;
-let selectedAddons = [];
-
-function openCustomModal(i) {
-  currentCustomFoodIdx = i;
-  selectedAddons = [];
-  const f = foods[i];
-  document.getElementById('customTitle').textContent = f[0];
-  document.getElementById('customDesc').textContent = f[2];
-  renderAddonList();
-  updateCustomPrice();
-  document.getElementById('customModal').classList.add('open');
-}
-function closeCustomModal() {
-  document.getElementById('customModal').classList.remove('open');
-}
-function renderAddonList() {
-  document.getElementById('addonList').innerHTML = addonsData.map(ad => {
-    const isSel = selectedAddons.includes(ad.id);
-    return `
-      <div class="addon-item ${isSel ? 'selected' : ''}" onclick="toggleAddon('${ad.id}')">
-        <span>${isSel ? '✅' : '⬜'} ${ad.name}</span>
-        <b style="color:var(--orange2)">+${money(ad.price)}</b>
-      </div>`;
-  }).join('');
-}
-function toggleAddon(id) {
-  selectedAddons = selectedAddons.includes(id)
-    ? selectedAddons.filter(x => x !== id)
-    : [...selectedAddons, id];
-  renderAddonList();
-  updateCustomPrice();
-}
-function updateCustomPrice() {
-  if (currentCustomFoodIdx === null) return;
-  const base = foods[currentCustomFoodIdx][3];
-  const extra = selectedAddons.reduce((sum, id) => sum + (addonsData.find(a => a.id === id)?.price || 0), 0);
-  document.getElementById('customFinalPrice').textContent = money(base + extra);
-}
-function confirmCustomAdd() {
-  if (currentCustomFoodIdx === null) return;
-  add(currentCustomFoodIdx, selectedAddons);
-  closeCustomModal();
-}
-
-// مدیریت سبد خرید
-function add(i, addons = []) {
-  const key = addons.length ? `${i}_${[...addons].sort().join('-')}` : `${i}`;
-  const extraPrice = addons.reduce((s, id) => s + (addonsData.find(a => a.id === id)?.price || 0), 0);
-  const addonNames = addons.map(id => addonsData.find(a => a.id === id)?.name).filter(Boolean);
-
-  if (!cart[key]) {
-    cart[key] = { foodIdx: i, qty: 1, unitPrice: foods[i][3] + extraPrice, addons: addonNames };
+function toggleFav(index) {
+  if (appState.favorites.includes(index)) {
+    appState.favorites = appState.favorites.filter(x => x !== index);
   } else {
-    cart[key].qty += 1;
+    appState.favorites.push(index);
   }
-  save();
-  updateCart();
-  const b = document.getElementById('floatingCart');
-  if (b) {
-    b.classList.remove('bump');
-    void b.offsetWidth;
-    b.classList.add('bump');
-  }
-  toast(`${foods[i][0]} به سبد خرید اضافه شد 🍊`);
-}
-
-function toggleFav(i) {
-  favorites = favorites.includes(i) ? favorites.filter(x => x !== i) : [...favorites, i];
-  save();
+  saveAppState();
   renderMenu();
-  renderHome();
-  renderFavorites();
+  renderHomePage();
+  if (document.getElementById('favorites').classList.contains('active')) renderFavoritesPage();
 }
 
-function renderFavorites() {
-  const el = document.getElementById('favGrid');
-  if (!el) return;
-  const a = favorites.map(i => card(foods[i], i)).join('');
-  el.innerHTML = a || '<div class="empty">هنوز غذایی به علاقه‌مندی‌ها اضافه نکردی.</div>';
+function renderFavoritesPage() {
+  document.getElementById('favGrid').innerHTML = appState.favorites.length ? appState.favorites.map(idx => renderFoodCard(foodItems[idx], idx)).join('') : '<div class="empty">هنوز غذایی به علاقه‌مندی‌ها اضافه نکرده‌اید.</div>';
 }
 
-function subtotal() {
-  return Object.values(cart).reduce((s, item) => s + item.unitPrice * item.qty, 0);
+function openCustomizer(index) {
+  const f = foodItems[index];
+  document.getElementById('customizerModalBody').innerHTML = `
+    <div class="drawer-head">
+      <h3>${f[0]}</h3>
+      <button class="close" onclick="closeCustomizer()">✕</button>
+    </div>
+    <img src="${getImg(f[4])}" style="width:100%;height:180px;object-fit:cover;border-radius:16px;margin:12px 0">
+    <p class="muted" style="font-size:13px">${f[2]}</p>
+    <h4 style="margin:14px 0 8px">افزودنی‌ها و مخلفات دلخواه:</h4>
+    <div id="modalAddonsList">
+      ${availableAddons.map(ad => `
+        <label class="addon-item" onclick="this.classList.toggle('selected')">
+          <span>${ad.name}</span>
+          <div style="display:flex;align-items:center;gap:10px">
+            <b style="color:var(--orange2);font-size:13px">+ ${formatMoney(ad.price)}</b>
+            <input type="checkbox" value="${ad.id}" style="width:18px;height:18px;accent-color:var(--orange)">
+          </div>
+        </label>
+      `).join('')}
+    </div>
+    <button class="primary" style="width:100%;margin-top:14px" onclick="confirmCustomAdd(${index})">افزودن به سبد خرید</button>
+  `;
+  document.getElementById('customizerModal').classList.add('open');
 }
 
-function updateCart() {
-  const items = Object.entries(cart).filter(([, item]) => item.qty > 0);
-  const count = items.reduce((a, [, item]) => a + item.qty, 0);
-  const sub = subtotal();
-  const ship = count ? shippingCost : 0;
+function closeCustomizer() {
+  document.getElementById('customizerModal').classList.remove('open');
+}
 
-  document.getElementById('headCount').textContent = fa(count);
-  document.getElementById('floatCount').textContent = fa(count);
-  document.getElementById('floatTotal').textContent = money(sub);
-  document.getElementById('cartSubtotal').textContent = money(sub);
-  document.getElementById('drawerShipping').textContent = money(ship);
-  document.getElementById('cartTotal').textContent = money(sub + ship);
+function confirmCustomAdd(index) {
+  const checked = [...document.querySelectorAll('#modalAddonsList input:checked')].map(el => el.value);
+  addItemToCart(index, checked);
+  closeCustomizer();
+}
 
-  document.getElementById('cartItems').innerHTML = items.length ? items.map(([key, item]) => {
-    const f = foods[item.foodIdx];
-    const addonBadge = item.addons?.length ? `<div style="font-size:11px;color:var(--orange2);margin-top:3px">+ ${item.addons.join('، ')}</div>` : '';
+function startVoiceSearch() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) { showToast('مرورگر شما از جستجوی صوتی پشتیبانی نمی‌کند'); return; }
+  const btn = document.getElementById('voiceBtn');
+  const rec = new SpeechRec();
+  rec.lang = 'fa-IR';
+  btn.classList.add('listening');
+  showToast('در حال گوش دادن... نام غذا را بگویید');
+  rec.onresult = e => {
+    const txt = e.results[0][0].transcript;
+    document.getElementById('search').value = txt;
+    renderMenu();
+    showToast('جستجو برای: ' + txt);
+  };
+  rec.onerror = () => showToast('صدایی دریافت نشد');
+  rec.onend = () => btn.classList.remove('listening');
+  rec.start();
+}
+
+function calcItemPrice(item) {
+  const base = foodItems[item.foodIndex][3];
+  const addonsTotal = (item.addons || []).reduce((sum, id) => {
+    const found = availableAddons.find(a => a.id === id);
+    return sum + (found ? found.price : 0);
+  }, 0);
+  return base + addonsTotal;
+}
+
+function calcCartSubtotal() {
+  return appState.cart.reduce((sum, item) => sum + calcItemPrice(item) * item.qty, 0);
+}
+
+function addItemToCart(foodIndex, addons = []) {
+  const key = JSON.stringify([...addons].sort());
+  const existing = appState.cart.find(item => item.foodIndex === foodIndex && JSON.stringify([...item.addons].sort()) === key);
+  if (existing) {
+    existing.qty++;
+  } else {
+    appState.cart.push({foodIndex, qty: 1, addons});
+  }
+  saveAppState();
+  updateCartUI();
+  showToast(`${foodItems[foodIndex][0]} به سبد اضافه شد`);
+}
+
+function updateCartUI() {
+  const totalCount = appState.cart.reduce((s, i) => s + i.qty, 0);
+  const sub = calcCartSubtotal();
+  document.getElementById('headCount').textContent = formatNum(totalCount);
+  document.getElementById('cartSubtotalText').textContent = formatMoney(sub);
+  document.getElementById('cartDeliveryText').textContent = formatMoney(totalCount ? deliveryFee : 0);
+  document.getElementById('cartTotalText').textContent = formatMoney(sub + (totalCount ? deliveryFee : 0));
+
+  document.getElementById('cartItemsContainer').innerHTML = appState.cart.length ? appState.cart.map((item, idx) => {
+    const f = foodItems[item.foodIndex];
+    const addonNames = (item.addons || []).map(id => availableAddons.find(a => a.id === id)?.name).filter(Boolean).join('، ');
     return `
       <div class="cartline">
-        <img src="${img(f[4])}" alt="${f[0]}" onerror="this.src='https://placehold.co/100x100/24241f/ff8a28?text=Food'">
+        <img src="${getImg(f[4])}" alt="${f[0]}">
         <div>
           <b>${f[0]}</b>
-          ${addonBadge}
-          <div class="muted" style="font-size:12px">${money(item.unitPrice)}</div>
+          ${addonNames ? `<div style="font-size:11px;color:var(--orange2)">+ ${addonNames}</div>` : ''}
+          <div class="muted" style="font-size:12px">${formatMoney(calcItemPrice(item))}</div>
           <div class="qty">
-            <button onclick="changeQty('${key}', -1)">−</button>
-            <b>${fa(item.qty)}</b>
-            <button onclick="changeQty('${key}', 1)">+</button>
+            <button onclick="changeCartQty(${idx}, -1)">−</button>
+            <b>${formatNum(item.qty)}</b>
+            <button onclick="changeCartQty(${idx}, 1)">＋</button>
           </div>
         </div>
-        <b>${money(item.unitPrice * item.qty)}</b>
-      </div>`;
-  }).join('') : '<div class="empty">سبد خریدت خالیه 🍊</div>';
+        <b>${formatMoney(calcItemPrice(item) * item.qty)}</b>
+      </div>
+    `;
+  }).join('') : '<div class="empty">سبد خرید شما خالی است 🍊</div>';
 }
 
-function changeQty(key, d) {
-  if (!cart[key]) return;
-  cart[key].qty += d;
-  if (cart[key].qty <= 0) delete cart[key];
-  save();
-  updateCart();
+function changeCartQty(idx, delta) {
+  if (!appState.cart[idx]) return;
+  appState.cart[idx].qty += delta;
+  if (appState.cart[idx].qty <= 0) appState.cart.splice(idx, 1);
+  saveAppState();
+  updateCartUI();
 }
-function openCart() { updateCart(); document.getElementById('cartDrawer')?.classList.add('open'); }
-function closeCart() { document.getElementById('cartDrawer')?.classList.remove('open'); }
-function checkout() {
-  if (!Object.keys(cart).length) { toast('سبد خرید خالی است'); return; }
+
+function openCart() {
+  updateCartUI();
+  document.getElementById('cartDrawer').classList.add('open');
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+}
+
+function proceedToCheckout() {
+  if (!appState.cart.length) { showToast('سبد خرید شما خالی است'); return; }
   closeCart();
   go('checkout');
 }
 
-// نقشه تعاملی انتخاب لوکیشن (با Fallback آفلاین)
-let mapInstance = null;
-let markerInstance = null;
-const restaurantCoords = [35.7219, 51.3347];
-
-function initDeliveryMap() {
-  const container = document.getElementById('deliveryMap');
-  if (!container) return;
-
-  if (typeof L === 'undefined') {
-    container.innerHTML = `
-      <div style="height:100%;display:grid;place-items:center;text-align:center;padding:16px">
-        <div>
-          <b style="color:var(--orange2)">📍 انتخاب منطقه تحویل</b>
-          <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap">
-            <button class="secondary" style="padding:7px 12px;font-size:12px" onclick="updateDistanceAndShipping(35.725,51.34)">نزدیک شعبه (۱.۵ کم)</button>
-            <button class="secondary" style="padding:7px 12px;font-size:12px" onclick="updateDistanceAndShipping(35.745,51.37)">مرکز شهر (۳.۸ کم)</button>
-            <button class="secondary" style="padding:7px 12px;font-size:12px" onclick="updateDistanceAndShipping(35.775,51.41)">شمال شهر (۷.۲ کم)</button>
-          </div>
-        </div>
-      </div>`;
-    return;
+function initCheckoutPage() {
+  if (appState.user) {
+    document.getElementById('custName').value = appState.user.name || '';
+    document.getElementById('custPhone').value = appState.user.phone || '';
   }
-
-  if (mapInstance) {
-    mapInstance.invalidateSize();
-    return;
-  }
-
-  try {
-    mapInstance = L.map('deliveryMap').setView(restaurantCoords, 13);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-      attribution: '&copy; OpenStreetMap'
-    }).addTo(mapInstance);
-
-    L.circleMarker(restaurantCoords, {
-      radius: 9, fillColor: '#ff8a28', color: '#fff', weight: 2, fillOpacity: 1
-    }).addTo(mapInstance).bindPopup('شعبه مرکزی نارنج 🍊');
-
-    const userStart = [35.735, 51.35];
-    markerInstance = L.marker(userStart, { draggable: true }).addTo(mapInstance);
-    markerInstance.bindPopup('موقعیت تحویل شما').openPopup();
-
-    updateDistanceAndShipping(userStart[0], userStart[1]);
-
-    markerInstance.on('dragend', () => {
-      const pos = markerInstance.getLatLng();
-      updateDistanceAndShipping(pos.lat, pos.lng);
-    });
-    mapInstance.on('click', (e) => {
-      markerInstance.setLatLng(e.latlng);
-      updateDistanceAndShipping(e.latlng.lat, e.latlng.lng);
-    });
-  } catch (e) {}
-}
-
-function updateDistanceAndShipping(lat, lng) {
-  selectedCoords = { lat, lng };
-  const dLat = (lat - restaurantCoords[0]) * 111;
-  const dLng = (lng - restaurantCoords[1]) * 88;
-  const dist = Math.max(0.8, Math.sqrt(dLat * dLat + dLng * dLng));
-  shippingCost = Math.min(65000, Math.max(20000, Math.round((15000 + dist * 4000) / 1000) * 1000));
-
-  const dt = document.getElementById('distanceText');
-  const st = document.getElementById('dynamicShippingText');
-  if (dt) dt.textContent = `فاصله تا شعبه نارنج: ${fa(dist.toFixed(1))} کیلومتر`;
-  if (st) st.textContent = `هزینه ارسال: ${money(shippingCost)}`;
-  totals();
-}
-
-function renderCheckout() {
-  if (userAccount) {
-    const nameEl = document.getElementById('custName');
-    const phoneEl = document.getElementById('custPhone');
-    if (nameEl && !nameEl.value) nameEl.value = userAccount.name;
-    if (phoneEl && !phoneEl.value) phoneEl.value = userAccount.phone;
-
-    const sel = document.getElementById('savedAddrSelect');
-    if (sel) {
-      sel.innerHTML = '<option value="">-- انتخاب از آدرس‌های ذخیره‌شده من --</option>' +
-        userAccount.addresses.map((a, idx) => `<option value="${idx}">${a.title}: ${a.full}</option>`).join('');
-    }
-    const hint = document.getElementById('walletCheckoutHint');
-    if (hint) hint.textContent = `موجودی فعلی کیف پول شما: ${money(userAccount.wallet)}`;
-  }
-
-  const lines = Object.values(cart);
-  document.getElementById('checkoutSummary').innerHTML = lines.map(item => {
-    const f = foods[item.foodIdx];
-    const extra = item.addons?.length ? ` (${item.addons.join('، ')})` : '';
-    return `<div class="totalrow"><span>${f[0]}${extra} × ${fa(item.qty)}</span><b>${money(item.unitPrice * item.qty)}</b></div>`;
-  }).join('');
-  totals();
+  const addrSel = document.getElementById('savedAddrSelect');
+  addrSel.innerHTML = '<option value="">-- انتخاب از آدرس‌های من یا وارد کردن آدرس جدید --</option>' +
+    appState.addresses.map((a, i) => `<option value="${i}">${a}</option>`).join('');
+  
+  if (appState.addresses[0]) document.getElementById('custAddress').value = appState.addresses[0];
+  updateCheckoutTotals();
+  setTimeout(initLeafletMap, 200);
 }
 
 function applySavedAddress(idx) {
-  if (idx === '' || !userAccount) return;
-  const addr = userAccount.addresses[Number(idx)];
-  if (addr) {
-    document.getElementById('custAddress').value = addr.full;
-    toast(`آدرس «${addr.title}» جایگذاری شد`);
+  if (idx !== '' && appState.addresses[idx]) {
+    document.getElementById('custAddress').value = appState.addresses[idx];
   }
 }
 
-function totals() {
-  const sub = subtotal();
-  const off = discount ? Math.round(sub * 0.2) : 0;
-  const ship = sub ? shippingCost : 0;
-  const el = document.getElementById('checkoutTotals');
-  if (el) {
-    el.innerHTML = `
-      <div class="totalrow"><span>جمع جزء</span><b>${money(sub)}</b></div>
-      <div class="totalrow"><span>تخفیف</span><b style="color:var(--green)">${money(off)}</b></div>
-      <div class="totalrow"><span>هزینه ارسال</span><b>${money(ship)}</b></div>
-      <div class="totalrow final"><span>مبلغ قابل پرداخت</span><b>${money(sub - off + ship)}</b></div>`;
-  }
+function initLeafletMap() {
+  if (typeof L === 'undefined') return;
+  const mapContainer = document.getElementById('deliveryMap');
+  if (!mapContainer) return;
+  if (deliveryMapInstance) { deliveryMapInstance.invalidateSize(); return; }
+  
+  const centerCoords = [35.7575, 51.4099];
+  deliveryMapInstance = L.map('deliveryMap').setView(centerCoords, 13);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {attribution: '© OpenStreetMap'}).addTo(deliveryMapInstance);
+  deliveryMarker = L.marker(centerCoords).addTo(deliveryMapInstance).bindPopup('موقعیت تحویل سفارش').openPopup();
+
+  deliveryMapInstance.on('click', e => {
+    deliveryMarker.setLatLng(e.latlng);
+    const distanceKm = Math.max(1, Math.round(deliveryMapInstance.distance(centerCoords, e.latlng) / 1000 * 10) / 10);
+    deliveryFee = 20000 + Math.round(distanceKm * 2500);
+    document.getElementById('distanceText').textContent = `فاصله تا شعبه: ${formatNum(distanceKm)} کیلومتر`;
+    document.getElementById('dynamicShippingText').textContent = `هزینه ارسال: ${formatMoney(deliveryFee)}`;
+    updateCheckoutTotals();
+  });
 }
 
 function applyCoupon() {
-  const v = document.getElementById('coupon').value.trim().toUpperCase();
-  const sub = subtotal();
+  const code = document.getElementById('coupon').value.trim().toUpperCase();
+  const sub = calcCartSubtotal();
   const msg = document.getElementById('couponMsg');
-  if (v === 'NARENJ20' && sub >= 200000) {
-    discount = 1;
-    msg.textContent = 'کد تخفیف با موفقیت اعمال شد 🎉';
+  if ((code === 'NARENJ20' || code === 'SNAKE15') && sub >= 150000) {
+    activeDiscount = code === 'NARENJ20' ? 0.20 : 0.15;
+    msg.textContent = `کد ${code} (${formatNum(activeDiscount * 100)}٪) اعمال شد 🎉`;
     msg.style.color = 'var(--green)';
   } else {
-    discount = 0;
-    msg.textContent = v === 'NARENJ20' ? 'حداقل خرید برای این کد ۲۰۰٬۰۰۰ تومان است.' : 'کد تخفیف معتبر نیست.';
+    activeDiscount = 0;
+    msg.textContent = 'کد نامعتبر است یا حداقل خرید ۱۵۰ هزار تومان رعایت نشده.';
     msg.style.color = 'var(--red)';
   }
-  totals();
+  updateCheckoutTotals();
 }
+
+function updateCheckoutTotals() {
+  const sub = calcCartSubtotal();
+  const off = Math.round(sub * activeDiscount);
+  const total = sub - off + deliveryFee;
+  
+  document.getElementById('checkoutSummary').innerHTML = appState.cart.map(item => `
+    <div class="totalrow"><span>${foodItems[item.foodIndex][0]} × ${formatNum(item.qty)}</span><b>${formatMoney(calcItemPrice(item) * item.qty)}</b></div>
+  `).join('');
+
+  document.getElementById('checkoutTotals').innerHTML = `
+    <div class="totalrow"><span>جمع کل اقلام</span><b>${formatMoney(sub)}</b></div>
+    <div class="totalrow"><span>تخفیف</span><b style="color:var(--green)">− ${formatMoney(off)}</b></div>
+    <div class="totalrow"><span>هزینه ارسال</span><b>${formatMoney(deliveryFee)}</b></div>
+    <div class="totalrow final"><span>مبلغ نهایی</span><b style="color:var(--orange2)">${formatMoney(total)}</b></div>
+  `;
+
+  const payMethod = document.getElementById('paymentMethod').value;
+  const hint = document.getElementById('walletCheckoutHint');
+  if (payMethod === 'wallet') {
+    hint.textContent = `موجودی کیف پول شما: ${formatMoney(appState.wallet)}`;
+    hint.style.color = appState.wallet >= total ? 'var(--green)' : 'var(--red)';
+  } else {
+    hint.textContent = '';
+  }
+}
+
+document.getElementById('paymentMethod')?.addEventListener('change', updateCheckoutTotals);
 
 function submitOrder() {
   const name = document.getElementById('custName').value.trim();
   const phone = document.getElementById('custPhone').value.trim();
   const address = document.getElementById('custAddress').value.trim();
-  if (!name || !/^09\d{9}$/.test(phone) || !address) {
-    toast('نام، شماره موبایل معتبر و نشانی را کامل کنید');
-    return;
-  }
-  if (!Object.keys(cart).length) {
-    toast('سبد خرید خالی است');
-    return;
-  }
+  const payMethod = document.getElementById('paymentMethod').value;
+  const deliveryMode = document.getElementById('deliveryMode').value;
 
-  const sub = subtotal();
-  const off = discount ? Math.round(sub * 0.2) : 0;
-  const finalAmount = sub - off + shippingCost;
-  const payMethod = document.getElementById('paymentMethod')?.value || 'online';
-  const delivMode = document.getElementById('deliveryMode')?.value || 'courier';
+  if (!name || !/^09\d{9}$/.test(phone) || !address) {
+    showToast('لطفاً نام، شماره موبایل معتبر و آدرس کامل را وارد کنید');
+    return;
+  }
+  if (!appState.cart.length) { showToast('سبد خرید خالی است'); return; }
+
+  const sub = calcCartSubtotal();
+  const off = Math.round(sub * activeDiscount);
+  const total = sub - off + deliveryFee;
 
   if (payMethod === 'wallet') {
-    if (!userAccount) {
-      toast('برای پرداخت با کیف پول ابتدا وارد حساب کاربری شوید');
-      openAccountModal();
+    if (appState.wallet < total) {
+      showToast('موجودی کیف پول کافی نیست!');
       return;
     }
-    if (userAccount.wallet < finalAmount) {
-      toast('موجودی کیف پول کافی نیست! لطفاً شارژ کنید');
-      openAccountModal();
-      return;
-    }
-    userAccount.wallet -= finalAmount;
-    renderAccountUI();
-    if (securitySettings.walletAlert) {
-      addNotification('برداشت از کیف پول 💳', `مبلغ ${money(finalAmount)} بابت سفارش غذا کسر شد.`);
-    }
+    appState.wallet -= total;
   }
 
-  const deliveryPin = String(Math.floor(1000 + Math.random() * 9000));
-  const lockerNo = delivMode === 'locker' ? `کمد هوشمند شماره ${fa(Math.floor(1 + Math.random() * 24))}` : 'تحویل حضوری با پیک';
+  const orderPin = String(Math.floor(1000 + Math.random() * 9000));
+  const cashback = Math.round(total * 0.05);
+  appState.wallet += cashback;
+  appState.points += 25;
 
-  const order = {
-    code: 'NRJ-' + Date.now().toString().slice(-7),
-    deliveryPin,
-    lockerInfo: lockerNo,
-    name,
-    phone,
-    address,
-    note: document.getElementById('custNote').value,
-    itemsList: Object.values(cart).map(item => ({ name: foods[item.foodIdx][0], qty: item.qty, addons: item.addons || [] })),
-    total: finalAmount,
-    paymentMethod: payMethod === 'wallet' ? 'کیف پول نارنج' : 'پرداخت اینترنتی / در محل',
-    status: 'در انتظار تایید',
-    createdAt: Date.now(),
-    date: new Date().toLocaleString('fa-IR'),
-    reviewed: false
+  const newOrder = {
+    code: 'NRJ-' + Date.now().toString().slice(-6),
+    name, phone, address,
+    note: document.getElementById('custNote').value.trim(),
+    items: JSON.parse(JSON.stringify(appState.cart)),
+    total, discount: off,
+    deliveryMode,
+    custodyPin: orderPin,
+    status: 'تأیید سفارش',
+    date: new Date().toLocaleString('fa-IR')
   };
 
-  orders.unshift(order);
-  cart = {};
-  discount = 0;
-  save();
-  updateCart();
-  addNotification(`سفارش ${order.code} ثبت شد 🛵`, `کد امانت تحویل: ${deliveryPin} (${lockerNo})`);
-  toast(`سفارش ثبت شد! کد امانت تحویل: ${deliveryPin}`);
+  appState.orders.unshift(newOrder);
+  appState.cart = [];
+  activeDiscount = 0;
+  saveAppState();
+  updateCartUI();
+  pushNotif(`سفارش ${newOrder.code} ثبت شد! کد امانت: ${orderPin}`);
+  showToast('سفارش ثبت شد! کد تحویل: ' + orderPin);
   go('orders');
 }
 
-function getLiveStatus(order) {
-  const statuses = ['در انتظار تایید', 'تأیید سفارش', 'در حال آماده‌سازی', 'ارسال شده', 'تحویل داده شده'];
-  if (!order.createdAt || order.status === 'لغو شده' || order.status === 'تحویل داده شده') {
-    return { status: order.status, step: statuses.indexOf(order.status), progress: 100 };
+const orderStages = ['در انتظار تایید', 'تأیید سفارش', 'در حال آماده‌سازی', 'ارسال شده با پیک', 'تحویل داده شده'];
+
+function renderOrdersPage() {
+  const container = document.getElementById('ordersList');
+  if (!appState.orders.length) {
+    container.innerHTML = '<div class="empty">هنوز سفارشی ثبت نکرده‌اید.</div>';
+    return;
   }
-  const elapsedSec = (Date.now() - order.createdAt) / 1000;
-  if (elapsedSec < 12) return { status: statuses[0], step: 0, progress: 15 };
-  if (elapsedSec < 28) return { status: statuses[1], step: 1, progress: 35 };
-  if (elapsedSec < 50) return { status: statuses[2], step: 2, progress: 60 };
-  if (elapsedSec < 85) return { status: statuses[3], step: 3, progress: 85 };
-  return { status: statuses[4], step: 4, progress: 100 };
-}
-
-function renderOrders() {
-  const listEl = document.getElementById('ordersList');
-  if (!listEl) return;
-  const statuses = ['در انتظار تایید', 'تأیید سفارش', 'در حال آماده‌سازی', 'ارسال شده', 'تحویل داده شده'];
-
-  listEl.innerHTML = orders.length ? orders.map(o => {
-    const live = getLiveStatus(o);
-    const itemsText = o.itemsList
-      ? o.itemsList.map(it => `${it.name}${it.addons?.length ? ' (' + it.addons.join('، ') + ')' : ''} × ${fa(it.qty)}`).join('، ')
-      : '';
-
-    const courierPos = Math.min(82, Math.max(8, live.progress - 10));
-    const liveWidget = live.step < 4 && o.status !== 'لغو شده' ? `
-      <div class="live-tracker">
-        <div style="display:flex;justify-content:space-between;font-size:12px">
-          <span style="color:var(--orange2)">🛵 ردیابی زنده (${o.lockerInfo || 'پیک نارنج'})</span>
-          <span class="muted">در حال بروزرسانی لحظه‌ای...</span>
-        </div>
-        <div class="road-track">
-          <div class="road-line"></div>
-          <span class="courier-icon" style="right:${courierPos}%">🛵</span>
-          <span class="dest-icon">🏠</span>
-        </div>
-      </div>` : '';
-
-    const pinWidget = securitySettings.deliveryPin && o.deliveryPin ? `
-      <div class="pin-box">
-        <div>
-          <b style="font-size:12.5px">🛡️ کد امانت تحویل سفارش (${o.lockerInfo || 'Delivery PIN'})</b>
-          <div class="muted" style="font-size:11px">برای باز کردن کمد امانات یا تحویل از پیک، این کد ۴ رقمی را وارد/اعلام کنید</div>
-        </div>
-        <span class="pin-digits">${o.deliveryPin}</span>
-      </div>` : '';
-
+  container.innerHTML = appState.orders.map((o, idx) => {
+    const stageIdx = orderStages.indexOf(o.status);
     return `
       <div class="order-card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <b>سفارش ${o.code}</b>
-          <b style="color:var(--orange2)">${live.status}</b>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+          <div>
+            <b style="font-size:17px">سفارش ${o.code}</b>
+            <span class="badge" style="margin-right:8px">${o.deliveryMode === 'locker' ? '🔐 کمد هوشمند' : '🛵 تحویل مستقیم'}</span>
+          </div>
+          <b style="color:var(--orange2)">${o.status}</b>
         </div>
-        <p class="muted" style="font-size:13px">${o.date} · مبلغ: ${money(o.total)} (${o.paymentMethod || 'آنلاین'})</p>
-        <div class="steps">${statuses.map((s, i) => `<i class="${i <= live.step ? 'done' : ''}" title="${s}"></i>`).join('')}</div>
-        <div class="muted" style="font-size:13px">${itemsText}</div>
-        ${pinWidget}
-        ${liveWidget}
-        ${!o.reviewed ? `<button class="secondary" style="margin-top:12px" onclick="go('support');setTimeout(()=>{const sel=document.getElementById('reviewOrder');if(sel)sel.value='${o.code}'},50)">ثبت نظر برای این سفارش</button>` : ''}
-      </div>`;
-  }).join('') : '<div class="empty">هنوز سفارشی ثبت نکردی. از منوی نارنج اولین سفارشت را ثبت کن! 🍊</div>';
+        <p class="muted" style="font-size:12px;margin:6px 0">${o.date} • مبلغ: <b>${formatMoney(o.total)}</b></p>
+        
+        <div class="pin-box">
+          <div>
+            <small class="muted">🛡️ کد امانت تحویل سفارش:</small>
+            <div class="pin-digits">${o.custodyPin}</div>
+          </div>
+          ${stageIdx < 4 ? `<button class="secondary" style="font-size:12px;padding:7px 12px" onclick="advanceOrderStatus(${idx})">⏩ شبیه‌سازی مرحله بعد</button>` : '<span class="status-pill">✓ تحویل داده شد</span>'}
+        </div>
+
+        <div class="live-tracker">
+          <div style="display:flex;justify-content:space-between;font-size:12px">
+            <span>وضعیت لحظه‌ای پیک و آشپزخانه</span>
+            <span style="color:var(--orange2)">${o.status}</span>
+          </div>
+          <div class="road-track">
+            <div class="road-line"></div>
+            <span class="courier-icon" style="right:${Math.min(85, stageIdx * 21)}%">🛵</span>
+            <span class="dest-icon">🏠</span>
+          </div>
+          <div class="steps">${orderStages.map((s, i) => `<i class="${i <= stageIdx ? 'done' : ''}" title="${s}"></i>`).join('')}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
-setInterval(() => {
-  if (document.getElementById('orders')?.classList.contains('active') && orders.length) {
-    renderOrders();
+function advanceOrderStatus(idx) {
+  const ord = appState.orders[idx];
+  if (!ord) return;
+  const cur = orderStages.indexOf(ord.status);
+  if (cur < orderStages.length - 1) {
+    ord.status = orderStages[cur + 1];
+    saveAppState();
+    renderOrdersPage();
+    showToast('وضعیت سفارش به‌روزرسانی شد');
   }
-}, 4000);
+}
 
-// نظرات و پشتیبانی
-function renderReviews() {
-  const eligible = orders.filter(o => !o.reviewed);
-  const rf = document.getElementById('reviewForm');
-  if (rf) {
-    rf.innerHTML = eligible.length ? `
-      <div class="panel" style="max-width:680px">
-        <div class="field"><label>انتخاب سفارش</label><select id="reviewOrder">${eligible.map(o => `<option value="${o.code}">${o.code} — ${o.date}</option>`).join('')}</select></div>
-        <div class="field"><label>امتیاز</label><select id="reviewStars"><option value="5">۵ ستاره ★★★★★</option><option value="4">۴ ستاره ★★★★</option><option value="3">۳ ستاره ★★★</option><option value="2">۲ ستاره ★★</option><option value="1">۱ ستاره ★</option></select></div>
-        <div class="field"><label>نظر شما</label><textarea id="reviewText" placeholder="تجربه‌ات از سفارش را بنویس..."></textarea></div>
-        <button class="primary" onclick="submitReview()">ارسال نظر</button>
-      </div>` : '<p class="muted">برای ثبت نظر، ابتدا یک سفارش ثبت کن.</p>';
-  }
+function renderClubPage() {
+  document.getElementById('clubPointsDisplay').textContent = formatNum(appState.points) + ' امتیاز';
+  document.getElementById('clubPointsModal').textContent = formatNum(appState.points) + ' امتیاز';
+}
 
-  const list = reviews.map(r => `
+function spinWheel() {
+  if (appState.points < 50) { showToast('امتیاز شما برای چرخش گردونه کافی نیست (حداقل ۵۰ امتیاز)'); return; }
+  appState.points -= 50;
+  const prizes = ['۵۰ هزار تومان شارژ کیف پول', 'کد تخفیف ۲۰٪ نارنج', 'یک عدد نوشابه رایگان', 'پوچ! دوباره تلاش کنید'];
+  const won = prizes[Math.floor(Math.random() * prizes.length)];
+  if (won.includes('کیف پول')) appState.wallet += 50000;
+  saveAppState();
+  renderClubPage();
+  document.getElementById('wheelResult').textContent = `🎉 تبریک! شما برنده شدید: ${won}`;
+  showToast('برنده جایزه شدید: ' + won);
+}
+
+function redeemPrize(cost, title) {
+  if (appState.points < cost) { showToast('امتیاز کافی ندارید'); return; }
+  appState.points -= cost;
+  saveAppState();
+  renderClubPage();
+  showToast(`پاداش «${title}» با موفقیت دریافت شد!`);
+  pushNotif(`پاداش ${title} به حساب شما اضافه شد.`);
+}
+
+function renderSecurityPage() {
+  document.getElementById('activeCustodyPin').textContent = appState.custodyPin;
+  document.getElementById('btn2fa').className = `switch-btn ${appState.secPrefs.twofa ? 'on' : 'off'}`;
+  document.getElementById('btn2fa').textContent = appState.secPrefs.twofa ? 'فعال' : 'غیرفعال';
+  document.getElementById('btnlocker').className = `switch-btn ${appState.secPrefs.locker ? 'on' : 'off'}`;
+  document.getElementById('btnlocker').textContent = appState.secPrefs.locker ? 'فعال' : 'غیرفعال';
+}
+
+function regeneratePin() {
+  appState.custodyPin = String(Math.floor(1000 + Math.random() * 9000));
+  saveAppState();
+  renderSecurityPage();
+  showToast('کد امانت جدید با موفقیت تولید شد');
+}
+
+function toggleSec(type) {
+  appState.secPrefs[type] = !appState.secPrefs[type];
+  saveAppState();
+  renderSecurityPage();
+  showToast('تنظیمات امنیتی به‌روز شد');
+}
+
+function renderSupportPage() {
+  const container = document.getElementById('allReviewsContainer');
+  const allRev = [...appState.reviews, {name: 'سارا رضایی', rating: '5', text: 'کیفیت غذا فوق‌العاده بود و سیستم کد امانت تحویل خیلی امنیت رو بالا برده.', date: '۱۴۰۵/۰۳/۱۵'}];
+  container.innerHTML = allRev.map(r => `
     <div class="review-card">
-      <div class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5 - r.stars)}</div>
-      <b>${r.name}</b>
-      <p>${r.text}</p>
-      <small class="muted">${r.code}</small>
-    </div>`).join('') || '<p class="muted">هنوز نظری ثبت نشده است.</p>';
+      <div style="display:flex;justify-content:space-between">
+        <b>${r.name}</b>
+        <span class="stars">${'★'.repeat(Number(r.rating))}</span>
+      </div>
+      <p style="margin:8px 0;font-size:13px">${r.text}</p>
+      <small class="muted">${r.date}</small>
+    </div>
+  `).join('');
+}
 
-  const ar = document.getElementById('allReviews');
-  const hr = document.getElementById('homeReviews');
-  if (ar) ar.innerHTML = list;
-  if (hr) {
-    hr.innerHTML = reviews.slice(0, 2).map(r => `
-      <div class="review-card"><div class="stars">${'★'.repeat(r.stars)}</div><b>${r.name}</b><p>${r.text}</p></div>
-    `).join('') || '<div class="review-card"><b>سارا رضایی</b><p class="muted">سرعت ارسال و کد امانت تحویل واقعاً حس امنیت و کیفیت عالی میده! 🍊</p></div><div class="review-card"><b>امیرحسین کاظمی</b><p class="muted">سرآشپز هوش مصنوعی دقیقاً همون پیتزایی رو پیشنهاد داد که هوس کرده بودم.</p></div>';
-  }
+function sendSupportMsg() {
+  const name = document.getElementById('supName').value.trim();
+  const text = document.getElementById('supText').value.trim();
+  if (!name || !text) { showToast('لطفاً نام و متن پیام را وارد کنید'); return; }
+  showToast('پیام شما با موفقیت ارسال شد. پشتیبانی به‌زودی پاسخ می‌دهد.');
+  document.getElementById('supName').value = '';
+  document.getElementById('supText').value = '';
 }
 
 function submitReview() {
-  const code = document.getElementById('reviewOrder')?.value;
-  const text = document.getElementById('reviewText')?.value.trim();
-  const stars = +(document.getElementById('reviewStars')?.value || 5);
-  const o = orders.find(x => x.code === code);
-  if (!o || !text) { toast('سفارش و متن نظر را بررسی کن'); return; }
-  reviews.unshift({ code, name: o.name, stars, text, date: Date.now() });
-  o.reviewed = true;
-  save();
-  renderReviews();
-  renderOrders();
-  toast('نظر ثبت شد، ممنون! 🍊');
+  const text = document.getElementById('revText').value.trim();
+  const rating = document.getElementById('revStars').value;
+  if (!text) { showToast('لطفاً متن نظر را بنویسید'); return; }
+  appState.reviews.unshift({name: appState.user?.name || 'مهمان نارنج', rating, text, date: new Date().toLocaleDateString('fa-IR')});
+  saveAppState();
+  renderSupportPage();
+  document.getElementById('revText').value = '';
+  showToast('نظر شما ثبت شد');
 }
 
-function sendSupport() {
-  const n = document.getElementById('supportName').value.trim();
-  const t = document.getElementById('supportText').value.trim();
-  if (!n || !t) { toast('نام و پیام را کامل کن'); return; }
-  support.unshift({ n, t, date: Date.now() });
-  save();
-  document.getElementById('supportText').value = '';
-  toast('پیام شما با موفقیت ثبت شد');
+// هوش مصنوعی سرآشپز
+function openAIModal() { document.getElementById('aiModal').classList.add('open'); }
+function closeAIModal() { document.getElementById('aiModal').classList.remove('open'); }
+
+function askAI(promptText) {
+  document.getElementById('aiUserInput').value = promptText;
+  sendAIChat();
 }
 
-// پنل مدیریت مخفی
-function logoTap() {
-  logoClicks++;
-  if (logoClicks >= 5) {
-    logoClicks = 0;
-    go('admin');
-  }
-}
-
-function adminLogin() {
-  if (document.getElementById('adminPass').value !== 'narenj123') {
-    toast('رمز ورود اشتباه است');
-    return;
-  }
-  document.getElementById('adminArea').classList.remove('hidden');
-  document.getElementById('adminOrders').innerHTML = orders.map(o => `
-    <div class="order-card">
-      <b>${o.code}</b> — ${o.name} — ${money(o.total)} (کد امانت: ${o.deliveryPin || '----'})
-      <div class="field">
-        <select onchange="setStatus('${o.code}', this.value)">
-          ${['در انتظار تایید','تأیید سفارش','در حال آماده‌سازی','ارسال شده','تحویل داده شده','لغو شده'].map(s =>
-            `<option ${o.status === s ? 'selected' : ''}>${s}</option>`
-          ).join('')}
-        </select>
-      </div>
-    </div>`).join('') || 'سفارشی وجود ندارد.';
-}
-
-function setStatus(code, s) {
-  const o = orders.find(x => x.code === code);
-  if (o) { o.status = s; save(); toast('وضعیت سفارش تغییر کرد'); }
-}
-
-function exportData() {
-  const blob = new Blob([JSON.stringify({ orders, reviews, support }, null, 2)], { type: 'application/json' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'narenj-data.json';
-  a.click();
-  URL.revokeObjectURL(a.href);
-}
-
-function copyCode() {
-  const text = 'NARENJ20';
-  const temp = document.createElement('textarea');
-  temp.value = text;
-  document.body.appendChild(temp);
-  temp.select();
-  try {
-    document.execCommand('copy');
-    toast('کد تخفیف NARENJ20 کپی شد 🎉');
-  } catch (e) {
-    toast('کد تخفیف: NARENJ20');
-  }
-  document.body.removeChild(temp);
-}
-
-// ==========================================
-// دستیار هوش مصنوعی سرآشپز نارنج
-// ==========================================
-function openAIModal() {
-  document.getElementById('aiModal')?.classList.add('open');
-  document.getElementById('aiInput')?.focus();
-}
-function closeAIModal() {
-  document.getElementById('aiModal')?.classList.remove('open');
-}
-function askAIChip(promptText) {
-  const inp = document.getElementById('aiInput');
-  if (inp) inp.value = promptText;
-  sendAIMessage();
-}
-
-function appendAIMsg(html, sender = 'bot') {
-  const box = document.getElementById('aiChatBox');
-  if (!box) return null;
-  const div = document.createElement('div');
-  div.className = `msg ${sender}`;
-  div.innerHTML = html;
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
-  return div;
-}
-
-function sendAIMessage() {
-  const input = document.getElementById('aiInput');
-  const query = input?.value.trim();
-  if (!query) return;
-
+function sendAIChat() {
+  const input = document.getElementById('aiUserInput');
+  const txt = input.value.trim();
+  if (!txt) return;
   input.value = '';
-  appendAIMsg(query, 'user');
-  const loadingEl = appendAIMsg('در حال بررسی منوی نارنج... ✨', 'bot');
-
+  const chatBox = document.getElementById('aiChatBox');
+  chatBox.innerHTML += `<div class="msg user">${txt}</div>`;
+  
   setTimeout(() => {
-    const q = query.toLowerCase();
-    let indices = [0, 6, 43];
-    let reply = 'بر اساس محبوب‌ترین انتخاب‌های امروز مشتریان نارنج، این ترکیب خوشمزه رو پیشنهاد می‌کنم:';
-
-    if (q.includes('رژیمی') || q.includes('سبک') || q.includes('سالاد')) {
-      indices = [19, 15, 42];
-      reply = 'برای یک وعده سالم، سبک و سرشار از پروتئین، این ترکیب فوق‌العاده رو از منوی نارنج برات انتخاب کردم:';
-    } else if (q.includes('ایرانی') || q.includes('کباب') || q.includes('سنتی')) {
-      indices = [34, 38, 39];
-      reply = 'هیچ چیز جای عطر و طعم غذای اصیل ایرانی رو نمی‌گیره! این گزینه‌ها امروز حسابی تازه هستند:';
-    } else if (q.includes('۵۰۰') || q.includes('500') || q.includes('ارزان') || q.includes('بودجه')) {
-      indices = [5, 28, 43];
-      reply = 'با بودجه اقتصادی و زیر ۵۰۰ هزار تومان، این ترکیب خوشمزه و سیرکننده بهترین انتخابه:';
-    } else if (q.includes('تند') || q.includes('پیتزا')) {
-      indices = [1, 0, 30];
-      reply = 'پیتزاهای تنوری نارنج با پنیر کش‌دار بی‌نظیرن! به‌خصوص پیتزا پپرونی و نان سیر تازه:';
-    } else if (q.includes('برگر')) {
-      indices = [6, 5, 28];
-      reply = 'عاشقان برگر حتماً باید دبل برگر دست‌ساز نارنج رو همراه با سیب‌زمینی ادویه‌دار امتحان کنن:';
+    let reply = 'پیشنهاد سرآشپز برای درخواست شما: **پیتزا مخصوص نارنج** یا **چیزبرگر زغالی** همراه با سیب‌زمینی ترد!';
+    let recIdx = 0;
+    if (txt.includes('زیر') || txt.includes('اقتصادی')) {
+      reply = 'پیشنهاد اقتصادی و خوشمزه: **سالاد سزار** یا **سیب‌زمینی سرخ‌کرده** با قیمت مناسب.';
+      recIdx = 19;
+    } else if (txt.includes('پیتزا') || txt.includes('برگر')) {
+      reply = 'بهترین انتخاب‌های گریل و تنوری نارنج:';
+      recIdx = 1;
+    } else if (txt.includes('ایرانی')) {
+      reply = 'پیشنهاد اصیل ایرانی: **چلوکباب کوبیده ممتاز** با برنج زعفرانی.';
+      recIdx = 34;
     }
 
-    if (loadingEl) {
-      const cardsHtml = indices.map(idx => {
-        const f = foods[idx];
-        return `
-          <div class="ai-food-card">
+    chatBox.innerHTML += `
+      <div class="msg bot">
+        ${reply}
+        <div class="ai-food-card" onclick="openCustomizer(${recIdx});closeAIModal()">
+          <div style="display:flex;align-items:center;gap:10px">
+            <img src="${getImg(foodItems[recIdx][4])}" style="width:40px;height:40px;border-radius:8px;object-fit:cover">
             <div>
-              <b style="font-size:13px">${f[0]}</b>
-              <div style="font-size:11px;color:var(--orange2)">${money(f[3])}</div>
+              <b style="font-size:13px">${foodItems[recIdx][0]}</b>
+              <div style="font-size:11px;color:var(--orange2)">${formatMoney(foodItems[recIdx][3])}</div>
             </div>
-            <button class="add" style="padding:6px 11px;font-size:12px" onclick="add(${idx})">＋ افزودن</button>
-          </div>`;
-      }).join('');
-      loadingEl.innerHTML = `<div>${reply}</div>${cardsHtml}`;
-      const box = document.getElementById('aiChatBox');
-      if (box) box.scrollTop = box.scrollHeight;
-    }
-  }, 350);
+          </div>
+          <button class="primary" style="padding:5px 10px;font-size:11px">افزودن</button>
+        </div>
+      </div>
+    `;
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }, 400);
+  chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-// ==========================================
-// بازی مار نارنج
-// ==========================================
-let snake = [{ x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }];
-let foodPos = { x: 14, y: 10 };
-let dir = { x: 1, y: 0 };
-let running = false;
-let score = 0;
-let timer = null;
-
-function drawGame() {
-  const c = document.getElementById('snake');
-  if (!c) return;
-  const ctx = c.getContext('2d');
-  ctx.clearRect(0, 0, 320, 320);
-
-  ctx.strokeStyle = '#ffffff08';
-  for (let i = 0; i <= 320; i += 16) {
-    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 320); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(320, i); ctx.stroke();
+// حساب کاربری
+function openAccountModal() {
+  document.getElementById('walletBalanceModal').textContent = formatMoney(appState.wallet);
+  document.getElementById('clubPointsModal').textContent = formatNum(appState.points) + ' امتیاز';
+  if (appState.user) {
+    document.getElementById('accNameInput').value = appState.user.name || '';
+    document.getElementById('accPhoneInput').value = appState.user.phone || '';
   }
+  document.getElementById('accountModal').classList.add('open');
+}
+function closeAccountModal() { document.getElementById('accountModal').classList.remove('open'); }
 
+function topUpWallet(amt) {
+  appState.wallet += amt;
+  saveAppState();
+  document.getElementById('walletBalanceModal').textContent = formatMoney(appState.wallet);
+  showToast(`مبلغ ${formatMoney(amt)} به کیف پول اضافه شد`);
+  pushNotif(`شارژ موفق کیف پول به مبلغ ${formatMoney(amt)}`);
+}
+
+function saveAccountInfo() {
+  const name = document.getElementById('accNameInput').value.trim();
+  const phone = document.getElementById('accPhoneInput').value.trim();
+  if (!name || !/^09\d{9}$/.test(phone)) { showToast('نام و شماره موبایل معتبر وارد کنید'); return; }
+  appState.user = {name, phone};
+  saveAppState();
+  document.getElementById('headerUserLabel').textContent = name.split(' ')[0];
+  closeAccountModal();
+  showToast('اطلاعات حساب ذخیره شد');
+}
+
+// بازی مار نارنج
+let snakeArr = [], snakeFood = {x:10, y:10}, snakeDir = {x:1, y:0}, snakeRunning = false, snakeScore = 0, snakeTimer = null;
+function drawSnake() {
+  const canvas = document.getElementById('snakeCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 300, 300);
   ctx.fillStyle = '#ff8a28';
-  ctx.beginPath();
-  ctx.arc(foodPos.x * 16 + 8, foodPos.y * 16 + 8, 7, 0, Math.PI * 2);
-  ctx.fill();
-
-  snake.forEach((p, i) => {
-    ctx.fillStyle = i ? '#8ccf91' : '#ffb45e';
-    ctx.fillRect(p.x * 16 + 1, p.y * 16 + 1, 14, 14);
+  ctx.fillRect(snakeFood.x * 15, snakeFood.y * 15, 13, 13);
+  snakeArr.forEach((p, idx) => {
+    ctx.fillStyle = idx === 0 ? '#ffb45e' : '#9ad6a0';
+    ctx.fillRect(p.x * 15, p.y * 15, 13, 13);
   });
 }
 
-function updateSnakeScoreUI() {
-  const el = document.getElementById('gameScore');
-  if (el) el.textContent = `امتیاز: ${fa(score)} | بهترین رکورد: ${fa(bestSnakeScore)}`;
+function startSnakeGame() {
+  clearInterval(snakeTimer);
+  snakeArr = [{x:8, y:10}, {x:7, y:10}, {x:6, y:10}];
+  snakeDir = {x:1, y:0};
+  snakeScore = 0;
+  snakeRunning = true;
+  document.getElementById('snakeScore').textContent = `امتیاز: ۰ | رکورد: ${formatNum(appState.highScore)}`;
+  snakeTimer = setInterval(tickSnake, 130);
+  drawSnake();
 }
 
-function startGame() {
-  clearInterval(timer);
-  snake = [{ x: 9, y: 10 }, { x: 8, y: 10 }, { x: 7, y: 10 }];
-  dir = { x: 1, y: 0 };
-  foodPos = { x: 14, y: 10 };
-  score = 0;
-  running = true;
-  updateSnakeScoreUI();
-  drawGame();
-  timer = setInterval(tick, 140);
+function snakeDir(x, y) {
+  if (x !== -snakeDir.x || y !== -snakeDir.y) snakeDir = {x, y};
 }
 
-function turn(x, y) {
-  if (x !== -dir.x || y !== -dir.y) dir = { x, y };
-}
-
-function tick() {
-  if (!running) return;
-  const h = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-  if (h.x < 0 || h.y < 0 || h.x >= 20 || h.y >= 20 || snake.some(p => p.x === h.x && p.y === h.y)) {
-    running = false;
-    clearInterval(timer);
-    if (score > bestSnakeScore) {
-      bestSnakeScore = score;
-      save();
-      updateSnakeScoreUI();
+function tickSnake() {
+  if (!snakeRunning) return;
+  const head = {x: snakeArr[0].x + snakeDir.x, y: snakeArr[0].y + snakeDir.y};
+  if (head.x < 0 || head.y < 0 || head.x >= 20 || head.y >= 20 || snakeArr.some(p => p.x === head.x && p.y === head.y)) {
+    snakeRunning = false;
+    clearInterval(snakeTimer);
+    showToast('بازی تمام شد! امتیاز: ' + snakeScore);
+    if (snakeScore > appState.highScore) {
+      appState.highScore = snakeScore;
+      saveAppState();
     }
-    toast('بازی تمام شد! امتیاز: ' + fa(score));
     return;
   }
-  snake.unshift(h);
-  if (h.x === foodPos.x && h.y === foodPos.y) {
-    score++;
-    if (score > bestSnakeScore) { bestSnakeScore = score; save(); }
-    foodPos = { x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20) };
+  snakeArr.unshift(head);
+  if (head.x === snakeFood.x && head.y === snakeFood.y) {
+    snakeScore++;
+    if (snakeScore >= 10 && snakeScore % 10 === 0) {
+      appState.wallet += 20000;
+      showToast('امتیاز ۱۰! ۲۰ هزار تومان جایزه کیف پول گرفتید 🎉');
+    }
+    document.getElementById('snakeScore').textContent = `امتیاز: ${formatNum(snakeScore)} | رکورد: ${formatNum(Math.max(snakeScore, appState.highScore))}`;
+    snakeFood = {x: Math.floor(Math.random() * 20), y: Math.floor(Math.random() * 20)};
   } else {
-    snake.pop();
+    snakeArr.pop();
   }
-  updateSnakeScoreUI();
-  drawGame();
+  drawSnake();
 }
 
-document.addEventListener('keydown', e => {
-  const m = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] };
-  if (m[e.key]) {
-    turn(...m[e.key]);
-    if (document.getElementById('game')?.classList.contains('active')) e.preventDefault();
+// اعلانات زنده
+function toggleNotifDropdown() {
+  const drop = document.getElementById('notifDropdown');
+  drop.classList.toggle('open');
+  renderNotifList();
+}
+function renderNotifList() {
+  document.getElementById('notifList').innerHTML = appState.notifs.map(n => `
+    <div class="notif-item ${n.read ? '' : 'unread'}">
+      <div>${n.text}</div>
+      <small class="muted">${n.time}</small>
+    </div>
+  `).join('');
+}
+function updateNotifBadge() {
+  const unread = appState.notifs.filter(n => !n.read).length;
+  document.getElementById('notifBadge').textContent = formatNum(unread);
+}
+function markAllNotifsRead() {
+  appState.notifs.forEach(n => n.read = true);
+  saveAppState();
+  updateNotifBadge();
+  renderNotifList();
+}
+function requestBrowserNotif() {
+  if ('Notification' in window) {
+    Notification.requestPermission().then(perm => {
+      if (perm === 'granted') showToast('اعلان مرورگر با موفقیت فعال شد');
+      else showToast('اجرای اعلان مسدود شده است');
+    });
   }
+}
+
+function triggerPWAInstall() {
+  showToast('برای نصب، منوی مرورگر را باز کرده و گزینه Add to Home Screen را انتخاب کنید');
+}
+
+let logoClicks = 0;
+function logoTap() {
+  logoClicks++;
+  if (logoClicks >= 4) {
+    logoClicks = 0;
+    appState.wallet += 100000;
+    saveAppState();
+    showToast('ایستر اگ نارنج! ۱۰۰ هزار تومان هدیه به کیف پول اضافه شد 🍊');
+  }
+}
+
+// راه‌اندازی اولیه
+window.addEventListener('scroll', () => {
+  const pct = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+  document.getElementById('scrollProgress').style.width = pct + '%';
 });
 
-let touchStartX = 0, touchStartY = 0;
-const snakeCanvas = document.getElementById('snake');
-snakeCanvas?.addEventListener('touchstart', e => {
-  touchStartX = e.touches[0].clientX;
-  touchStartY = e.touches[0].clientY;
-}, { passive: true });
-snakeCanvas?.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - touchStartX;
-  const dy = e.changedTouches[0].clientY - touchStartY;
-  if (Math.abs(dx) > Math.abs(dy)) {
-    if (Math.abs(dx) > 20) turn(dx > 0 ? 1 : -1, 0);
-  } else {
-    if (Math.abs(dy) > 20) turn(0, dy > 0 ? 1 : -1);
-  }
-}, { passive: true });
+if (appState.user) {
+  document.getElementById('headerUserLabel').textContent = appState.user.name.split(' ')[0];
+}
 
-// اجرای ایمن و فوری تمام بخش‌ها
-initSafePWA();
-renderAccountUI();
-renderNotifications();
-renderSecurityCenter();
-renderCats();
-renderHome();
-renderReviews();
-updateCart();
-updateSnakeScoreUI();
-drawGame();
+renderHomePage();
+updateCartUI();
+updateNotifBadge();
 </script>
 </body>
 </html>
